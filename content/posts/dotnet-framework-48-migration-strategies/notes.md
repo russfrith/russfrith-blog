@@ -49,12 +49,12 @@ From the three 2022 posts (excluding the later UUIDv7 update). Match tone and st
 | Step | Status | Date | Machine |
 |---|---|---|---|
 | Repo and voice review | Done | 2026-11-29 | laptop |
-| Branch, post folder, front matter | Done; cover image file still missing | 2026-11-29 | laptop |
+| Branch, post folder, front matter, cover | Done | 2026-11-29 | laptop |
 | Usage data research | Done | 2026-11-29 | laptop |
 | Strategy and tooling research | Done | 2026-11-29 | laptop |
 | Sample code, tested in Docker and on Windows | Done | 2026-11-29 | laptop |
 | Draft with scenario matrix | Done, awaiting author review | 2026-11-29 | laptop |
-| Verify and build | Done; cover image file still missing | 2026-11-29 | laptop |
+| Verify and build | Done, cover rechecked | 2026-11-29 | laptop |
 
 ## Decisions
 
@@ -140,15 +140,13 @@ Rebuild steps are in the sample's README. Environment: Visual Studio 2026 MSBuil
 
 ## Open questions
 
-- Cover image `wolfgang-1958-hamburg-8573427_1280.jpg` is not in the post folder, so the cover is broken until it is copied there (it was in the laptop's Downloads folder).
 - Keep the sample in `companion-code/`, or remove it and the post's link to it?
 - The companion code link points at `master`, so it resolves only after this branch is merged.
 
 ## Next actions
 
-1. Copy the cover image into the post folder and commit it.
-2. Author review: voice, first-person demo, recommendations, call to action.
-3. Before publishing: recheck dates and tool names (the upgrade tool docs changed in November 2026), and 4.6.2 wording if after January 12, 2027. The author sets `draft: false` and the date.
+1. Author review: voice, first-person demo, recommendations, call to action.
+2. Before publishing: recheck dates and tool names (the upgrade tool docs changed in November 2026), and 4.6.2 wording if after January 12, 2027. The author sets `draft: false` and the date.
 
 Commands, from the repo root:
 
