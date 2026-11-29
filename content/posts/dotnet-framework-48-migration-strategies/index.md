@@ -38,7 +38,7 @@ In short, a meaningful share of surveyed developers still touch .NET Framework. 
 
 Modern .NET runs on a schedule. .NET 8 and .NET 9 reached end of support on November 10, 2026, so a migration started today should target .NET 10, the long-term support (LTS) release, or .NET 11, the standard-term support (STS) release. Both are currently scheduled to end support on November 14, 2028.[[5](#references)] Picking the newer one buys no extra time on this cycle. .NET Framework 4.8 has no comparable deadline.
 
-So you are rarely migrating because 4.8 is about to stop working. You migrate for what you cannot get where you are, and you should be able to name it.
+So you are rarely migrating because 4.8 is about to stop working. You migrate for what you cannot get where you are; you should be able to identify it.
 
 ## Schools of thought
 
@@ -193,7 +193,7 @@ I did not test session state, authentication, the System.Web adapters, HTTPS or 
 I would hold off, or say no, when most of these are true:
 
 - The application changes rarely and does its job.
-- You cannot name a business or technical problem that the new platform solves.
+- You cannot identify a business or technical problem that the new platform solves.
 - It depends on Web Forms, Windows Workflow Foundation or a vendor library with no supported path, and a rewrite cannot pay for itself.
 - Nobody can say what correct behavior is, and nobody will fund finding out.
 - A replacement or retirement is already planned.
