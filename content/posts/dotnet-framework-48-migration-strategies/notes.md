@@ -11,8 +11,8 @@ Working notes for `content/posts/dotnet-framework-48-migration-strategies/index.
 - **Branch:** `draft/dotnet-framework-48-migration-strategies`
 - **Post:** `content/posts/dotnet-framework-48-migration-strategies/index.md`
 - **Notes:** this file
-- **Demo code, if any:** `companion-code/dotnet-framework-48-migration-strategies/` (not created yet; keeps code out of the published site)
-- **Private research folder:** outside the repo, path not yet confirmed. Nothing in it gets copied here.
+- **Demo code:** `companion-code/dotnet-framework-48-migration-strategies/` (outside `content/`, so it is not published)
+- **Private research folder:** none in use. Temporary research files stay outside the repo.
 
 ## Brief
 
@@ -21,16 +21,16 @@ Working notes for `content/posts/dotnet-framework-48-migration-strategies/index.
 3. **Scenario matrix** (scenario, best-fit strategy, why, main risk): MVC/Web API, Web Forms, WCF, WinForms/WPF, Windows services, shared libraries, no-tests/no-authors apps, vendor-dependent apps, maintenance-only apps. Show real conflicts between schools.
 4. **Demo** (skippable): small 4.8 app (MVC, library, WCF service) migrated two ways: tests then project-by-project, and strangler fig with YARP. Report only what was run, with real output.
 
-**Post outline:** hook (how many teams are still on 4.8, and why there is no clean number); data with caveats; schools of thought; scenario matrix; demo findings; when not to migrate; short call to action for an assessment call; References. State once that .NET 8/9 support has ended, so migrations target .NET 10 (LTS) or .NET 11, and that 4.8 has no comparable deadline.
+**Post outline:** hook (how many teams are still on 4.8, and why there is no clean number); data with caveats; schools of thought; scenario matrix; demo findings; when not to migrate; short call to action for an assessment call (no email address in the post; the blog already shows it); References. State once that .NET 8/9 support has ended, so migrations target .NET 10 (LTS) or .NET 11, and that 4.8 has no comparable deadline.
 
 ## Rules
 
 - **Citations:** only where a reader would ask "says who?". Read each source in full. Tier 1 documentation and primary authorities; tier 2 individual experience reports, framed as anecdote; tier 3 summaries, not cited. Note vendor interest neutrally. Say so if no independent large-scale case study exists. Aim for 8 to 10 references, one best page per point. Paraphrase; quotes under 15 words, one per source. Inline citations and References must match both ways.
 - **Verification:** recheck every statistic, date, and tool claim; remove citations on mundane observations and report the count; run the site build.
-- **Style:** `CLAUDE.md` governs (straight quotes, no em-dashes, no "a lot", sparing colons, scoped commits, no AI attribution). Citation format: inline `[[1](#references)]`, numbered list under `## References` with title, URL, author, year.
+- **Style:** `CLAUDE.md` governs (straight quotes, no em-dashes, no "a lot", sparing colons, scoped commits, no AI attribution). Citation format: inline `[[1](#references)]`, numbered list under `## References`, linked titles with author and year, as in earlier posts.
 - **Process:** commit and push after each step.
 
-## Voice (proposed, awaiting author confirmation)
+## Voice (in use; no corrections from the author)
 
 From the three 2022 posts (excluding the later UUIDv7 update). Match tone and structure, never reuse sentences.
 
@@ -48,13 +48,12 @@ From the three 2022 posts (excluding the later UUIDv7 update). Match tone and st
 
 | Step | Status | Date | Machine |
 |---|---|---|---|
-| Repo and voice review | Done, voice awaiting confirmation | 2026-11-29 | laptop |
-| Branch, post folder, front matter, cover | In progress | 2026-11-29 | laptop |
+| Repo and voice review | Done | 2026-11-29 | laptop |
+| Branch, post folder, front matter | Done; cover image file still missing | 2026-11-29 | laptop |
 | Usage data research | Done | 2026-11-29 | laptop |
 | Strategy and tooling research | Done | 2026-11-29 | laptop |
-| Scenario matrix | Not started | | |
-| Demo | Not started, awaiting go/skip | | |
-| Draft | Not started | | |
+| Sample code, tested in Docker and on Windows | Done | 2026-11-29 | laptop |
+| Draft with scenario matrix | Not started | | |
 | Verify and build | Not started | | |
 
 ## Decisions
@@ -63,6 +62,10 @@ From the three 2022 posts (excluding the later UUIDv7 update). Match tone and st
 - Title and description in front matter are working placeholders.
 - Tags and category reuse existing site taxonomy.
 - A local `--buildDrafts` test (Hugo 0.159.1) showed a bundle `notes.md` is not published. Recheck with this post. Other bundle files can be published, so demo code stays in `companion-code/`.
+- The author asked for the code to be run in Docker for testing and snippets, and was unsure whether to keep it in `companion-code/`. It is there so it survives a machine switch.
+- Docker on this laptop runs Linux containers only (Windows 11 Home), so .NET Framework code runs on the host and .NET 10 code in containers.
+- This post folder is where the post belongs, and this file is the only handoff file.
+- On this laptop, `git push` needs `$env:GIT_SSH = "$env:SystemRoot\System32\OpenSSH\ssh.exe"`.
 - Pushing this branch does not deploy; a pull request to `master` would run the deploy workflow.
 
 ## Statistics (all last verified 2026-11-29)
@@ -118,21 +121,24 @@ No independent large-scale migration case study found in this search; say so in 
 - Medium copy of the Caudill essay: refused the fetch; the author's own site has it.
 - Feathers' book: not available to read in full here, so cite his article and Fowler's summary, not the book.
 
-## Demo state
+## Demo state (run 2026-11-29, laptop, from a clean build)
 
-Not started. Laptop has Visual Studio 2022 and 2026, .NET Framework 4.8.1 runtime, 4.8 targeting pack, IIS Express, .NET SDK 9 and 11, .NET 10 runtime. Web build components not checked. Desktop not checked.
+Rebuild steps are in the sample's README. Environment: Visual Studio 2026 MSBuild, IIS Express 10, Docker 29.9.3 (Linux containers), SDK 10.0.404 in the container, SDK 11 on the host.
+
+- Tests: net48 4 of 4 pass. Naive retarget on net10.0, Windows and Linux: 2 of 4 fail (double formatting "ABC|0.30000000000000004"; encoding 1252 NotSupportedException). The expected newline IndexOf difference did not appear. Fixed library: 4 of 4 on both.
+- The library also builds for net48 inside the Linux container; net48 code only ran on the Windows host.
+- The old web app built and ran against the migrated library.
+- Through the proxy, the home page first returned IIS Express 400 "Invalid Hostname" until AddOriginalHost(true).
+- compare.ps1: default JSON casing 3 of 3 differ; casing matched 0 of 3; casing matched with the naive library 1 of 3.
+- A net48 WCF client got identical results from the old service and CoreWCF 1.9.1 (basicHttpBinding).
+- Not tested: session, authentication, System.Web adapters, HTTPS, database, other bindings, Windows containers, the Copilot upgrade agent.
 
 ## Open questions
 
-- Is the voice description right?
-- Private research folder path?
-- Keep this as the only handoff file (`CLAUDE.md` normally uses `companion-code/<slug>/NOTES.md`)?
-- Run the demo or skip it?
-- Call to action target: email, LinkedIn, or booking link?
-- References: linked titles, or visible URLs?
+- Keep the sample in `companion-code/`, or remove it and keep only the snippets?
+- Cover image `wolfgang-1958-hamburg-8573427_1280.jpg` still needs to be copied into this folder.
 
 ## Next actions
 
-1. Add the cover image to the post folder, commit, push.
-2. Get the answers above and the OK to start research.
-3. Preview with `hugo server -D`; build with `hugo`.
+1. Write the draft, then verify claims and citations.
+2. Preview with `hugo server -D`; build with `hugo`.
