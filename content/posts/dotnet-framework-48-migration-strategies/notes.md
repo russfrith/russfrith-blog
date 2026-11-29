@@ -53,15 +53,20 @@ From the three 2022 posts (excluding the later UUIDv7 update). Match tone and st
 | Usage data research | Done | 2026-11-29 | laptop |
 | Strategy and tooling research | Done | 2026-11-29 | laptop |
 | Sample code, tested in Docker and on Windows | Done | 2026-11-29 | laptop |
-| Draft with scenario matrix | Not started | | |
-| Verify and build | Not started | | |
+| Draft with scenario matrix | Done, awaiting author review | 2026-11-29 | laptop |
+| Verify and build | Done; cover image file still missing | 2026-11-29 | laptop |
 
 ## Decisions
 
 - Cover is a Pixabay image supplied by the author; caption converted to Markdown because the site omits raw HTML.
-- Title and description in front matter are working placeholders.
+- Title and description were written with the draft; the author may change them.
+- Draft is about 2,800 words including code blocks (2,714 without).
+- 17 references. More than the 8 to 10 target because each supports something no other one does. Five repeated or mundane inline citations were removed (24 in the first draft, 19 now).
+- No survey percentage is presented as an organization figure.
+- Michael Feathers' book was not read. Sprout, wrap and seam are described without citation; check those descriptions against the book.
+- Recommendations and the scenario matrix are written in the author's voice and are not sourced. The demo is told in first person although it was run by an assistant on the author's laptop.
 - Tags and category reuse existing site taxonomy.
-- A local `--buildDrafts` test (Hugo 0.159.1) showed a bundle `notes.md` is not published. Recheck with this post. Other bundle files can be published, so demo code stays in `companion-code/`.
+- A local `--buildDrafts` test (Hugo 0.159.1) showed a bundle `notes.md` is not published, confirmed again with this post. Other bundle files can be published, so demo code stays in `companion-code/`.
 - The author asked for the code to be run in Docker for testing and snippets, and was unsure whether to keep it in `companion-code/`. It is there so it survives a machine switch.
 - Docker on this laptop runs Linux containers only (Windows 11 Home), so .NET Framework code runs on the host and .NET 10 code in containers.
 - This post folder is where the post belongs, and this file is the only handoff file.
@@ -87,7 +92,7 @@ Lifecycle: 4.8 and 4.8.1 list no end date; .NET Framework follows the Windows ve
 - https://learn.microsoft.com/en-us/dotnet/core/porting/framework-overview (updated 2025-09-16) still presents Upgrade Assistant as an option, without a deprecation label.
 - Agent needs a Copilot subscription (free tier allowed per the FAQ, updated 2026-09-25). Not tested here.
 
-## Candidate sources (read in full)
+## Cited sources (read in full), in reference order
 
 | Title | URL | Supports |
 |---|---|---|
@@ -100,26 +105,26 @@ Lifecycle: 4.8 and 4.8.1 list no end date; .NET Framework follows the Windows ve
 | Things You Should Never Do, Part I (Spolsky, 2000) | https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/ | case against rewrites |
 | Lessons from 6 software rewrite stories (Caudill, 2019) | https://herbcaudill.com/words/20190219-rewrite-refactor-reinvent | six cases, mixed outcomes |
 | Characterization Testing (Feathers, 2016) | https://michaelfeathers.silvrback.com/characterization-testing | record actual behavior |
-| Legacy Seam (Fowler, 2024) | https://martinfowler.com/bliki/LegacySeam.html | seam definition attributed to Feathers |
 | Strangler Fig (Fowler, 2024) | https://martinfowler.com/bliki/StranglerFigApplication.html | gradual replacement and its transitional cost |
-| Branch By Abstraction (Fowler, 2014) | https://martinfowler.com/bliki/BranchByAbstraction.html | technique |
 | Scientist: Measure Twice, Cut Once (Toth, GitHub, 2016) | https://github.blog/developer-skills/application-development/scientist/ | parallel run; unsafe for side effects |
 | Get started with incremental migration (Microsoft) | https://learn.microsoft.com/en-us/aspnet/core/migration/fx-to-core/start | YARP proxy, adapters, leaf-first library order |
+| Overview of porting from .NET Framework to .NET (Microsoft, 2025) | https://learn.microsoft.com/en-us/dotnet/core/porting/framework-overview | still lists Upgrade Assistant; WinForms and WPF context |
 | GitHub Copilot upgrade overview (Microsoft; sells the product) | https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview | current tool |
 | Overview of upgrading .NET apps (Microsoft) | https://learn.microsoft.com/en-us/dotnet/core/porting/ | Upgrade Assistant deprecation |
 | CoreWCF support policy (Microsoft) | https://dotnet.microsoft.com/en-us/platform/support/policy/corewcf | CoreWCF versions and support |
-| Tales from the .NET Migration Trenches (Bogard, 2023-2024) | https://www.jimmybogard.com/tales-from-the-net-migration-trenches/ | one consultant's account (anecdote) |
-| DraftKings' principles for success (Musicant, AWS blog; hosted by a cloud vendor) | https://aws.amazon.com/blogs/modernizing-with-aws/modernizing-legacy-net-applications-draftkings-principles-for-success/ | one company's account: default behavior changes |
+| Tales from the .NET Migration Trenches (Bogard, 2023-2024) | https://www.jimmybogard.com/tales-from-the-net-migration-trenches/ | one practitioner's account (anecdote) |
 
-No independent large-scale migration case study found in this search; say so in the post.
+No independent large-scale migration case study found in this search; the post says so.
 
 ## Dropped sources
 
+- Legacy Seam and Branch By Abstraction (martinfowler.com): read, cut to limit the reference count.
+- DraftKings guest post on the AWS blog (https://aws.amazon.com/blogs/modernizing-with-aws/modernizing-legacy-net-applications-draftkings-principles-for-success/): read, cut; one company's account, useful on changed default behavior if a second anecdote is wanted.
 - Aggregator, vendor-marketing, and listicle pages from search results (tier 3).
 - Sumble technology page: organization counts of unclear method, not a survey.
 - JetBrains 2021 to 2023 pages: runtime percentages are only in charts that were not extracted.
 - Medium copy of the Caudill essay: refused the fetch; the author's own site has it.
-- Feathers' book: not available to read in full here, so cite his article and Fowler's summary, not the book.
+- Feathers' book: not available to read in full here, so only the Characterization Testing article is cited.
 
 ## Demo state (run 2026-11-29, laptop, from a clean build)
 
@@ -135,10 +140,23 @@ Rebuild steps are in the sample's README. Environment: Visual Studio 2026 MSBuil
 
 ## Open questions
 
-- Keep the sample in `companion-code/`, or remove it and keep only the snippets?
-- Cover image `wolfgang-1958-hamburg-8573427_1280.jpg` still needs to be copied into this folder.
+- Cover image `wolfgang-1958-hamburg-8573427_1280.jpg` is not in the post folder, so the cover is broken until it is copied there (it was in the laptop's Downloads folder).
+- Keep the sample in `companion-code/`, or remove it and the post's link to it?
+- The companion code link points at `master`, so it resolves only after this branch is merged.
 
 ## Next actions
 
-1. Write the draft, then verify claims and citations.
-2. Preview with `hugo server -D`; build with `hugo`.
+1. Copy the cover image into the post folder and commit it.
+2. Author review: voice, first-person demo, recommendations, call to action.
+3. Before publishing: recheck dates and tool names (the upgrade tool docs changed in November 2026), and 4.6.2 wording if after January 12, 2027. The author sets `draft: false` and the date.
+
+Commands, from the repo root:
+
+```powershell
+git switch draft/dotnet-framework-48-migration-strategies
+git submodule update --init      # theme, on a fresh clone
+hugo server -D                   # preview
+hugo                             # production build, drafts excluded
+```
+
+Last build (2026-11-29, Hugo 0.159.1; CI pins 0.158.0): production and draft builds succeeded. The only warning shown by the draft build is about raw HTML in another post. No `.md` file, notes text or sample file reached the output.
