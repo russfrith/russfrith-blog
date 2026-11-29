@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <!-- Override to point the old app at the migrated library. -->
+    <PricingProject Condition="'$(PricingProject)' == ''">..\Pricing\Pricing.csproj</PricingProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.ServiceModel" />
+    <ProjectReference Include="$(PricingProject)" />
+  </ItemGroup>
+
+</Project>

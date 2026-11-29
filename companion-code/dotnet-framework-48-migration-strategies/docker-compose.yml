@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        PROJECT: Web.Core
+        PRICING: ${PRICING:-Pricing}
+    environment:
+      # The legacy app runs on the Windows host under IIS Express.
+      LegacyUrl: http://host.docker.internal:5080
+      MatchLegacyJson: ${MATCH_LEGACY_JSON:-true}
+    ports:
+      - "8080:8080"
+
+  wcf:
+    build:
+      context: .
+      args:
+        PROJECT: Wcf.Core
+    ports:
+      - "8081:8080"

@@ -1,0 +1,8 @@
+# Runs the characterization tests on .NET 10 (Linux).
+# docker build -f Dockerfile.tests -t quotes-tests .
+# docker run --rm quotes-tests
+# docker run --rm -e PricingUnderTest=Pricing quotes-tests
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /src
+COPY . .
+CMD ["dotnet", "test", "tests/Pricing.Tests", "-f", "net10.0", "--nologo"]
