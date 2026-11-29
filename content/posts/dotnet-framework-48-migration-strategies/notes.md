@@ -50,8 +50,8 @@ From the three 2022 posts (excluding the later UUIDv7 update). Match tone and st
 |---|---|---|---|
 | Repo and voice review | Done, voice awaiting confirmation | 2026-11-29 | laptop |
 | Branch, post folder, front matter, cover | In progress | 2026-11-29 | laptop |
-| Usage data research | Not started | | |
-| Strategy research | Not started | | |
+| Usage data research | Done | 2026-11-29 | laptop |
+| Strategy and tooling research | Done | 2026-11-29 | laptop |
 | Scenario matrix | Not started | | |
 | Demo | Not started, awaiting go/skip | | |
 | Draft | Not started | | |
@@ -65,9 +65,58 @@ From the three 2022 posts (excluding the later UUIDv7 update). Match tone and st
 - A local `--buildDrafts` test (Hugo 0.159.1) showed a bundle `notes.md` is not published. Recheck with this post. Other bundle files can be published, so demo code stays in `companion-code/`.
 - Pushing this branch does not deploy; a pull request to `master` would run the deploy workflow.
 
-## Sources, statistics, dropped sources
+## Statistics (all last verified 2026-11-29)
 
-None yet. Record each chosen source (title, URL, one neutral line on what it supports), each statistic (source URL, last-verified date), and dropped sources.
+| Figure | Question and sample | Counts | Source |
+|---|---|---|---|
+| 35% regularly use .NET Framework (.NET 9 44%, .NET 8 56%) | "What runtimes do you regularly use?", multi-select; .NET respondents in the JetBrains 2025 survey (3,800+, 34 countries) | developers | https://lp.jetbrains.com/the-state-of-dotnet-2025/ |
+| .NET Framework 16.4% (all respondents, n=45,841), 18.1% (professionals, n=35,100) | "Extensive development work in over the past year", other frameworks and libraries; all survey takers, not only .NET; self-selected, 65,437 total | developers | https://survey.stackoverflow.co/2024/technology and /2024/methodology |
+| No .NET Framework entry found on the 2025 or 2026 technology pages | 2026: 30,903 valid responses; ASP.NET 13.9% and ASP.NET Core 19.9% (n=10,281) do not isolate 4.8 | developers | https://survey.stackoverflow.co/2026/technology/data |
+
+No source found that measures organizations, or 4.8 specifically. Post must not claim an organization-level percentage.
+
+Lifecycle: 4.8 and 4.8.1 list no end date; .NET Framework follows the Windows version it is installed on; 4.8.1 ships with future Windows; 4.6.2 ends Jan 12, 2027; 3.5 SP1 Jan 9, 2029 (https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-framework). .NET 10 LTS (Nov 11, 2025) and .NET 11 STS (Nov 10, 2026) both end Nov 14, 2028; .NET 8 and 9 ended Nov 10, 2026 (https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core).
+
+## Tooling finding
+
+- .NET Upgrade Assistant: deprecated (https://learn.microsoft.com/en-us/dotnet/core/porting/, updated 2026-06-02, and the tool's own overview page).
+- The successor docs have been renamed. As of 2026-11-19 the upgrade agent is "GitHub Copilot upgrade" and "GitHub Copilot modernization" covers Azure migration (https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview). Older pages still say "modernization".
+- https://learn.microsoft.com/en-us/dotnet/core/porting/framework-overview (updated 2025-09-16) still presents Upgrade Assistant as an option, without a deprecation label.
+- Agent needs a Copilot subscription (free tier allowed per the FAQ, updated 2026-09-25). Not tested here.
+
+## Candidate sources (read in full)
+
+| Title | URL | Supports |
+|---|---|---|
+| The State of .NET 2025 (JetBrains; vendor of .NET tools) | https://lp.jetbrains.com/the-state-of-dotnet-2025/ | 35% developer figure |
+| 2024 Developer Survey (Stack Overflow) | https://survey.stackoverflow.co/2024/technology | 16.4% and 18.1% |
+| 2026 Developer Survey (Stack Overflow) | https://survey.stackoverflow.co/2026/technology/data | no .NET Framework entry |
+| .NET Framework support policy (Microsoft) | https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-framework | 4.8 lifecycle |
+| .NET support policy (Microsoft) | https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core | modern .NET dates |
+| .NET vs. .NET Framework for server apps (Microsoft, 2026) | https://learn.microsoft.com/en-us/dotnet/standard/choosing-core-framework-server | most existing apps need not migrate; Web Forms is Framework only |
+| Things You Should Never Do, Part I (Spolsky, 2000) | https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/ | case against rewrites |
+| Lessons from 6 software rewrite stories (Caudill, 2019) | https://herbcaudill.com/words/20190219-rewrite-refactor-reinvent | six cases, mixed outcomes |
+| Characterization Testing (Feathers, 2016) | https://michaelfeathers.silvrback.com/characterization-testing | record actual behavior |
+| Legacy Seam (Fowler, 2024) | https://martinfowler.com/bliki/LegacySeam.html | seam definition attributed to Feathers |
+| Strangler Fig (Fowler, 2024) | https://martinfowler.com/bliki/StranglerFigApplication.html | gradual replacement and its transitional cost |
+| Branch By Abstraction (Fowler, 2014) | https://martinfowler.com/bliki/BranchByAbstraction.html | technique |
+| Scientist: Measure Twice, Cut Once (Toth, GitHub, 2016) | https://github.blog/developer-skills/application-development/scientist/ | parallel run; unsafe for side effects |
+| Get started with incremental migration (Microsoft) | https://learn.microsoft.com/en-us/aspnet/core/migration/fx-to-core/start | YARP proxy, adapters, leaf-first library order |
+| GitHub Copilot upgrade overview (Microsoft; sells the product) | https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview | current tool |
+| Overview of upgrading .NET apps (Microsoft) | https://learn.microsoft.com/en-us/dotnet/core/porting/ | Upgrade Assistant deprecation |
+| CoreWCF support policy (Microsoft) | https://dotnet.microsoft.com/en-us/platform/support/policy/corewcf | CoreWCF versions and support |
+| Tales from the .NET Migration Trenches (Bogard, 2023-2024) | https://www.jimmybogard.com/tales-from-the-net-migration-trenches/ | one consultant's account (anecdote) |
+| DraftKings' principles for success (Musicant, AWS blog; hosted by a cloud vendor) | https://aws.amazon.com/blogs/modernizing-with-aws/modernizing-legacy-net-applications-draftkings-principles-for-success/ | one company's account: default behavior changes |
+
+No independent large-scale migration case study found in this search; say so in the post.
+
+## Dropped sources
+
+- Aggregator, vendor-marketing, and listicle pages from search results (tier 3).
+- Sumble technology page: organization counts of unclear method, not a survey.
+- JetBrains 2021 to 2023 pages: runtime percentages are only in charts that were not extracted.
+- Medium copy of the Caudill essay: refused the fetch; the author's own site has it.
+- Feathers' book: not available to read in full here, so cite his article and Fowler's summary, not the book.
 
 ## Demo state
 
