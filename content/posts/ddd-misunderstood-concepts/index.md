@@ -12,7 +12,7 @@ tags: ["dotnet", "csharp", "architecture"]
 categories: ["programming"]
 ---
 
-Most of us have said "aggregate root" or "bounded context" in a design meeting, and most of us have been a little vague about what we meant. I include myself. The words from Eric Evans' *Domain-Driven Design* (the blue book, published in 2003) spread much further than the ideas behind them.[[1](#references)] You can have folders named `Aggregates`, `ValueObjects`, and `Repositories` and still have a model that nobody in the business would recognize.
+Plenty of developers say "aggregate root" or "bounded context" in design meetings while being a little vague about what they mean. The words from Eric Evans' *Domain-Driven Design* (the blue book, published in 2003) spread much further than the ideas behind them.[[1](#references)] You can have folders named `Aggregates`, `ValueObjects`, and `Repositories` and still have a model that nobody in the business would recognize.
 
 The usual cause is adopting the tactical patterns (entities, value objects, repositories) and leaving the strategic design (language, boundaries, and where to spend effort) on the shelf. The tactical patterns look like code, so they're easy to pick up. The strategic ones require talking to people, and they decide whether the tactical ones are drawn in the right places. I'll give bounded contexts and aggregates the most attention, using C# and a fictional online retailer.
 
@@ -73,7 +73,7 @@ None of these is proof. Boundaries are design decisions, and you will move some 
 
 **A context map is an honest picture of which bounded contexts exist and how each pair that interacts is related, technically and organizationally.**
 
-The organizational part is what gets dropped. Boxes and arrows showing API calls don't say who gets to change the contract. These are the relationships from Evans that I find most useful to recognize:
+The organizational part is what gets dropped. Boxes and arrows showing API calls don't say who gets to change the contract. Here are some of the relationships Evans describes:
 
 - **Customer/supplier.** The downstream team's needs are part of the upstream team's planning.
 - **Conformist.** The downstream team adopts the upstream model as it is, usually because it has no say. That can be a reasonable choice when the upstream model is good enough.
@@ -124,7 +124,7 @@ An adapter that copies `StatusCode` into a property on your domain class isn't a
 
 ## Core Domain: Where DDD Pays Off
 
-**The core domain is the part of your business model that sets the organization apart and therefore deserves your best design effort.**
+**The core domain is the part of your domain model that sets the organization apart and therefore deserves your best design effort.**
 
 Evans separates it from generic subdomains, which are necessary but not special. Later DDD writing, including Vaughn Vernon's, commonly adds supporting subdomains as a third category: specific to your business, but not what makes it competitive.[[3](#references)]
 
@@ -136,7 +136,7 @@ Generic | Authentication, general ledger, sending email | Buy it or use an estab
 
 Your table will differ. Pricing is core for one retailer and a spreadsheet import for another.
 
-I see this skipped often, and it's expensive. Teams wrap a settings screen in aggregates and repositories, then run out of patience before reaching the part of the system where the rules are hard. If a feature validates input and writes a row, write that code and move on. DDD earns its cost where the rules are intricate, change often, and matter to the business. I made a related argument about matching structure to complexity in [In Defense of the Repository](/posts/repository-pattern-ef-core-specifications/#where-this-loses-and-when-to-skip-it).
+Teams often skip deciding which part is core, and it's expensive. They wrap a settings screen in aggregates and repositories, then run out of patience before reaching the part of the system where the rules are hard. If a feature validates input and writes a row, write that code and move on. DDD earns its cost where the rules are intricate, change often, and matter to the business. I made a related argument about matching structure to complexity in [In Defense of the Repository](/posts/repository-pattern-ef-core-specifications/#where-this-loses-and-when-to-skip-it).
 
 ## Entities and Value Objects
 
@@ -181,7 +181,7 @@ These use get-only properties on purpose. A positional record gives you `init` a
 
 ### Record or Value Object Base Class?
 
-I start with a record. The compiler writes equality and hashing for me. The catch is that some members, collections especially, compare by their own equality, so two records holding separate lists with identical items are not equal. For one unusual type, override `Equals(T)` and `GetHashCode`. A base class earns its place when many types need rules that records don't give you, and since a record can't inherit from a class, you're choosing one or the other.
+I start with a record. The compiler writes equality and hashing for me. The catch is that some members, collections especially, compare by their own equality, so two records holding separate lists with identical items are not equal. For one unusual type, override `Equals(T)` and `GetHashCode`. A base class earns its place when many types need rules that records don't give you, and since a record can't inherit from an ordinary class, you're choosing one or the other.
 
 For a single primitive with rules, such as `Quantity`, a `readonly record struct` is a good fit. It gets generated equality and doesn't need its own heap object. The condition is that `default` must be a valid value, because it skips your constructor. Zero is a fine quantity, while an empty SKU is not, so `Sku` stays a class. A struct also can't inherit from `ValueObject`.
 
@@ -290,7 +290,7 @@ public sealed class ShippingRestriction : ValueObject
 }
 ```
 
-Two restrictions with the same hazard class and banned modes are equal, however the modes were passed in. Mark computed properties with `[NotPartOfValue]`. Otherwise equality evaluates them, and one that returns a new instance of its own type can recurse until the stack overflows. Sets and dictionaries don't promise an order, so this class isn't suitable for them as written. It also allocates on every comparison, which a simple record avoids.
+Two restrictions with the same hazard class and banned modes are equal, however the modes were passed in. Mark computed properties with `[NotPartOfValue]`. Otherwise equality evaluates them, and one that returns a new instance of its own type can recurse until the stack overflows. Sets and dictionaries don't promise an order, so the base class can't reliably compare properties of those types as written. It also allocates on every comparison, which a simple record avoids.
 
 The `DynamicallyAccessedMembers` attribute is easy to leave out because everything works without it in an ordinary build. When I removed it and published a trimmed test build, values that differed compared as equal, because the trimmer had removed properties that nothing else read. It couldn't tell which properties the reflection call needed. The warning is IL2075 when you call `GetType().GetProperties()` directly, or IL2070 when the `Type` arrives as a parameter, such as in a cache's factory lambda. The attribute tells it what to keep, and the direct call lets it verify that. Test your own trimmed build, and see [Microsoft's trimming guidance](https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/prepare-libraries-for-trimming) for other cases.[[6](#references)]
 
@@ -513,8 +513,8 @@ You may hear this | A more accurate version
 
 1. **Pick one overloaded word** in your codebase (`Customer`, `Order`, `Product`, `Account`). Ask people from two departments to define it, and note where the answers diverge. If those conversations are hard to get or hard to run, Jimmy Nilsson's [tips for collaborating with domain experts](https://jimmynilsson.com/posts/tips-for-developers-on-improving-collaboration-with-domain-experts/) are a practical place to begin.[[9](#references)]
 2. **Draw the context map you actually have**, including legacy systems and third parties. Mark who can force a change on whom.
-3. **Name your core domain** in one sentence. Compare it with where your most careful design work has gone.
-4. **Choose one aggregate and write down its invariant.** Then search for every place that changes its data without going through the root. The DDD Crew's [Aggregate Design Canvas](https://github.com/ddd-crew/aggregate-design-canvas) is a useful worksheet for thinking through invariants, concurrency conflicts, and size.[[10](#references)]
+3. **Describe your core domain** in one sentence. Compare it with where your most careful design work has gone.
+4. **Choose one aggregate and write down its invariant.** Then search for every place that changes its data without going through the root. The DDD Crew's [Aggregate Design Canvas](https://github.com/ddd-crew/aggregate-design-canvas) is one tool for thinking through invariants, concurrency conflicts, and size.[[10](#references)]
 5. **Check your transactions.** List the use cases that save more than one aggregate, and ask a domain expert how quickly each rule really needs to be true.
 6. **Replace one primitive** that has rules attached, such as a SKU or a money amount, with a value object.
 7. **Rename one class or method** to the words the business uses.
