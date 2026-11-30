@@ -84,6 +84,7 @@ I sometimes move between machines mid-post. When there's open editorial discussi
 
 ## Git / commit conventions
 
+- Stay on the `master` branch. This blog uses trunk-based development, and `draft: true` is what keeps unfinished posts off the site. Don't create or suggest new branches unless I ask. If the checkout isn't on `master`, tell me before committing anything.
 - Use [Conventional Commits](https://www.conventionalcommits.org/), **always with a scope** — `type(scope): ...`, never a bare `type: ...`. Pick whatever scope names the part of the repo the commit actually touches; common ones here are `posts` (content), `claude` (this file), `license`, `config`/`theme` (site-wide Hugo config or theme files). Much of this repo's older history is unscoped (predates this convention) — that's not something to go back and rewrite, just don't add to it.
 - Blog content changes (new posts, edits, revisions) use `feat(posts): ...` — treat published/updated content as the "feature," since that's the product of this repo.
 - Non-content documentation about a post (cross-session handoff notes, other working notes that aren't the article itself) uses `docs(posts): ...` — see "Cross-session editorial handoff notes" above.
