@@ -1,14 +1,14 @@
 ---
 title: "Domain-Driven Design: The Parts We Skip or Get Wrong"
 description: "Bounded contexts, aggregates, and the other Domain-Driven Design ideas that developers use loosely, with precise definitions, C# examples, and ways to spot misuse"
-date: 2026-11-27T21:55:05-05:00
-draft: true
+date: 2026-12-01T09:57:28-05:00
+draft: false
 cover:
   image: Glowing-Hexagonal-Domain-Core.png
   alt: "A glowing cluster of hexagons at the center of concentric rings, linked by arrows to surrounding cubes and data stores"
   caption: "Image created by author using [ChatGPT](https://chatgpt.com/)"
 ShowToc: true
-tags: ["dotnet", "csharp", "architecture"]
+tags: ["dotnet", "csharp", "architecture", "ddd"]
 categories: ["programming"]
 ---
 
