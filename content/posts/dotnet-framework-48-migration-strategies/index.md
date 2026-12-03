@@ -38,7 +38,7 @@ The Stack Overflow figures count every developer who answered that question, whe
 
 In short, a meaningful share of surveyed developers still touch .NET Framework. How many organizations that represents, and how many are on 4.8, I can't tell you. If someone quotes you a percentage of companies, ask who was counted.
 
-## The clock you do and do not have
+## What the support dates say
 
 .NET Framework 4.8 and 4.8.1 have no published end-of-support date. .NET Framework is a Windows component that follows the lifecycle of the Windows version it is installed on, and 4.8.1 will ship with future Windows releases. Check your servers before relaxing, though, because version 4.6.2 reaches end of support on January 12, 2027.[[4](#references)]
 
