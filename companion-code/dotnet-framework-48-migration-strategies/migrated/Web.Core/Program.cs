@@ -14,13 +14,12 @@ if (builder.Configuration.GetValue("MatchLegacyJson", true))
 var app = builder.Build();
 string legacyUrl = app.Configuration["LegacyUrl"]!;
 
-// Migrated route: served here.
+// Migrated route: served by .NET 10.
 app.MapGet("/Quote/Get", (string sku, int quantity, double unitPrice) =>
     new QuoteCalculator().Calculate(sku, quantity, unitPrice));
 
-// Everything else still goes to the .NET Framework app.
-// Pass the browser's Host header through. Without it the proxy sends
-// "host.docker.internal", which IIS Express rejects with a 400.
+// Everything else goes to the .NET Framework app.
+// Keep the browser's Host header; IIS Express rejects "host.docker.internal".
 app.MapForwarder("/{**catch-all}", legacyUrl,
     transforms => transforms.AddOriginalHost(true));
 

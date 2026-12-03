@@ -3,7 +3,7 @@
 Companion code for the post [`dotnet-framework-48-migration-strategies`](../../content/posts/dotnet-framework-48-migration-strategies/index.md). It is a deliberately tiny quoting app (ASP.NET MVC 5, a class library, and a WCF service on .NET Framework 4.8), migrated two ways:
 
 1. Characterization tests, then project by project from the bottom (library, then WCF to CoreWCF).
-2. A strangler fig: an ASP.NET Core app on .NET 10 with YARP in front, serving one route itself and forwarding the rest.
+2. A Strangler Fig: an ASP.NET Core app on .NET 10 with YARP in front, serving one route itself and forwarding the rest.
 
 The library contains behaviors chosen because I expected them to differ on modern .NET. It is a demonstration, not evidence of how often these problems occur.
 
@@ -30,9 +30,9 @@ Run the commands from this folder in PowerShell.
 ## 1. Characterization tests
 
 ```powershell
-dotnet test tests/Pricing.Tests -f net48                                # 4 pass
+dotnet test tests/Pricing.Tests -f net48                                # 5 pass
 dotnet test tests/Pricing.Tests -f net10.0                              # 2 fail
-dotnet test tests/Pricing.Tests -p:PricingUnderTest=Pricing             # 4 pass on both
+dotnet test tests/Pricing.Tests -p:PricingUnderTest=Pricing             # 5 pass on both
 ```
 
 The .NET 10 runs also work in Docker:
@@ -40,7 +40,7 @@ The .NET 10 runs also work in Docker:
 ```powershell
 docker build -f Dockerfile.tests -t quotes-tests .
 docker run --rm quotes-tests                                            # 2 fail
-docker run --rm -e PricingUnderTest=Pricing quotes-tests                # 4 pass
+docker run --rm -e PricingUnderTest=Pricing quotes-tests                # 5 pass
 ```
 
 ## 2. Legacy app
