@@ -1,0 +1,14 @@
+$ TargetFramework=net10.0 dotnet build ValueEquality.Library --property:IsTrimmable=true
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Library/ValueEquality.Library.csproj (in 245 ms).
+/work/src/ValueEquality.Reflection/ValueObject.cs(75,21): warning IL2075: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicProperties' in call to 'System.Type.GetProperties(BindingFlags)'. The return value of method 'System.Object.GetType()' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/ValueEquality.Library/ValueEquality.Library.csproj]
+  ValueEquality.Library -> /work/src/ValueEquality.Library/bin/Debug/net10.0/ValueEquality.Library.dll
+
+Build succeeded.
+
+/work/src/ValueEquality.Reflection/ValueObject.cs(75,21): warning IL2075: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicProperties' in call to 'System.Type.GetProperties(BindingFlags)'. The return value of method 'System.Object.GetType()' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/ValueEquality.Library/ValueEquality.Library.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.47
+exit code: 0

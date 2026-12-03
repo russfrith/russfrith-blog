@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ValueEquality</AssemblyName>
+    <DefineConstants Condition="'$(CustomEquality)' == 'true'">$(DefineConstants);CUSTOM_EQUALITY</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Shared/Checks.cs" />
+  </ItemGroup>
+
+</Project>

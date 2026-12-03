@@ -1,0 +1,9 @@
+$ TargetFramework=net10.0 dotnet publish Patterns -c Release -r linux-x64 --self-contained true -o /work/out --property:Pattern=P5a --property:PublishAot=true
+  Determining projects to restore...
+  Restored /work/src/Patterns/Patterns.csproj (in 301 ms).
+/work/src/Patterns/P5a/Program.cs(12,27): warning IL3050: Using member 'System.Type.MakeGenericType(params Type[])' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. The native code for this instantiation might not be available at runtime. [/work/src/Patterns/Patterns.csproj]
+  Patterns -> /work/src/Patterns/bin/Release/net10.0/linux-x64/Patterns.dll
+  Generating native code
+/work/src/Patterns/P5a/Program.cs(12): AOT analysis warning IL3050: Patterns.Program.Demo(): Using member 'System.Type.MakeGenericType(Type[])' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. The native code for this instantiation might not be available at runtime. [/work/src/Patterns/Patterns.csproj]
+  Patterns -> /work/out/
+exit code: 0

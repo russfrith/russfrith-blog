@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- repro.sh sets this to match the SDK in the container. -->
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

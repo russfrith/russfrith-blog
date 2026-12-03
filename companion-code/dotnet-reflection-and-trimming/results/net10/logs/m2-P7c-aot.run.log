@@ -1,0 +1,4 @@
+JsonSerializer.IsReflectionEnabledByDefault: False
+json: {"Id":7,"Customer":"Ada"}
+PASS  works
+exit code: 0

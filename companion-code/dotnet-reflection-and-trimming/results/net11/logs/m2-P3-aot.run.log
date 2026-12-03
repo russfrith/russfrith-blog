@@ -1,0 +1,3 @@
+MissingMethodException: No parameterless constructor defined for type 'Patterns.SalesReport'.
+FAIL  throws
+exit code: 2

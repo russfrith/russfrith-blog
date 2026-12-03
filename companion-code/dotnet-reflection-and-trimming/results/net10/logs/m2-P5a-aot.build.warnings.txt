@@ -1,0 +1,2 @@
+/work/src/Patterns/P5a/Program.cs(12): AOT analysis warning IL3050: Patterns.Program.Demo(): Using member 'System.Type.MakeGenericType(Type[])' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. The native code for this instantiation might not be available at runtime.
+/work/src/Patterns/P5a/Program.cs(12,27): warning IL3050: Using member 'System.Type.MakeGenericType(params Type[])' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. The native code for this instantiation might not be available at runtime.

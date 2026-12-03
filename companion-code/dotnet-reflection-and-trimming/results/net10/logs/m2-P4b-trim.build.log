@@ -1,0 +1,9 @@
+$ TargetFramework=net10.0 dotnet publish Patterns -c Release -r linux-x64 --self-contained true -o /work/out --property:Pattern=P4b --property:PublishTrimmed=true
+  Determining projects to restore...
+  Restored /work/src/Patterns/Patterns.csproj (in 234 ms).
+/work/src/Patterns/P4b/Program.cs(13,22): warning IL2075: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicMethods' in call to 'System.Type.GetMethod(String)'. The return value of method 'System.Object.GetType()' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/Patterns/Patterns.csproj]
+  Patterns -> /work/src/Patterns/bin/Release/net10.0/linux-x64/Patterns.dll
+  Optimizing assemblies for size. This process might take a while.
+/work/src/Patterns/P4b/Program.cs(13,9): Trim analysis warning IL2075: Patterns.Program.Demo(): 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicMethods' in call to 'System.Type.GetMethod(String)'. The return value of method 'System.Object.GetType()' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/Patterns/Patterns.csproj]
+  Patterns -> /work/out/
+exit code: 0

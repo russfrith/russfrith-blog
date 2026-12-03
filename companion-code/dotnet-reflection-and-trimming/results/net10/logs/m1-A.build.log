@@ -1,0 +1,11 @@
+$ TargetFramework=net10.0 dotnet build ValueEquality.Reflection
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj (in 93 ms).
+  ValueEquality.Reflection -> /work/src/ValueEquality.Reflection/bin/Debug/net10.0/ValueEquality.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.90
+exit code: 0

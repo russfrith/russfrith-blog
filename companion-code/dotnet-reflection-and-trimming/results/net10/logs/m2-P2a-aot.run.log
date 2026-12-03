@@ -1,0 +1,3 @@
+TypeLoadException: Could not resolve type 'Patterns.CsvFormatter' in assembly 'Patterns, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+FAIL  throws
+exit code: 2

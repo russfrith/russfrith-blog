@@ -1,0 +1,3 @@
+formatted: a b
+FAIL  silently wrong
+exit code: 1

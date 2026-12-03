@@ -1,0 +1,14 @@
+Reflection sees on ShippingRestriction: HazardClass
+Reflection sees on Label: (none)
+ShippingRestriction("3", "Air") == ShippingRestriction("8", "Sea"): False
+
+PASS  same values are equal
+PASS  same values have the same hash code
+PASS  different hazard classes are not equal
+FAIL  different banned modes are not equal
+PASS  a HashSet keeps two different values
+PASS  a [NotPartOfValue] property is ignored
+FAIL  different label codes are not equal
+
+CHECKS: 5 passed, 2 failed
+exit code: 1

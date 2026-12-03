@@ -1,0 +1,31 @@
+# One command runs everything:  docker compose run --rm repro
+#
+# "repro" depends on "repro-net11", so Compose runs the .NET 11 matrices first
+# and then the .NET 10 matrices. To skip .NET 11:
+#   docker compose run --rm --no-deps repro
+
+x-repro: &repro
+  volumes:
+    - ./:/repro:ro
+    - ./results:/results
+
+services:
+  repro:
+    <<: *repro
+    build:
+      context: .
+      args:
+        SDK_IMAGE: mcr.microsoft.com/dotnet/sdk:10.0.404-noble-aot@sha256:c043e5bd97f76f9dd14a5152303f54d4dd65b7c1114019d28a75829d9c32b6c8
+    depends_on:
+      repro-net11:
+        condition: service_completed_successfully
+
+  repro-net11:
+    <<: *repro
+    build:
+      context: .
+      args:
+        SDK_IMAGE: mcr.microsoft.com/dotnet/sdk:11.0.100-resolute-aot@sha256:b9ddcead074e2fc9338c3427f8f0e212e2cd4783ea26c8853ea412221518d1af
+    environment:
+      # Differences on .NET 11 are reported in its tables but do not fail the run.
+      REPRO_STRICT: "0"

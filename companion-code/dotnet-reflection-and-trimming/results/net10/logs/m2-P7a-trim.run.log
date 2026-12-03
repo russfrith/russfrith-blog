@@ -1,0 +1,4 @@
+JsonSerializer.IsReflectionEnabledByDefault: False
+InvalidOperationException: Reflection-based serialization has been disabled for this application. Either use the source generator APIs or explicitly configure the 'JsonSerializerOptions.TypeInfoResolver' property.
+FAIL  throws
+exit code: 2

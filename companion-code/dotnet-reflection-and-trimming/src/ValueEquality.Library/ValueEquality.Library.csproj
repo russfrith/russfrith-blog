@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The base class on its own, as a library, to see what IsTrimmable reports at build. -->
+  <ItemGroup>
+    <Compile Include="../ValueEquality.Reflection/ValueObject.cs" />
+  </ItemGroup>
+
+</Project>

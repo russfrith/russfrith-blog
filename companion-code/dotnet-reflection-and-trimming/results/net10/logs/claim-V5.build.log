@@ -1,0 +1,9 @@
+$ TargetFramework=net10.0 dotnet publish ValueEquality.Reflection -c Release -r linux-x64 --self-contained true -o /work/out --property:Factory=true --property:Annotate=true --property:AnnotateLambda=true --property:PublishTrimmed=true
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj (in 267 ms).
+/work/src/ValueEquality.Reflection/ValueObject.cs(55,35): warning IL2111: Method 'lambda expression' with parameters or return value with `DynamicallyAccessedMembersAttribute` is accessed via reflection. Trimmer can't guarantee availability of the requirements of the method. [/work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj]
+  ValueEquality.Reflection -> /work/src/ValueEquality.Reflection/bin/Release/net10.0/linux-x64/ValueEquality.dll
+  Optimizing assemblies for size. This process might take a while.
+/work/src/ValueEquality.Reflection/ValueObject.cs(55,9): Trim analysis warning IL2111: ValueObject.Properties(): Method 'ValueObject.<>c.<Properties>b__11_0(Type)' with parameters or return value with `DynamicallyAccessedMembersAttribute` is accessed via reflection. Trimmer can't guarantee availability of the requirements of the method. [/work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj]
+  ValueEquality.Reflection -> /work/out/
+exit code: 0

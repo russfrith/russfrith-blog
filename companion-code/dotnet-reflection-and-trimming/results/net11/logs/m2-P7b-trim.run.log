@@ -1,0 +1,4 @@
+JsonSerializer.IsReflectionEnabledByDefault: True
+json: {}
+FAIL  silently wrong
+exit code: 1

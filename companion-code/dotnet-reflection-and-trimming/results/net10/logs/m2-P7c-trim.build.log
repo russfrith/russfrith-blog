@@ -1,0 +1,7 @@
+$ TargetFramework=net10.0 dotnet publish Patterns -c Release -r linux-x64 --self-contained true -o /work/out --property:Pattern=P7c --property:PublishTrimmed=true
+  Determining projects to restore...
+  Restored /work/src/Patterns/Patterns.csproj (in 287 ms).
+  Patterns -> /work/src/Patterns/bin/Release/net10.0/linux-x64/Patterns.dll
+  Optimizing assemblies for size. This process might take a while.
+  Patterns -> /work/out/
+exit code: 0

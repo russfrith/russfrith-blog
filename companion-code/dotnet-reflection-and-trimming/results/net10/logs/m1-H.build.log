@@ -1,0 +1,7 @@
+$ TargetFramework=net10.0 dotnet publish ValueEquality.Record -c Release -r linux-x64 --self-contained true -o /work/out --property:PublishTrimmed=true
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Record/ValueEquality.Record.csproj (in 292 ms).
+  ValueEquality.Record -> /work/src/ValueEquality.Record/bin/Release/net10.0/linux-x64/ValueEquality.dll
+  Optimizing assemblies for size. This process might take a while.
+  ValueEquality.Record -> /work/out/
+exit code: 0

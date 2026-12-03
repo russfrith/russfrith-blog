@@ -1,0 +1,3 @@
+MissingMethodException: Cannot dynamically create an instance of type 'Patterns.SalesReport'. Reason: No parameterless constructor defined.
+FAIL  throws
+exit code: 2

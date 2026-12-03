@@ -1,0 +1,13 @@
+$ TargetFramework=net11.0 dotnet build ValueEquality.Reflection --property:EnableTrimAnalyzer=true --property:WarningsAsErrors=IL2075
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj (in 13 ms).
+/work/src/ValueEquality.Reflection/ValueObject.cs(75,21): error IL2075: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicProperties' in call to 'System.Type.GetProperties(BindingFlags)'. The return value of method 'System.Object.GetType()' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj]
+
+Build FAILED.
+
+/work/src/ValueEquality.Reflection/ValueObject.cs(75,21): error IL2075: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicProperties' in call to 'System.Type.GetProperties(BindingFlags)'. The return value of method 'System.Object.GetType()' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:00.19
+exit code: 1

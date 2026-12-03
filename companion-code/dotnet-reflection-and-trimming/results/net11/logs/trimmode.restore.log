@@ -1,0 +1,4 @@
+$ TargetFramework=net11.0 dotnet restore ValueEquality.Reflection -r linux-x64 --property:PublishTrimmed=true
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj (in 23 ms).
+exit code: 0

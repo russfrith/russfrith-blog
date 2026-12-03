@@ -1,0 +1,7 @@
+$ TargetFramework=net11.0 dotnet publish ValueEquality.Components -c Release -r linux-x64 --self-contained true -o /work/out --property:PublishTrimmed=true
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Components/ValueEquality.Components.csproj (in 14 ms).
+  ValueEquality.Components -> /work/src/ValueEquality.Components/bin/Release/net11.0/linux-x64/ValueEquality.dll
+  Optimizing assemblies for size. This process might take a while.
+  ValueEquality.Components -> /work/out/
+exit code: 0

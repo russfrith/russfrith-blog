@@ -1,0 +1,58 @@
+matrix1	A	none	n/a	pass (7 of 7)	n/a
+matrix1	A2	none	none	pass (7 of 7)	78.84 MiB
+matrix1	B	IL2075 x1	IL2075 x1	FAIL (3 of 7 pass)	22.92 MiB
+matrix1	C	IL2075 x1	IL2075 x1	pass (7 of 7)	22.92 MiB
+matrix1	C2	IL2075 x1	IL2075 x1	FAIL (5 of 7 pass)	22.92 MiB
+matrix1	D	none	none	pass (7 of 7)	22.92 MiB
+matrix1	E0	IL2075 x1	IL2075 x1	FAIL (3 of 7 pass)	1.95 MiB
+matrix1	E	none	none	pass (7 of 7)	1.99 MiB
+matrix1	F	none	none	FAIL (3 of 7 pass)	22.92 MiB
+matrix1	G	none	none	pass (7 of 7)	22.87 MiB
+matrix1	H0	none	n/a	FAIL (4 of 7 pass)	n/a
+matrix1	H	none	none	FAIL (4 of 7 pass)	22.86 MiB
+matrix1	H2	none	none	pass (7 of 7)	22.86 MiB
+claims	V1	IL2075 x1	IL2075 x1	FAIL (3 of 7 pass)	22.92 MiB
+claims	V2	none	none	pass (7 of 7)	22.92 MiB
+claims	V3	IL2070 x1	IL2070 x1	FAIL (3 of 7 pass)	22.92 MiB
+claims	V4	IL2070 x1	IL2070 x1	pass (7 of 7)	22.92 MiB
+claims	V5	IL2111 x1	IL2111 x1	pass (7 of 7)	22.92 MiB
+claims	V6	IL2075 x1	IL2075 x1	pass (7 of 7)	22.92 MiB
+trimmode	T1	IL2075 x1	IL2075 x1	FAIL (3 of 7 pass)	22.92 MiB
+trimmode	T2	IL2075 x1	IL2075 x1	FAIL (3 of 7 pass)	22.92 MiB
+trimmode	T3	IL2075 x1	IL2075 x1	pass (7 of 7)	22.95 MiB
+trimmode	T4	IL2075 x1	IL2075 x1	FAIL (3 of 7 pass)	22.92 MiB
+surfacing	S1	none	none	exit 0	-
+surfacing	S2	IL2075 x1	none	exit 0	-
+surfacing	S3	IL2075 x1	none	exit 0	-
+surfacing	S4	none	none	exit 0	-
+surfacing	S5	IL2075 x1	none	exit 0	-
+surfacing	S6	none	IL2075 x1	exit 1	-
+surfacing	S7	none	IL2075 x1	exit 1	-
+surfacing	S8	none	IL2075 x1	exit 1	-
+matrix2	P1	none	none	works	-
+matrix2-aot	P1	-	none	works	-
+matrix2	P2a	IL2057 x1	IL2057 x1	throws	-
+matrix2-aot	P2a	-	IL2057 x1	throws	-
+matrix2	P2b	IL2057 x1	IL2057 x1	silently wrong	-
+matrix2-aot	P2b	-	IL2057 x1	silently wrong	-
+matrix2	P2c	IL2057 x1	IL2057 x1	works	-
+matrix2-aot	P2c	-	IL2057 x1	works	-
+matrix2	P3	IL2067 x1	IL2067 x1	throws	-
+matrix2-aot	P3	-	IL2067 x1	throws	-
+matrix2	P4a	none	none	works	-
+matrix2-aot	P4a	-	none	works	-
+matrix2	P4b	IL2075 x1	IL2075 x1	silently wrong	-
+matrix2-aot	P4b	-	IL2075 x1	silently wrong	-
+matrix2	P5a	none	none	works	-
+matrix2-aot	P5a	-	IL3050 x1	throws	-
+matrix2	P5b	none	none	works	-
+matrix2-aot	P5b	-	IL3050 x1	throws	-
+matrix2	P6	IL2026 x1, IL2067 x1	IL2026 x1, IL2067 x1	silently wrong	-
+matrix2-aot	P6	-	IL2026 x1, IL2067 x1	throws	-
+matrix2	P7a	IL2026 x1	IL2026 x1	throws	-
+matrix2-aot	P7a	-	IL2026 x1, IL3050 x1	throws	-
+matrix2	P7b	IL2026 x1	IL2026 x1	silently wrong	-
+matrix2-aot	P7b	-	IL2026 x1, IL3050 x1	silently wrong	-
+matrix2	P7c	none	none	works	-
+matrix2-aot	P7c	-	none	works	-
+surfacing	run-with-publishtrimmed	-	-	throws	-

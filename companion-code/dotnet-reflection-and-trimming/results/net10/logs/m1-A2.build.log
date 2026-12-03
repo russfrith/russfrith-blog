@@ -1,0 +1,6 @@
+$ TargetFramework=net10.0 dotnet publish ValueEquality.Reflection -c Release -r linux-x64 --self-contained true -o /work/out --property:PublishTrimmed=false
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj (in 3.44 sec).
+  ValueEquality.Reflection -> /work/src/ValueEquality.Reflection/bin/Release/net10.0/linux-x64/ValueEquality.dll
+  ValueEquality.Reflection -> /work/out/
+exit code: 0

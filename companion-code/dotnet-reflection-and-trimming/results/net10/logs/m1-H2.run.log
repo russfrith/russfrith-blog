@@ -1,0 +1,12 @@
+ShippingRestriction("3", "Air") == ShippingRestriction("8", "Sea"): False
+
+PASS  same values are equal
+PASS  same values have the same hash code
+PASS  different hazard classes are not equal
+PASS  different banned modes are not equal
+PASS  a HashSet keeps two different values
+PASS  a [NotPartOfValue] property is ignored
+PASS  different label codes are not equal
+
+CHECKS: 7 passed, 0 failed
+exit code: 0

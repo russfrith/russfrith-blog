@@ -1,0 +1,4 @@
+default exporter: csv
+MissingMethodException: No parameterless constructor defined for type 'Patterns.CsvExporter'.
+FAIL  throws
+exit code: 2

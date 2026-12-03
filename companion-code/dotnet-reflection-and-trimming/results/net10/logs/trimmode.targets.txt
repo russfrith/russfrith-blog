@@ -1,0 +1,6 @@
+# Places where the SDK and its trimming targets set TrimMode
+/root/.nuget/packages/microsoft.net.illink.tasks/10.0.15/build/Microsoft.NET.ILLink.targets:236:      <TrimMode Condition="'$(TrimMode)' == ''">full</TrimMode>
+/root/.nuget/packages/microsoft.net.illink.tasks/10.0.15/tools/net/build/Microsoft.NET.ILLink.targets:236:      <TrimMode Condition="'$(TrimMode)' == ''">full</TrimMode>
+/root/.nuget/packages/microsoft.net.illink.tasks/10.0.15/tools/netframework/build/Microsoft.NET.ILLink.targets:236:      <TrimMode Condition="'$(TrimMode)' == ''">full</TrimMode>
+/usr/share/dotnet/sdk/10.0.404/Sdks/Microsoft.NET.Sdk.BlazorWebAssembly/targets/Microsoft.NET.Sdk.BlazorWebAssembly.Current.props:22:    <TrimMode Condition="'$(TrimMode)' == ''">partial</TrimMode>
+/usr/share/dotnet/sdk/10.0.404/Sdks/Microsoft.NET.Sdk.Publish/targets/Microsoft.NET.Sdk.Publish.targets:103:    <TrimMode Condition="'$(TrimMode)' == '' And

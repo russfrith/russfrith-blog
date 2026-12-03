@@ -1,0 +1,14 @@
+$ TargetFramework=net10.0 dotnet build Patterns --property:Pattern=P7a --property:PublishTrimmed=true
+  Determining projects to restore...
+  Restored /work/src/Patterns/Patterns.csproj (in 324 ms).
+/work/src/Patterns/P7a/Program.cs(15,20): warning IL2026: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresUnreferencedCodeAttribute' can break functionality when trimming application code. JSON serialization and deserialization might require types that cannot be statically analyzed. Use the overload that takes a JsonTypeInfo or JsonSerializerContext, or make sure all of the required types are preserved. [/work/src/Patterns/Patterns.csproj]
+  Patterns -> /work/src/Patterns/bin/Debug/net10.0/Patterns.dll
+
+Build succeeded.
+
+/work/src/Patterns/P7a/Program.cs(15,20): warning IL2026: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresUnreferencedCodeAttribute' can break functionality when trimming application code. JSON serialization and deserialization might require types that cannot be statically analyzed. Use the overload that takes a JsonTypeInfo or JsonSerializerContext, or make sure all of the required types are preserved. [/work/src/Patterns/Patterns.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.58
+exit code: 0

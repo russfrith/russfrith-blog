@@ -1,0 +1,4 @@
+default exporter: csv
+found 1 of 3 exporters: csv
+FAIL  silently wrong
+exit code: 1

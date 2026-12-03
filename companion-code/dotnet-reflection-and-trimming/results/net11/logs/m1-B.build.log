@@ -1,0 +1,9 @@
+$ TargetFramework=net11.0 dotnet publish ValueEquality.Reflection -c Release -r linux-x64 --self-contained true -o /work/out --property:PublishTrimmed=true
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj (in 435 ms).
+/work/src/ValueEquality.Reflection/ValueObject.cs(75,21): warning IL2075: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicProperties' in call to 'System.Type.GetProperties(BindingFlags)'. The return value of method 'System.Object.GetType()' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj]
+  ValueEquality.Reflection -> /work/src/ValueEquality.Reflection/bin/Release/net11.0/linux-x64/ValueEquality.dll
+  Optimizing assemblies for size. This process might take a while.
+/work/src/ValueEquality.Reflection/ValueObject.cs(75,9): Trim analysis warning IL2075: ValueObject.Properties(): 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicProperties' in call to 'System.Type.GetProperties(BindingFlags)'. The return value of method 'System.Object.GetType()' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/ValueEquality.Reflection/ValueEquality.Reflection.csproj]
+  ValueEquality.Reflection -> /work/out/
+exit code: 0

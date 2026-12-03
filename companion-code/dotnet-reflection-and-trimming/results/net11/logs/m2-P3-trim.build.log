@@ -1,0 +1,9 @@
+$ TargetFramework=net11.0 dotnet publish Patterns -c Release -r linux-x64 --self-contained true -o /work/out --property:Pattern=P3 --property:PublishTrimmed=true
+  Determining projects to restore...
+  Restored /work/src/Patterns/Patterns.csproj (in 9 ms).
+/work/src/Patterns/P3/Program.cs(16,48): warning IL2067: 'type' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicParameterlessConstructor' in call to 'System.Activator.CreateInstance(Type)'. The parameter 'type' of method 'Patterns.Program.Create(Type)' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/Patterns/Patterns.csproj]
+  Patterns -> /work/src/Patterns/bin/Release/net11.0/linux-x64/Patterns.dll
+  Optimizing assemblies for size. This process might take a while.
+/work/src/Patterns/P3/Program.cs(16,48): Trim analysis warning IL2067: Patterns.Program.Create(Type): 'type' argument does not satisfy 'DynamicallyAccessedMemberTypes.PublicParameterlessConstructor' in call to 'System.Activator.CreateInstance(Type)'. The parameter 'type' of method 'Patterns.Program.Create(Type)' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to. [/work/src/Patterns/Patterns.csproj]
+  Patterns -> /work/out/
+exit code: 0

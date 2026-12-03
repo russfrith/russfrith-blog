@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ValueEquality</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Each matrix row turns on some of these from the command line, e.g. -p:Annotate=true -->
+  <PropertyGroup>
+    <DefineConstants Condition="'$(Annotate)' == 'true'">$(DefineConstants);ANNOTATE</DefineConstants>
+    <DefineConstants Condition="'$(Suppress)' == 'true'">$(DefineConstants);SUPPRESS</DefineConstants>
+    <DefineConstants Condition="'$(DirectRead)' == 'all'">$(DefineConstants);DIRECT_READ;DIRECT_READ_ALL</DefineConstants>
+    <DefineConstants Condition="'$(DirectRead)' == 'one'">$(DefineConstants);DIRECT_READ</DefineConstants>
+    <DefineConstants Condition="'$(Factory)' == 'true'">$(DefineConstants);FACTORY</DefineConstants>
+    <DefineConstants Condition="'$(AnnotateLambda)' == 'true'">$(DefineConstants);ANNOTATE_LAMBDA</DefineConstants>
+    <DefineConstants Condition="'$(NonPublic)' == 'true'">$(DefineConstants);NON_PUBLIC</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Shared/Checks.cs" />
+  </ItemGroup>
+
+</Project>

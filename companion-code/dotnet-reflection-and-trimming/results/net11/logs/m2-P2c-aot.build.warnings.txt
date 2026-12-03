@@ -1,0 +1,2 @@
+/work/src/Patterns/P2c/Program.cs(15): Trim analysis warning IL2057: Patterns.Program.Demo(): Unrecognized value passed to the parameter 'typeName' of method 'System.Type.GetType(String,Boolean)'. It's not possible to guarantee the availability of the target type.
+/work/src/Patterns/P2c/Program.cs(15,20): warning IL2057: Unrecognized value passed to the parameter 'typeName' of method 'System.Type.GetType(String, Boolean)'. It's not possible to guarantee the availability of the target type.

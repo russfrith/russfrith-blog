@@ -1,0 +1,11 @@
+$ TargetFramework=net11.0 dotnet build ValueEquality.Library
+  Determining projects to restore...
+  Restored /work/src/ValueEquality.Library/ValueEquality.Library.csproj (in 0.8 ms).
+  ValueEquality.Library -> /work/src/ValueEquality.Library/bin/Debug/net11.0/ValueEquality.Library.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.12
+exit code: 0

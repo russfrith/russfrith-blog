@@ -1,0 +1,11 @@
+$ TargetFramework=net10.0 dotnet build Patterns --property:Pattern=P7a
+  Determining projects to restore...
+  Restored /work/src/Patterns/Patterns.csproj (in 79 ms).
+  Patterns -> /work/src/Patterns/bin/Debug/net10.0/Patterns.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.22
+exit code: 0

@@ -1,0 +1,9 @@
+$ TargetFramework=net10.0 dotnet publish Patterns -c Release -r linux-x64 --self-contained true -o /work/out --property:Pattern=P2a --property:PublishAot=true
+  Determining projects to restore...
+  Restored /work/src/Patterns/Patterns.csproj (in 299 ms).
+/work/src/Patterns/P2a/Program.cs(12,20): warning IL2057: Unrecognized value passed to the parameter 'typeName' of method 'System.Type.GetType(String, Boolean)'. It's not possible to guarantee the availability of the target type. [/work/src/Patterns/Patterns.csproj]
+  Patterns -> /work/src/Patterns/bin/Release/net10.0/linux-x64/Patterns.dll
+  Generating native code
+/work/src/Patterns/P2a/Program.cs(12): Trim analysis warning IL2057: Patterns.Program.Demo(): Unrecognized value passed to the parameter 'typeName' of method 'System.Type.GetType(String,Boolean)'. It's not possible to guarantee the availability of the target type. [/work/src/Patterns/Patterns.csproj]
+  Patterns -> /work/out/
+exit code: 0
