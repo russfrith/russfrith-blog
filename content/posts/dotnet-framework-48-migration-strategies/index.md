@@ -16,7 +16,7 @@ categories: ["programming"]
 
 How many teams are really still on .NET Framework 4.8? I wanted to open with a clean number, and I could not find one. The public figures count developers, they lump every version of .NET Framework together, and they come from people who chose to answer a survey. None that I found tells you how many companies run 4.8 in production.
 
-That gap matters if you lead a .NET team or sign off on its budget. "Everyone has moved" and "everyone is still on it" are both comfortable stories, and either can mislead you. This post covers the data, the main migration strategies, where each fits, what happened when I tried two, and when I would leave things alone. I assume a system that earns money today and a team that also ships features.
+That gap matters if you lead a .NET team or approve its budget, because it is tempting to fill it with an assumption. If you believe everyone else has moved, you may migrate out of fear of falling behind. If you believe everyone is still on 4.8, you may put off a move you actually need. This post covers the data, the main migration strategies, where each fits, what happened when I tried two, and when I would leave things alone. I assume a system that earns money today and a team that also ships features.
 
 ## What the numbers say
 
@@ -26,9 +26,11 @@ That gap matters if you lead a .NET team or sign off on its budget. "Everyone ha
 | Stack Overflow, 2024[[2](#references)] | All respondents to that question (45,841) | 16.4% did extensive work with it in the past year |
 | Stack Overflow, 2024 | Professional developers (35,100) | 18.1% |
 
+Neither survey has published an updated .NET Framework figure as of this writing; Stack Overflow dropped the entry from its 2026 results.
+
 The JetBrains question, "What runtimes do you regularly use?", allowed several answers. The same chart shows 56% using .NET 8 and 44% using .NET 9, so some of the 35% surely work in both worlds. JetBrains also sells .NET tools, and its respondents are not a random draw from the industry.
 
-The Stack Overflow figures count every developer who answered that question, whether or not they write .NET, so comparing 16.4% with 35% tells you nothing about a trend. I did not find a .NET Framework entry in the 2026 technology results. They list ASP.NET and ASP.NET Core, neither of which isolates version 4.8.[[3](#references)]
+The Stack Overflow figures count every developer who answered that question, whether or not they write .NET, so comparing 16.4% with 35% tells you nothing about a trend. The 2026 results list ASP.NET and ASP.NET Core, neither of which isolates version 4.8.[[3](#references)]
 
 In short, a meaningful share of surveyed developers still touch .NET Framework. How many organizations that represents, and how many are on 4.8, I cannot tell you. If someone quotes you a percentage of companies, ask who was counted.
 
@@ -81,13 +83,13 @@ This suits a calculation or permissions engine where wrong answers are expensive
 
 The case here is speed. Project files, package references and well-known API replacements are repetitive work, which is what tools are for.
 
-The tool names need care. Microsoft's upgrade overview says .NET Upgrade Assistant is deprecated and no longer actively developed, and points to the GitHub Copilot modernization agent.[[13](#references)] As of November 29, 2026, newer documentation calls the code upgrade agent GitHub Copilot upgrade and sends Azure migration work to GitHub Copilot modernization. Meanwhile, an older porting overview still presents Upgrade Assistant as an option without a deprecation notice.[[14](#references)] I treat the newest page as current and suggest you check again.
+Microsoft has renamed its upgrade tooling more than once. The original .NET Upgrade Assistant is deprecated.[[13](#references)] Its replacement, an AI agent now called GitHub Copilot upgrade, handles code upgrades, and a separate product, GitHub Copilot modernization, handles moving apps to Azure.[[14](#references)] Some older Microsoft pages still recommend Upgrade Assistant, so check the date on whatever you read.
 
-Microsoft, which sells Copilot, describes an agent that assesses the solution, writes a plan, applies changes as separate commits and validates builds and tests, working bottom-up, top-down or all at once.[[15](#references)] I did not test it. My view is that it belongs inside one of the other schools. An agent can do much of the typing, but a passing build does not show that behavior survived.
+Microsoft, which sells Copilot, describes an agent that assesses the solution, writes a plan, applies changes as separate commits and validates builds and tests, working bottom-up, top-down or all at once.[[14](#references)] I did not test it. My view is that it belongs inside one of the other schools. An agent can do much of the typing, but a passing build does not show that behavior survived.
 
 ### Not migrating
 
-Microsoft's own server guidance says, "In most cases, you don't need to migrate your existing applications to .NET." It recommends using modern .NET when you extend them.[[16](#references)] This school has three versions:
+Microsoft's own server guidance says, "In most cases, you don't need to migrate your existing applications to .NET." It recommends using modern .NET when you extend them.[[15](#references)] This school has three versions:
 
 - **Stay and harden.** Get to 4.8.1 where your Windows versions allow, keep patching and add tests around risky parts.
 - **Isolate.** Freeze the old system behind a clear interface and build new capabilities in new services.
@@ -102,7 +104,7 @@ Treat the second column as a position to argue with.
 | Scenario | Best starting fit | Why | Main risk |
 |---|---|---|---|
 | MVC or Web API | Strangler fig with YARP | Routes can move one at a time | Shared session, authentication and data keep the halves coupled |
-| Web Forms | Stay, or rewrite screen by screen behind a proxy | Web Forms exists only on .NET Framework[[16](#references)] | A UI rewrite that quietly becomes a product rewrite |
+| Web Forms | Stay, or rewrite screen by screen behind a proxy | Web Forms exists only on .NET Framework[[15](#references)] | A UI rewrite that quietly becomes a product rewrite |
 | WCF services | CoreWCF, or a new API beside the old service | CoreWCF can preserve the contract for existing clients | Bindings and security features you rely on may behave differently or be missing |
 | WinForms or WPF | Project-by-project upgrade, tool assisted | Both run on .NET, Windows only | Third-party controls that were never ported |
 | Windows services | Port to a worker service hosted as a Windows service | The hosting model changes, the job can stay | Service account, paths and startup behavior differ |
@@ -111,7 +113,7 @@ Treat the second column as a position to argue with.
 | Vendor-dependent | Ask the vendor, then isolate or replace | Your schedule is their schedule | A dependency with no supported path |
 | Maintenance only | Stay and harden, or retire | Little change means little return | An unsupported dependency or operating system sneaks up on you |
 
-On WCF, note that CoreWCF has its own support policy, tied to the .NET versions it runs on, and an older minor release ages out months after its successor ships. Plan to keep it updated.[[17](#references)]
+On WCF, note that CoreWCF has its own support policy, tied to the .NET versions it runs on, and an older minor release ages out months after its successor ships. Plan to keep it updated.[[16](#references)]
 
 ### Where the schools disagree
 
@@ -124,7 +126,7 @@ On WCF, note that CoreWCF has its own support policy, tied to the .NET versions 
 
 I built a tiny quoting application on .NET Framework 4.8, with an ASP.NET MVC 5 site, a class library and a WCF service, and migrated it two ways. The [companion code](https://github.com/russfrith/russfrith-blog/tree/master/companion-code/dotnet-framework-48-migration-strategies) lets you run it again.
 
-Two caveats come first. I planted behaviors in the library that I expected to differ on modern .NET, so this shows how you catch such things, not how often they occur. Also, my machine runs Linux containers, so the .NET 10 code ran in Docker (and the tests on Windows too), while .NET Framework code ran only on Windows.
+Two caveats come first. I deliberately wrote library code that I expected to behave differently on modern .NET, so this shows how you catch such problems, not how often they occur. Also, .NET Framework needs Windows, and the test laptop runs Windows 11 Home, which cannot run Windows containers. The .NET 10 code ran in Linux containers and on Windows, and the .NET Framework code ran directly on Windows.
 
 ### Tests, then project by project
 
@@ -228,7 +230,6 @@ If you would like a second opinion, use any of the contact links on this site to
 11. Jimmy Bogard. Tales from the .NET Migration Trenches: [Intro](https://www.jimmybogard.com/tales-from-the-net-migration-trenches/) (2023) and [Turning Off the Lights](https://www.jimmybogard.com/tales-from-the-net-migration-trenches-turning-off-the-lights/) (2024), _Jimmy Bogard_.
 12. Jesse Toth. [Scientist: Measure Twice, Cut Once](https://github.blog/developer-skills/application-development/scientist/), _The GitHub Blog_, 2016.
 13. Microsoft. [Overview of upgrading .NET apps](https://learn.microsoft.com/en-us/dotnet/core/porting/), _Microsoft Learn_, 2026.
-14. Microsoft. [Overview of porting from .NET Framework to .NET](https://learn.microsoft.com/en-us/dotnet/core/porting/framework-overview), _Microsoft Learn_, 2025.
-15. Microsoft. [What is GitHub Copilot upgrade?](https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview), _Microsoft Learn_, 2026.
-16. Microsoft. [.NET vs. .NET Framework for server apps](https://learn.microsoft.com/en-us/dotnet/standard/choosing-core-framework-server), _Microsoft Learn_, 2026.
-17. Microsoft. [The official CoreWCF support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/corewcf), _.NET_, 2026.
+14. Microsoft. [What is GitHub Copilot upgrade?](https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview), _Microsoft Learn_, 2026.
+15. Microsoft. [.NET vs. .NET Framework for server apps](https://learn.microsoft.com/en-us/dotnet/standard/choosing-core-framework-server), _Microsoft Learn_, 2026.
+16. Microsoft. [The official CoreWCF support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/corewcf), _.NET_, 2026.
