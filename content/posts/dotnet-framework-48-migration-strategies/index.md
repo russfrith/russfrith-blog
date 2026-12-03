@@ -14,7 +14,7 @@ categories: ["programming"]
 
 ## Introduction
 
-How many teams are really still on .NET Framework 4.8? I wanted to open with a clean number, and I could not find one. The public figures count developers, they lump every version of .NET Framework together, and they come from people who chose to answer a survey. None that I found tells you how many companies run 4.8 in production.
+How many teams are really still on .NET Framework 4.8? I wanted to open with a reasonably accurate number, but I could not find one. The public figures count developers, they lump every version of .NET Framework together, and they come from people who chose to answer a survey. None that I found tells you how many companies run 4.8 in production.
 
 That gap matters if you lead a .NET team or approve its budget, because it is tempting to fill it with an assumption. If you believe everyone else has moved, you may migrate out of fear of falling behind. If you believe everyone is still on 4.8, you may put off a move you actually need. This post covers the data, the main migration strategies, where each fits, what happened when I tried two, and when I would leave things alone. I assume a system that earns money today and a team that also ships features.
 
