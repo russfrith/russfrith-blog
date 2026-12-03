@@ -69,12 +69,14 @@ Some posts reference runnable code — benchmarks, demos, sample projects — th
 
 ## Cross-session editorial handoff notes
 
-I sometimes move between machines mid-post. When there's open editorial discussion (unresolved questions, drafted-but-not-yet-committed text, pending decisions) that needs to survive the switch, write it to `companion-code/<post-slug>/NOTES.md` — even for a post with no companion code at all, just to keep the convention in one consistent place across posts.
+I sometimes move between machines mid-post. When there's open editorial discussion (unresolved questions, drafted-but-not-yet-committed text, pending decisions) that needs to survive the switch, write it to `content/posts/<post-slug>/notes.md`. Hugo doesn't publish Markdown files inside a post's folder as pages (checked with Hugo 0.159.1), so the notes stay off the site, and every post has this folder whether or not it has companion code.
+
+- When I ask to publish a post, or you see its `draft` has been set to `false`, ask me whether to delete its `notes.md`. Notes are history for Claude Code, not material for readers. Anything readers need belongs in the post or the companion code `README.md`.
 
 - This is a scratch/discussion file, not a pre-publish checklist. If a post needs the latter, keep it in a separate `TODO.md` and don't duplicate it here.
 - Don't duplicate content that already lives in a dedicated file for that purpose (e.g. this post's own `PREDICTIONS.md`/`REVIEW.md`/`CITATIONS.md`/`VERSIONS.md`) — point at it instead.
 - Prune resolved items rather than letting the file grow into a transcript. Keep a short "Resolved, for context" section for closed items, but don't let that turn into a changelog either — `git log` is the actual record.
-- Anything that exists only in a session's own scratchpad (never committed, e.g. a drafted file proposed for review) will NOT survive to a different machine. Copy its actual content into `NOTES.md` rather than just pointing at a path that won't exist in the next session.
+- Anything that exists only in a session's own scratchpad (never committed, e.g. a drafted file proposed for review) will NOT survive to a different machine. Copy its actual content into `notes.md` rather than just pointing at a path that won't exist in the next session.
 - Commit with `docs(posts): add cross-session editorial notes for <slug> post` (or `docs(posts): update cross-session editorial notes for <slug> post` for later revisions).
 
 ## What not to touch without being asked
