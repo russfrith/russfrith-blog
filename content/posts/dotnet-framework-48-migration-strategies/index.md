@@ -206,12 +206,12 @@ Staying is a decision, so write it down, with the Windows versions you depend on
 
 I found no reliable count of teams on .NET Framework 4.8, and you do not need one. You need to know which applications change, which ones hurt, and what you cannot do today. My recommendations are:
 
-- Inventory applications and dependencies before choosing a strategy, and fix anything below a supported version first,
-- Write characterization tests around whatever you intend to move,
-- Use a strangler fig for web applications that must stay in production,
-- Add parallel runs where wrong answers are expensive and reads can be compared safely,
-- Let tools do repetitive work, and verify behavior yourself,
-- Leave quiet, working systems alone, with a review date.
+- Inventory applications and dependencies before choosing a strategy, and fix anything below a supported version first
+- Write characterization tests around whatever you intend to move
+- Use a strangler fig for web applications that must stay in production
+- Add parallel runs where wrong answers are expensive and reads can be compared safely
+- Let tools do repetitive work, and verify behavior yourself
+- Leave quiet, working systems alone, with a review date
 
 If you would like a second opinion, use any of the contact links on this site to set up an assessment call. "Stay where you are" is one of the possible answers.
 
