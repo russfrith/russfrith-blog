@@ -1,0 +1,23 @@
+framework: .NET 10.0.15
+serverGC: False
+processorCount: 8
+gcConfigHeapCountSeen: 1
+gcConfigDynamicAdaptationMode: 1
+seconds: 30.02
+targetRate: 2000000
+threads: 4
+requests: 60012544
+requestsPerSec: 1998921
+allocatedMB: 18326
+gen0: 1219
+gen1: 314
+gen2: 55
+collectionsTotal: 1588
+pauseTotalMs: 2588.9
+pauseMeanMs: 1.630
+pauseTimePercent: 8.62
+maxSampledPauseMs: 7.65
+peakHeapMB: 25.0
+peakCommittedMB: 42.4
+peakWorkingSetMB: 78.8
+cacheLive: 200000

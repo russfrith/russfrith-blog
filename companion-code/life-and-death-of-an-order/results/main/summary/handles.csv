@@ -1,0 +1,13 @@
+config,metric,n,median,p25,p75,min,max
+net8.0-0,gen0CollectMedianUs,5,13.7,13.6,13.9,13.5,14.5
+net8.0-100000,gen0CollectMedianUs,5,827.6,817.4,859.3,809.1,897.8
+net8.0-1000000,gen0CollectMedianUs,5,9008.5,9005.1,9250.2,8925.4,9433.3
+net9.0-0,gen0CollectMedianUs,5,13.6,13.5,13.7,13.4,16.5
+net9.0-100000,gen0CollectMedianUs,5,888.5,887.1,952.0,886.3,989.5
+net9.0-1000000,gen0CollectMedianUs,5,9831.7,9422.0,9846.3,9361.8,10315.4
+net10.0-0,gen0CollectMedianUs,5,13.2,13.2,13.7,13.1,14.6
+net10.0-100000,gen0CollectMedianUs,5,1096.0,1037.8,1113.4,1012.4,1123.1
+net10.0-1000000,gen0CollectMedianUs,5,10876.6,10676.7,10881.0,10551.2,11195.2
+net11.0-0,gen0CollectMedianUs,5,16.5,15.1,25.7,15.0,26.2
+net11.0-100000,gen0CollectMedianUs,5,38.3,34.9,38.8,29.9,39.5
+net11.0-1000000,gen0CollectMedianUs,5,171.5,169.4,178.5,169.3,187.3

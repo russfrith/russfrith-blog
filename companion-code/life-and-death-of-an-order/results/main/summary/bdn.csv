@@ -1,0 +1,161 @@
+run,method,mean,error,stddev,allocated
+net10.0-default-r1,Price,72.86 ns,0.606 ns,0.566 ns,64 B
+net10.0-default-r1,NoHelper,26.83 ns,0.061 ns,0.051 ns,-
+net10.0-default-r1,Local,25.75 ns,0.104 ns,0.097 ns,-
+net10.0-default-r1,Returned,47.76 ns,0.214 ns,0.200 ns,40 B
+net10.0-default-r1,StoredInField,46.59 ns,0.248 ns,0.232 ns,40 B
+net10.0-default-r1,ThroughInterface,25.64 ns,0.100 ns,0.089 ns,-
+net10.0-default-r1,LambdaNoCapture,16.26 ns,0.207 ns,0.194 ns,-
+net10.0-default-r1,LambdaCapture,39.18 ns,0.240 ns,0.225 ns,32 B
+net10.0-default-r1,LambdaCaptureLinq,46.42 ns,0.287 ns,0.254 ns,72 B
+net10.0-default-r1,ForeachInterface,33.50 ns,0.276 ns,0.258 ns,40 B
+net10.0-default-r2,Price,73.50 ns,1.161 ns,1.029 ns,64 B
+net10.0-default-r2,NoHelper,26.83 ns,0.121 ns,0.113 ns,-
+net10.0-default-r2,Local,25.71 ns,0.148 ns,0.139 ns,-
+net10.0-default-r2,Returned,48.03 ns,0.270 ns,0.239 ns,40 B
+net10.0-default-r2,StoredInField,46.93 ns,0.346 ns,0.323 ns,40 B
+net10.0-default-r2,ThroughInterface,25.72 ns,0.121 ns,0.114 ns,-
+net10.0-default-r2,LambdaNoCapture,16.36 ns,0.220 ns,0.206 ns,-
+net10.0-default-r2,LambdaCapture,39.32 ns,0.173 ns,0.154 ns,32 B
+net10.0-default-r2,LambdaCaptureLinq,46.84 ns,0.326 ns,0.289 ns,72 B
+net10.0-default-r2,ForeachInterface,33.45 ns,0.197 ns,0.165 ns,40 B
+net10.0-pgo0-r1,Price,78.78 ns,0.662 ns,0.587 ns,64 B
+net10.0-pgo0-r1,NoHelper,19.20 ns,0.207 ns,0.194 ns,-
+net10.0-pgo0-r1,Local,35.56 ns,0.245 ns,0.229 ns,40 B
+net10.0-pgo0-r1,LambdaCapture,68.76 ns,0.329 ns,0.308 ns,32 B
+net10.0-pgo0-r1,ForeachInterface,49.72 ns,0.292 ns,0.259 ns,40 B
+net10.0-pgo0-r2,Price,78.78 ns,0.622 ns,0.552 ns,64 B
+net10.0-pgo0-r2,NoHelper,18.69 ns,0.106 ns,0.088 ns,-
+net10.0-pgo0-r2,Local,35.24 ns,0.184 ns,0.163 ns,40 B
+net10.0-pgo0-r2,LambdaCapture,68.87 ns,0.299 ns,0.249 ns,32 B
+net10.0-pgo0-r2,ForeachInterface,47.00 ns,0.319 ns,0.298 ns,40 B
+net10.0-tc0-r1,Price,81.80 ns,0.844 ns,0.790 ns,64 B
+net10.0-tc0-r1,NoHelper,21.05 ns,0.207 ns,0.194 ns,-
+net10.0-tc0-r1,Local,36.01 ns,0.208 ns,0.174 ns,40 B
+net10.0-tc0-r1,LambdaCapture,69.13 ns,0.394 ns,0.369 ns,32 B
+net10.0-tc0-r1,ForeachInterface,73.76 ns,0.296 ns,0.247 ns,40 B
+net10.0-tc0-r2,Price,81.86 ns,0.671 ns,0.595 ns,64 B
+net10.0-tc0-r2,NoHelper,20.32 ns,0.167 ns,0.140 ns,-
+net10.0-tc0-r2,Local,36.07 ns,0.218 ns,0.204 ns,40 B
+net10.0-tc0-r2,LambdaCapture,69.03 ns,0.461 ns,0.431 ns,32 B
+net10.0-tc0-r2,ForeachInterface,73.74 ns,0.530 ns,0.495 ns,40 B
+net11.0-default-r1,Price,74.02 ns,0.264 ns,0.206 ns,64 B
+net11.0-default-r1,NoHelper,25.58 ns,0.076 ns,0.067 ns,-
+net11.0-default-r1,Local,25.92 ns,0.085 ns,0.080 ns,-
+net11.0-default-r1,Returned,47.15 ns,0.317 ns,0.297 ns,40 B
+net11.0-default-r1,StoredInField,48.31 ns,0.293 ns,0.274 ns,40 B
+net11.0-default-r1,ThroughInterface,25.97 ns,0.087 ns,0.081 ns,-
+net11.0-default-r1,LambdaNoCapture,16.47 ns,0.231 ns,0.216 ns,-
+net11.0-default-r1,LambdaCapture,38.00 ns,0.223 ns,0.198 ns,32 B
+net11.0-default-r1,LambdaCaptureLinq,47.79 ns,0.202 ns,0.189 ns,72 B
+net11.0-default-r1,ForeachInterface,34.58 ns,0.211 ns,0.198 ns,40 B
+net11.0-default-r2,Price,73.69 ns,0.464 ns,0.434 ns,64 B
+net11.0-default-r2,NoHelper,25.61 ns,0.092 ns,0.086 ns,-
+net11.0-default-r2,Local,25.89 ns,0.080 ns,0.067 ns,-
+net11.0-default-r2,Returned,47.05 ns,0.307 ns,0.287 ns,40 B
+net11.0-default-r2,StoredInField,48.30 ns,0.211 ns,0.187 ns,40 B
+net11.0-default-r2,ThroughInterface,25.92 ns,0.108 ns,0.095 ns,-
+net11.0-default-r2,LambdaNoCapture,16.42 ns,0.162 ns,0.152 ns,-
+net11.0-default-r2,LambdaCapture,45.42 ns,0.252 ns,0.223 ns,32 B
+net11.0-default-r2,LambdaCaptureLinq,47.49 ns,0.378 ns,0.335 ns,72 B
+net11.0-default-r2,ForeachInterface,34.72 ns,0.228 ns,0.202 ns,40 B
+net11.0-pgo0-r1,Price,78.61 ns,0.457 ns,0.405 ns,64 B
+net11.0-pgo0-r1,NoHelper,18.78 ns,0.167 ns,0.156 ns,-
+net11.0-pgo0-r1,Local,34.83 ns,0.272 ns,0.254 ns,40 B
+net11.0-pgo0-r1,LambdaCapture,66.36 ns,0.289 ns,0.270 ns,32 B
+net11.0-pgo0-r1,ForeachInterface,46.23 ns,0.422 ns,0.395 ns,40 B
+net11.0-pgo0-r2,Price,78.64 ns,0.417 ns,0.369 ns,64 B
+net11.0-pgo0-r2,NoHelper,18.92 ns,0.232 ns,0.217 ns,-
+net11.0-pgo0-r2,Local,34.94 ns,0.321 ns,0.284 ns,40 B
+net11.0-pgo0-r2,LambdaCapture,66.53 ns,0.296 ns,0.262 ns,32 B
+net11.0-pgo0-r2,ForeachInterface,46.25 ns,0.289 ns,0.270 ns,40 B
+net11.0-tc0-r1,Price,78.58 ns,0.585 ns,0.518 ns,64 B
+net11.0-tc0-r1,NoHelper,18.69 ns,0.179 ns,0.159 ns,-
+net11.0-tc0-r1,Local,35.48 ns,0.286 ns,0.267 ns,40 B
+net11.0-tc0-r1,LambdaCapture,67.45 ns,0.538 ns,0.477 ns,32 B
+net11.0-tc0-r1,ForeachInterface,67.67 ns,0.547 ns,0.457 ns,40 B
+net11.0-tc0-r2,Price,78.63 ns,0.655 ns,0.613 ns,64 B
+net11.0-tc0-r2,NoHelper,18.77 ns,0.145 ns,0.136 ns,-
+net11.0-tc0-r2,Local,35.36 ns,0.228 ns,0.202 ns,40 B
+net11.0-tc0-r2,LambdaCapture,67.16 ns,0.192 ns,0.160 ns,32 B
+net11.0-tc0-r2,ForeachInterface,67.70 ns,0.489 ns,0.434 ns,40 B
+net8.0-default-r1,Price,54.86 ns,0.330 ns,0.292 ns,64 B
+net8.0-default-r1,NoHelper,19.07 ns,0.100 ns,0.094 ns,-
+net8.0-default-r1,Local,35.20 ns,0.266 ns,0.236 ns,40 B
+net8.0-default-r1,Returned,35.90 ns,0.184 ns,0.153 ns,40 B
+net8.0-default-r1,StoredInField,35.22 ns,0.241 ns,0.225 ns,40 B
+net8.0-default-r1,ThroughInterface,35.06 ns,0.187 ns,0.166 ns,40 B
+net8.0-default-r1,LambdaNoCapture,20.62 ns,0.175 ns,0.164 ns,-
+net8.0-default-r1,LambdaCapture,52.07 ns,0.336 ns,0.298 ns,96 B
+net8.0-default-r1,LambdaCaptureLinq,64.32 ns,0.720 ns,0.674 ns,136 B
+net8.0-default-r1,ForeachInterface,27.68 ns,0.267 ns,0.250 ns,40 B
+net8.0-default-r2,Price,55.59 ns,0.552 ns,0.490 ns,64 B
+net8.0-default-r2,NoHelper,19.84 ns,0.188 ns,0.176 ns,-
+net8.0-default-r2,Local,35.15 ns,0.170 ns,0.151 ns,40 B
+net8.0-default-r2,Returned,36.28 ns,0.334 ns,0.312 ns,40 B
+net8.0-default-r2,StoredInField,36.05 ns,0.575 ns,0.538 ns,40 B
+net8.0-default-r2,ThroughInterface,35.30 ns,0.313 ns,0.293 ns,40 B
+net8.0-default-r2,LambdaNoCapture,21.68 ns,0.266 ns,0.222 ns,-
+net8.0-default-r2,LambdaCapture,54.18 ns,0.709 ns,0.628 ns,96 B
+net8.0-default-r2,LambdaCaptureLinq,68.35 ns,0.912 ns,0.853 ns,136 B
+net8.0-default-r2,ForeachInterface,28.59 ns,0.524 ns,0.437 ns,40 B
+net8.0-pgo0-r1,Price,83.08 ns,0.846 ns,0.792 ns,64 B
+net8.0-pgo0-r1,NoHelper,20.23 ns,0.254 ns,0.226 ns,-
+net8.0-pgo0-r1,Local,35.99 ns,0.605 ns,0.566 ns,40 B
+net8.0-pgo0-r1,LambdaCapture,78.65 ns,0.762 ns,0.713 ns,96 B
+net8.0-pgo0-r1,ForeachInterface,50.75 ns,0.428 ns,0.401 ns,40 B
+net8.0-pgo0-r2,Price,83.18 ns,0.587 ns,0.521 ns,64 B
+net8.0-pgo0-r2,NoHelper,19.95 ns,0.167 ns,0.156 ns,-
+net8.0-pgo0-r2,Local,35.22 ns,0.260 ns,0.231 ns,40 B
+net8.0-pgo0-r2,LambdaCapture,77.88 ns,0.762 ns,0.675 ns,96 B
+net8.0-pgo0-r2,ForeachInterface,52.54 ns,0.427 ns,0.399 ns,40 B
+net8.0-tc0-r1,Price,85.38 ns,0.748 ns,0.700 ns,64 B
+net8.0-tc0-r1,NoHelper,20.51 ns,0.274 ns,0.256 ns,-
+net8.0-tc0-r1,Local,35.09 ns,0.302 ns,0.282 ns,40 B
+net8.0-tc0-r1,LambdaCapture,77.12 ns,0.584 ns,0.517 ns,96 B
+net8.0-tc0-r1,ForeachInterface,68.50 ns,0.416 ns,0.389 ns,40 B
+net8.0-tc0-r2,Price,85.21 ns,0.639 ns,0.534 ns,64 B
+net8.0-tc0-r2,NoHelper,20.12 ns,0.152 ns,0.127 ns,-
+net8.0-tc0-r2,Local,35.08 ns,0.172 ns,0.153 ns,40 B
+net8.0-tc0-r2,LambdaCapture,76.87 ns,0.528 ns,0.441 ns,96 B
+net8.0-tc0-r2,ForeachInterface,67.81 ns,0.415 ns,0.388 ns,40 B
+net9.0-default-r1,Price,54.96 ns,0.478 ns,0.399 ns,64 B
+net9.0-default-r1,NoHelper,20.10 ns,0.131 ns,0.116 ns,-
+net9.0-default-r1,Local,32.29 ns,0.201 ns,0.188 ns,-
+net9.0-default-r1,Returned,35.62 ns,0.385 ns,0.361 ns,40 B
+net9.0-default-r1,StoredInField,36.04 ns,0.234 ns,0.208 ns,40 B
+net9.0-default-r1,ThroughInterface,32.29 ns,0.122 ns,0.102 ns,-
+net9.0-default-r1,LambdaNoCapture,20.27 ns,0.176 ns,0.164 ns,-
+net9.0-default-r1,LambdaCapture,49.83 ns,0.437 ns,0.365 ns,96 B
+net9.0-default-r1,LambdaCaptureLinq,62.40 ns,0.436 ns,0.386 ns,136 B
+net9.0-default-r1,ForeachInterface,27.55 ns,0.298 ns,0.279 ns,40 B
+net9.0-default-r2,Price,54.97 ns,0.357 ns,0.316 ns,64 B
+net9.0-default-r2,NoHelper,20.29 ns,0.155 ns,0.137 ns,-
+net9.0-default-r2,Local,32.14 ns,0.148 ns,0.138 ns,-
+net9.0-default-r2,Returned,35.62 ns,0.151 ns,0.126 ns,40 B
+net9.0-default-r2,StoredInField,36.21 ns,0.293 ns,0.274 ns,40 B
+net9.0-default-r2,ThroughInterface,32.19 ns,0.147 ns,0.137 ns,-
+net9.0-default-r2,LambdaNoCapture,20.32 ns,0.239 ns,0.223 ns,-
+net9.0-default-r2,LambdaCapture,49.87 ns,0.604 ns,0.565 ns,96 B
+net9.0-default-r2,LambdaCaptureLinq,62.63 ns,0.689 ns,0.644 ns,136 B
+net9.0-default-r2,ForeachInterface,27.46 ns,0.247 ns,0.231 ns,40 B
+net9.0-pgo0-r1,Price,83.47 ns,0.548 ns,0.485 ns,64 B
+net9.0-pgo0-r1,NoHelper,20.45 ns,0.138 ns,0.129 ns,-
+net9.0-pgo0-r1,Local,34.04 ns,0.251 ns,0.235 ns,40 B
+net9.0-pgo0-r1,LambdaCapture,78.18 ns,1.456 ns,1.558 ns,96 B
+net9.0-pgo0-r1,ForeachInterface,50.16 ns,0.606 ns,0.538 ns,40 B
+net9.0-pgo0-r2,Price,83.36 ns,0.668 ns,0.558 ns,64 B
+net9.0-pgo0-r2,NoHelper,20.18 ns,0.173 ns,0.153 ns,-
+net9.0-pgo0-r2,Local,34.47 ns,0.362 ns,0.339 ns,40 B
+net9.0-pgo0-r2,LambdaCapture,77.80 ns,0.549 ns,0.513 ns,96 B
+net9.0-pgo0-r2,ForeachInterface,50.42 ns,0.260 ns,0.217 ns,40 B
+net9.0-tc0-r1,Price,84.20 ns,0.389 ns,0.324 ns,64 B
+net9.0-tc0-r1,NoHelper,20.13 ns,0.244 ns,0.228 ns,-
+net9.0-tc0-r1,Local,35.07 ns,0.331 ns,0.310 ns,40 B
+net9.0-tc0-r1,LambdaCapture,76.95 ns,0.609 ns,0.570 ns,96 B
+net9.0-tc0-r1,ForeachInterface,65.81 ns,0.534 ns,0.499 ns,40 B
+net9.0-tc0-r2,Price,84.25 ns,0.563 ns,0.526 ns,64 B
+net9.0-tc0-r2,NoHelper,19.52 ns,0.156 ns,0.146 ns,-
+net9.0-tc0-r2,Local,35.14 ns,0.176 ns,0.156 ns,40 B
+net9.0-tc0-r2,LambdaCapture,77.27 ns,0.532 ns,0.498 ns,96 B
+net9.0-tc0-r2,ForeachInterface,66.21 ns,0.469 ns,0.439 ns,40 B

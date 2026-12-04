@@ -1,0 +1,17 @@
+  Determining projects to restore...
+  Restored /src/src/OrderLife/OrderLife.csproj (in 2.03 sec).
+  Restored /src/src/Lab/Lab.csproj (in 2.48 sec).
+  OrderLife -> /src/artifacts/bin/OrderLife/release_net8.0/OrderLife.dll
+  OrderLife -> /src/artifacts/bin/OrderLife/release_net9.0/OrderLife.dll
+  OrderLife -> /src/artifacts/bin/OrderLife/release_net11.0/OrderLife.dll
+  OrderLife -> /src/artifacts/bin/OrderLife/release_net10.0/OrderLife.dll
+  Lab -> /src/artifacts/bin/Lab/release_net8.0/Lab.dll
+  Lab -> /src/artifacts/bin/Lab/release_net9.0/Lab.dll
+  Lab -> /src/artifacts/bin/Lab/release_net11.0/Lab.dll
+  Lab -> /src/artifacts/bin/Lab/release_net10.0/Lab.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.20

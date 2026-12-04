@@ -1,0 +1,8 @@
+Recorded 2026-12-04 from the Windows host (PowerShell, Win32_* CIM classes):
+CPU: 13th Gen Intel(R) Core(TM) i7-13700H, 14 cores (6 P + 8 E), 20 logical processors
+RAM: 15.6 GB
+OS: Windows 11 Home 10.0.26200
+Power: on battery (Win32_Battery.BatteryStatus = 1, discharging), power plan "Balanced"
+Docker: Docker Desktop, engine 29.9.3, linux/amd64, WSL2 kernel 6.6.87.2-microsoft-standard-WSL2
+Docker VM: 20 CPUs, 8,125,566,976 bytes memory (docker info); no ~/.wslconfig override
+Container limits during the pilot: none (no --cpus/--memory); see pilot/env.txt for cgroup values

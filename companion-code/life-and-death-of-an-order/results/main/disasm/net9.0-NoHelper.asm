@@ -1,0 +1,383 @@
+; Assembly listing for method OrderLife.Variants:NoHelper(OrderLife.Order):System.Decimal (Instrumented Tier0)
+; Emitting BLENDED_CODE for X64 with AVX - Unix
+; Instrumented Tier0 code
+; rbp based frame
+; fully interruptible
+
+G_M000_IG01:                ;; offset=0x0000
+       push     rbp
+       sub      rsp, 208
+       lea      rbp, [rsp+0xD0]
+       vxorps   xmm8, xmm8, xmm8
+       vmovdqu  ymmword ptr [rbp-0xC0], ymm8
+       vmovdqu  ymmword ptr [rbp-0xA0], ymm8
+       vmovdqu  ymmword ptr [rbp-0x80], ymm8
+       vmovdqu  ymmword ptr [rbp-0x60], ymm8
+       vmovdqa  xmmword ptr [rbp-0x40], xmm8
+       mov      qword ptr [rbp-0xD0], rsp
+       mov      gword ptr [rbp-0x30], rdi
+ 
+G_M000_IG02:                ;; offset=0x003F
+       vxorps   xmm0, xmm0, xmm0
+       vmovups  xmmword ptr [rbp-0x40], xmm0
+       mov      rdi, gword ptr [rbp-0x30]
+       cmp      dword ptr [rdi], edi
+       call     [OrderLife.Order:get_Lines():System.Collections.Generic.List`1[OrderLife.OrderLine]:this]
+       mov      gword ptr [rbp-0xC0], rax
+       mov      rdi, gword ptr [rbp-0xC0]
+       lea      rsi, [rbp-0x58]
+       cmp      dword ptr [rdi], edi
+       call     [System.Collections.Generic.List`1[System.__Canon]:GetEnumerator():System.Collections.Generic.List`1+Enumerator[System.__Canon]:this]
+       mov      dword ptr [rbp-0xB8], 0x3E8
+ 
+G_M000_IG03:                ;; offset=0x0078
+       jmp      G_M000_IG05
+ 
+G_M000_IG04:                ;; offset=0x007D
+       mov      rdi, 0x7DE98414F0F0
+       call     CORINFO_HELP_COUNTPROFILE32
+       lea      rdi, [rbp-0x58]
+       mov      rsi, 0x7DE98414EEF8
+       call     [System.Collections.Generic.List`1+Enumerator[System.__Canon]:get_Current():System.__Canon:this]
+       mov      gword ptr [rbp-0x60], rax
+       vmovups  xmm0, xmmword ptr [rbp-0x40]
+       vmovups  xmmword ptr [rbp-0x80], xmm0
+       mov      rdi, gword ptr [rbp-0x60]
+       cmp      dword ptr [rdi], edi
+       call     [OrderLife.OrderLine:get_UnitPrice():System.Decimal:this]
+       mov      qword ptr [rbp-0x70], rax
+       mov      qword ptr [rbp-0x68], rdx
+       mov      rdi, gword ptr [rbp-0x60]
+       cmp      dword ptr [rdi], edi
+       call     [OrderLife.OrderLine:get_Quantity():int:this]
+       mov      edi, eax
+       call     [System.Decimal:op_Implicit(int):System.Decimal]
+       mov      qword ptr [rbp-0x90], rax
+       mov      qword ptr [rbp-0x88], rdx
+       mov      rdx, qword ptr [rbp-0x90]
+       mov      rcx, qword ptr [rbp-0x88]
+       mov      rdi, qword ptr [rbp-0x70]
+       mov      rsi, qword ptr [rbp-0x68]
+       call     [System.Decimal:op_Multiply(System.Decimal,System.Decimal):System.Decimal]
+       mov      qword ptr [rbp-0xA0], rax
+       mov      qword ptr [rbp-0x98], rdx
+       mov      rdx, qword ptr [rbp-0xA0]
+       mov      rcx, qword ptr [rbp-0x98]
+       mov      rdi, qword ptr [rbp-0x80]
+       mov      rsi, qword ptr [rbp-0x78]
+       call     [System.Decimal:op_Addition(System.Decimal,System.Decimal):System.Decimal]
+       mov      qword ptr [rbp-0xB0], rax
+       mov      qword ptr [rbp-0xA8], rdx
+       vmovups  xmm0, xmmword ptr [rbp-0xB0]
+       vmovups  xmmword ptr [rbp-0x40], xmm0
+ 
+G_M000_IG05:                ;; offset=0x0145
+       mov      eax, dword ptr [rbp-0xB8]
+       dec      eax
+       mov      dword ptr [rbp-0xB8], eax
+       cmp      dword ptr [rbp-0xB8], 0
+       jg       SHORT G_M000_IG07
+ 
+G_M000_IG06:                ;; offset=0x015C
+       lea      rdi, [rbp-0xB8]
+       mov      esi, 59
+       call     CORINFO_HELP_PATCHPOINT
+ 
+G_M000_IG07:                ;; offset=0x016D
+       lea      rdi, [rbp-0x58]
+       mov      rsi, 0x7DE98414EEF8
+       call     [System.Collections.Generic.List`1+Enumerator[System.__Canon]:MoveNext():ubyte:this]
+       test     eax, eax
+       jne      G_M000_IG04
+ 
+G_M000_IG08:                ;; offset=0x0189
+       mov      rdi, rsp
+ 
+G_M000_IG09:                ;; offset=0x018C
+       call     G_M000_IG12
+       nop      
+ 
+G_M000_IG10:                ;; offset=0x0192
+       mov      rdi, 0x7DE98414F0F8
+       call     CORINFO_HELP_COUNTPROFILE32
+       mov      rax, qword ptr [rbp-0x40]
+       mov      rdx, qword ptr [rbp-0x38]
+ 
+G_M000_IG11:                ;; offset=0x01A9
+       add      rsp, 208
+       pop      rbp
+       ret      
+ 
+G_M000_IG12:                ;; offset=0x01B2
+       push     rbp
+       sub      rsp, 16
+       mov      rbp, qword ptr [rdi]
+       mov      qword ptr [rsp], rbp
+       lea      rbp, [rbp+0xD0]
+ 
+G_M000_IG13:                ;; offset=0x01C5
+       mov      rdi, 0x7DE98414F0F4
+       call     CORINFO_HELP_COUNTPROFILE32
+       lea      rdi, [rbp-0x58]
+       mov      rsi, 0x7DE98414EEF8
+       call     [System.Collections.Generic.List`1+Enumerator[System.__Canon]:Dispose():this]
+       nop      
+ 
+G_M000_IG14:                ;; offset=0x01E9
+       add      rsp, 16
+       pop      rbp
+       ret      
+ 
+; Total bytes of code 495
+
+; Assembly listing for method OrderLife.Variants:NoHelper(OrderLife.Order):System.Decimal (Instrumented Tier0)
+; Emitting BLENDED_CODE for X64 with AVX - Unix
+; Instrumented Tier0 code
+; rbp based frame
+; fully interruptible
+
+G_M000_IG01:                ;; offset=0x0000
+       push     rbp
+       sub      rsp, 208
+       lea      rbp, [rsp+0xD0]
+       vxorps   xmm8, xmm8, xmm8
+       vmovdqu  ymmword ptr [rbp-0xC0], ymm8
+       vmovdqu  ymmword ptr [rbp-0xA0], ymm8
+       vmovdqu  ymmword ptr [rbp-0x80], ymm8
+       vmovdqu  ymmword ptr [rbp-0x60], ymm8
+       vmovdqa  xmmword ptr [rbp-0x40], xmm8
+       mov      qword ptr [rbp-0xD0], rsp
+       mov      gword ptr [rbp-0x30], rdi
+ 
+G_M000_IG02:                ;; offset=0x003F
+       vxorps   xmm0, xmm0, xmm0
+       vmovups  xmmword ptr [rbp-0x40], xmm0
+       mov      rdi, gword ptr [rbp-0x30]
+       cmp      dword ptr [rdi], edi
+       call     [OrderLife.Order:get_Lines():System.Collections.Generic.List`1[OrderLife.OrderLine]:this]
+       mov      gword ptr [rbp-0xC0], rax
+       mov      rdi, gword ptr [rbp-0xC0]
+       lea      rsi, [rbp-0x58]
+       cmp      dword ptr [rdi], edi
+       call     [System.Collections.Generic.List`1[System.__Canon]:GetEnumerator():System.Collections.Generic.List`1+Enumerator[System.__Canon]:this]
+       mov      dword ptr [rbp-0xB8], 0x3E8
+ 
+G_M000_IG03:                ;; offset=0x0078
+       jmp      G_M000_IG05
+ 
+G_M000_IG04:                ;; offset=0x007D
+       mov      rdi, 0x7DE98414F0F0
+       call     CORINFO_HELP_COUNTPROFILE32
+       lea      rdi, [rbp-0x58]
+       mov      rsi, 0x7DE98414EEF8
+       call     [System.Collections.Generic.List`1+Enumerator[System.__Canon]:get_Current():System.__Canon:this]
+       mov      gword ptr [rbp-0x60], rax
+       vmovups  xmm0, xmmword ptr [rbp-0x40]
+       vmovups  xmmword ptr [rbp-0x80], xmm0
+       mov      rdi, gword ptr [rbp-0x60]
+       cmp      dword ptr [rdi], edi
+       call     [OrderLife.OrderLine:get_UnitPrice():System.Decimal:this]
+       mov      qword ptr [rbp-0x70], rax
+       mov      qword ptr [rbp-0x68], rdx
+       mov      rdi, gword ptr [rbp-0x60]
+       cmp      dword ptr [rdi], edi
+       call     [OrderLife.OrderLine:get_Quantity():int:this]
+       mov      edi, eax
+       call     [System.Decimal:op_Implicit(int):System.Decimal]
+       mov      qword ptr [rbp-0x90], rax
+       mov      qword ptr [rbp-0x88], rdx
+       mov      rdx, qword ptr [rbp-0x90]
+       mov      rcx, qword ptr [rbp-0x88]
+       mov      rdi, qword ptr [rbp-0x70]
+       mov      rsi, qword ptr [rbp-0x68]
+       call     [System.Decimal:op_Multiply(System.Decimal,System.Decimal):System.Decimal]
+       mov      qword ptr [rbp-0xA0], rax
+       mov      qword ptr [rbp-0x98], rdx
+       mov      rdx, qword ptr [rbp-0xA0]
+       mov      rcx, qword ptr [rbp-0x98]
+       mov      rdi, qword ptr [rbp-0x80]
+       mov      rsi, qword ptr [rbp-0x78]
+       call     [System.Decimal:op_Addition(System.Decimal,System.Decimal):System.Decimal]
+       mov      qword ptr [rbp-0xB0], rax
+       mov      qword ptr [rbp-0xA8], rdx
+       vmovups  xmm0, xmmword ptr [rbp-0xB0]
+       vmovups  xmmword ptr [rbp-0x40], xmm0
+ 
+G_M000_IG05:                ;; offset=0x0145
+       mov      eax, dword ptr [rbp-0xB8]
+       dec      eax
+       mov      dword ptr [rbp-0xB8], eax
+       cmp      dword ptr [rbp-0xB8], 0
+       jg       SHORT G_M000_IG07
+ 
+G_M000_IG06:                ;; offset=0x015C
+       lea      rdi, [rbp-0xB8]
+       mov      esi, 59
+       call     CORINFO_HELP_PATCHPOINT
+ 
+G_M000_IG07:                ;; offset=0x016D
+       lea      rdi, [rbp-0x58]
+       mov      rsi, 0x7DE98414EEF8
+       call     [System.Collections.Generic.List`1+Enumerator[System.__Canon]:MoveNext():ubyte:this]
+       test     eax, eax
+       jne      G_M000_IG04
+ 
+G_M000_IG08:                ;; offset=0x0189
+       mov      rdi, rsp
+ 
+G_M000_IG09:                ;; offset=0x018C
+       call     G_M000_IG12
+       nop      
+ 
+G_M000_IG10:                ;; offset=0x0192
+       mov      rdi, 0x7DE98414F0F8
+       call     CORINFO_HELP_COUNTPROFILE32
+       mov      rax, qword ptr [rbp-0x40]
+       mov      rdx, qword ptr [rbp-0x38]
+ 
+G_M000_IG11:                ;; offset=0x01A9
+       add      rsp, 208
+       pop      rbp
+       ret      
+ 
+G_M000_IG12:                ;; offset=0x01B2
+       push     rbp
+       sub      rsp, 16
+       mov      rbp, qword ptr [rdi]
+       mov      qword ptr [rsp], rbp
+       lea      rbp, [rbp+0xD0]
+ 
+G_M000_IG13:                ;; offset=0x01C5
+       mov      rdi, 0x7DE98414F0F4
+       call     CORINFO_HELP_COUNTPROFILE32
+       lea      rdi, [rbp-0x58]
+       mov      rsi, 0x7DE98414EEF8
+       call     [System.Collections.Generic.List`1+Enumerator[System.__Canon]:Dispose():this]
+       nop      
+ 
+G_M000_IG14:                ;; offset=0x01E9
+       add      rsp, 16
+       pop      rbp
+       ret      
+ 
+; Total bytes of code 495
+
+; Assembly listing for method OrderLife.Variants:NoHelper(OrderLife.Order):System.Decimal (Tier1)
+; Emitting BLENDED_CODE for X64 with AVX - Unix
+; Tier1 code
+; optimized code
+; optimized using Dynamic PGO
+; rbp based frame
+; partially interruptible
+; with Dynamic PGO: fgCalledCount is 69984
+; 3 inlinees with PGO data; 14 single block inlinees; 0 inlinees without PGO data
+
+G_M000_IG01:                ;; offset=0x0000
+       push     rbp
+       push     r15
+       push     r14
+       push     r13
+       push     r12
+       push     rbx
+       sub      rsp, 88
+       lea      rbp, [rsp+0x80]
+       xor      eax, eax
+       mov      qword ptr [rbp-0x38], rax
+       mov      qword ptr [rbp-0x30], rax
+ 
+G_M000_IG02:                ;; offset=0x0020
+       xor      ebx, ebx
+       xor      r15d, r15d
+       xor      r14d, r14d
+       mov      r13, gword ptr [rdi+0x10]
+       mov      r12d, dword ptr [r13+0x14]
+       xor      edi, edi
+       jmp      SHORT G_M000_IG05
+ 
+G_M000_IG03:                ;; offset=0x0034
+       mov      r8d, 0xFFFFFFFF80000000
+       neg      esi
+ 
+G_M000_IG04:                ;; offset=0x003C
+       mov      esi, esi
+       mov      dword ptr [rbp-0x48], edi
+       mov      dword ptr [rbp-0x44], ecx
+       mov      qword ptr [rbp-0x40], rdx
+       mov      dword ptr [rbp-0x58], r8d
+       xor      edi, edi
+       mov      dword ptr [rbp-0x54], edi
+       mov      qword ptr [rbp-0x50], rsi
+       lea      rdi, [rbp-0x48]
+       lea      rsi, [rbp-0x58]
+       call     [System.Decimal+DecCalc:VarDecMul(byref,byref)]
+       mov      edi, dword ptr [rbp-0x48]
+       mov      esi, dword ptr [rbp-0x44]
+       mov      rdx, qword ptr [rbp-0x40]
+       mov      dword ptr [rbp-0x68], ebx
+       mov      dword ptr [rbp-0x64], r15d
+       mov      qword ptr [rbp-0x60], r14
+       mov      dword ptr [rbp-0x78], edi
+       mov      dword ptr [rbp-0x74], esi
+       mov      qword ptr [rbp-0x70], rdx
+       lea      rdi, [rbp-0x68]
+       lea      rsi, [rbp-0x78]
+       xor      edx, edx
+       call     [System.Decimal+DecCalc:DecAddSub(byref,byref,ubyte)]
+       mov      ebx, dword ptr [rbp-0x68]
+       mov      r15d, dword ptr [rbp-0x64]
+       mov      r14, qword ptr [rbp-0x60]
+       mov      rdi, qword ptr [rbp-0x80]
+ 
+G_M000_IG05:                ;; offset=0x00A1
+       cmp      r12d, dword ptr [r13+0x14]
+       jne      SHORT G_M000_IG11
+ 
+G_M000_IG06:                ;; offset=0x00A7
+       cmp      edi, dword ptr [r13+0x10]
+       jae      SHORT G_M000_IG09
+ 
+G_M000_IG07:                ;; offset=0x00AD
+       mov      rsi, gword ptr [r13+0x08]
+       cmp      edi, dword ptr [rsi+0x08]
+       jae      SHORT G_M000_IG12
+       mov      rsi, gword ptr [rsi+8*rdi+0x10]
+       inc      edi
+       mov      qword ptr [rbp-0x80], rdi
+       mov      edi, dword ptr [rsi+0x18]
+       mov      ecx, dword ptr [rsi+0x1C]
+       mov      rdx, qword ptr [rsi+0x20]
+       mov      esi, dword ptr [rsi+0x10]
+       test     esi, esi
+       jl       G_M000_IG03
+ 
+G_M000_IG08:                ;; offset=0x00D6
+       xor      r8d, r8d
+       jmp      G_M000_IG04
+ 
+G_M000_IG09:                ;; offset=0x00DE
+       mov      dword ptr [rbp-0x38], ebx
+       mov      dword ptr [rbp-0x34], r15d
+       mov      qword ptr [rbp-0x30], r14
+       mov      rax, qword ptr [rbp-0x38]
+       mov      rdx, qword ptr [rbp-0x30]
+ 
+G_M000_IG10:                ;; offset=0x00F1
+       add      rsp, 88
+       pop      rbx
+       pop      r12
+       pop      r13
+       pop      r14
+       pop      r15
+       pop      rbp
+       ret      
+ 
+G_M000_IG11:                ;; offset=0x0100
+       call     [System.ThrowHelper:ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()]
+       int3     
+ 
+G_M000_IG12:                ;; offset=0x0107
+       call     CORINFO_HELP_RNGCHKFAIL
+       int3     
+ 
+; Total bytes of code 269
+

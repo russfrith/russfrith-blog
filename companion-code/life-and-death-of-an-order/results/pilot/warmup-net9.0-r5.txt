@@ -1,0 +1,10 @@
+framework: .NET 9.0.23
+dynamicCodeCompiled: True
+launchToMainUs: 77540
+firstCallUs: 508.9
+launchToFirstResultUs: 80914
+firstBatchNsPerCall: 409.7
+steadyNsPerCall: 88.0
+settledAtMs: 206.0
+batches: 19419
+check: 2719039416.01

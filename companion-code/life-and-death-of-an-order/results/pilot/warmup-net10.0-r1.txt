@@ -1,0 +1,10 @@
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 91159
+firstCallUs: 2239.0
+launchToFirstResultUs: 98772
+firstBatchNsPerCall: 546.3
+steadyNsPerCall: 112.7
+settledAtMs: 192.4
+batches: 15946
+check: 2232751563.02

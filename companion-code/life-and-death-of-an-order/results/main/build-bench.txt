@@ -1,0 +1,18 @@
+  Determining projects to restore...
+  Restored /work/src/Bench/Bench.csproj (in 3.1 sec).
+  1 of 2 projects are up-to-date for restore.
+  OrderLife -> /work/artifacts/bin/OrderLife/release_net8.0/OrderLife.dll
+  OrderLife -> /work/artifacts/bin/OrderLife/release_net10.0/OrderLife.dll
+  OrderLife -> /work/artifacts/bin/OrderLife/release_net11.0/OrderLife.dll
+  OrderLife -> /work/artifacts/bin/OrderLife/release_net9.0/OrderLife.dll
+  Bench -> /work/artifacts/bin/Bench/release_net8.0/Bench.dll
+  Bench -> /work/artifacts/bin/Bench/release_net10.0/Bench.dll
+  Bench -> /work/artifacts/bin/Bench/release_net9.0/Bench.dll
+  Bench -> /work/artifacts/bin/Bench/release_net11.0/Bench.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.05
+exit code: 0

@@ -1,0 +1,40 @@
+framework: .NET 10.0.15
+serverGC: False
+handles: 0
+keyGeneration: -1
+gen0CollectMedianUs: 13.1
+gen0CollectMinUs: 12.8
+gen0CollectMaxUs: 62.1
+---
+framework: .NET 10.0.15
+serverGC: False
+handles: 0
+keyGeneration: -1
+gen0CollectMedianUs: 13.2
+gen0CollectMinUs: 12.9
+gen0CollectMaxUs: 26.0
+---
+framework: .NET 10.0.15
+serverGC: False
+handles: 0
+keyGeneration: -1
+gen0CollectMedianUs: 14.6
+gen0CollectMinUs: 13.8
+gen0CollectMaxUs: 30.1
+---
+framework: .NET 10.0.15
+serverGC: False
+handles: 0
+keyGeneration: -1
+gen0CollectMedianUs: 13.2
+gen0CollectMinUs: 12.9
+gen0CollectMaxUs: 25.0
+---
+framework: .NET 10.0.15
+serverGC: False
+handles: 0
+keyGeneration: -1
+gen0CollectMedianUs: 13.7
+gen0CollectMinUs: 13.1
+gen0CollectMaxUs: 25.8
+---

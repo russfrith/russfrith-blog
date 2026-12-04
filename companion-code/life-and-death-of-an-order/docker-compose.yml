@@ -1,0 +1,27 @@
+# One command reproduces everything:  docker compose up --build
+# "main" runs every experiment in a container limited to 8 CPUs and 4 GB.
+# "unlimited" then repeats the environment check and the fixed-rate load with no limits,
+# as a check that the limits are not what drives the GC results. They never run at the same time.
+services:
+  main:
+    build: .
+    image: life-and-death-of-an-order
+    cpus: 8
+    mem_limit: 4g
+    environment:
+      OUT: main
+    volumes:
+      - ./results:/results
+
+  unlimited:
+    image: life-and-death-of-an-order
+    environment:
+      OUT: unlimited
+      STAGES: env load
+      REPS: "3"
+      SATURATE: "0"
+    volumes:
+      - ./results:/results
+    depends_on:
+      main:
+        condition: service_completed_successfully

@@ -1,0 +1,23 @@
+framework: .NET 9.0.23
+serverGC: True
+processorCount: 20
+gcConfigHeapCountSeen: 20
+gcConfigDynamicAdaptationMode: 0
+seconds: 30.01
+targetRate: 2000000
+threads: 4
+requests: 60011520
+requestsPerSec: 1999842
+allocatedMB: 18324
+gen0: 49
+gen1: 1
+gen2: 13
+collectionsTotal: 63
+pauseTotalMs: 1872.2
+pauseMeanMs: 29.717
+pauseTimePercent: 6.24
+maxSampledPauseMs: 56.51
+peakHeapMB: 49.0
+peakCommittedMB: 349.2
+peakWorkingSetMB: 389.6
+cacheLive: 200000

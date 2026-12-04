@@ -1,0 +1,4 @@
+framework: .NET 11.0.0
+variant,phase,calls,bytesPerCall,check
+LambdaCapture,first30,30,88.00,3869.10
+LambdaCapture,afterWarmup,100000,32.00,12897000.00

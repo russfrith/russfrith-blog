@@ -1,0 +1,10 @@
+framework: .NET 8.0.34
+dynamicCodeCompiled: True
+launchToMainUs: 115720
+firstCallUs: 459.1
+launchToFirstResultUs: 119047
+firstBatchNsPerCall: 407.0
+steadyNsPerCall: 89.0
+settledAtMs: 307.7
+batches: 18499
+check: 2590221447.26

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>PricingBenchmarks-20261204-074249</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon) (container)
+13th Gen Intel Core i7-13700H 2.92GHz, 1 CPU, 20 logical and 10 physical cores
+.NET SDK 11.0.100
+  [Host] : .NET 8.0.34 (8.0.34, 8.0.3426.52217), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>Toolchain=InProcessEmitToolchain  
+</code></pre>
+
+<table>
+<thead><tr><th>Method     </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>Price</td><td>55.59 ns</td><td>0.552 ns</td><td>0.490 ns</td><td>2.80</td><td>0.03</td><td>0.0051</td><td>64 B</td><td>NA</td>
+</tr><tr><td>NoHelper</td><td>19.84 ns</td><td>0.188 ns</td><td>0.176 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Local</td><td>35.15 ns</td><td>0.170 ns</td><td>0.151 ns</td><td>1.77</td><td>0.02</td><td>0.0032</td><td>40 B</td><td>NA</td>
+</tr><tr><td>Returned</td><td>36.28 ns</td><td>0.334 ns</td><td>0.312 ns</td><td>1.83</td><td>0.02</td><td>0.0032</td><td>40 B</td><td>NA</td>
+</tr><tr><td>StoredInField</td><td>36.05 ns</td><td>0.575 ns</td><td>0.538 ns</td><td>1.82</td><td>0.03</td><td>0.0032</td><td>40 B</td><td>NA</td>
+</tr><tr><td>ThroughInterface</td><td>35.30 ns</td><td>0.313 ns</td><td>0.293 ns</td><td>1.78</td><td>0.02</td><td>0.0032</td><td>40 B</td><td>NA</td>
+</tr><tr><td>LambdaNoCapture</td><td>21.68 ns</td><td>0.266 ns</td><td>0.222 ns</td><td>1.09</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>LambdaCapture</td><td>54.18 ns</td><td>0.709 ns</td><td>0.628 ns</td><td>2.73</td><td>0.04</td><td>0.0076</td><td>96 B</td><td>NA</td>
+</tr><tr><td>LambdaCaptureLinq</td><td>68.35 ns</td><td>0.912 ns</td><td>0.853 ns</td><td>3.45</td><td>0.05</td><td>0.0107</td><td>136 B</td><td>NA</td>
+</tr><tr><td>ForeachInterface</td><td>28.59 ns</td><td>0.524 ns</td><td>0.437 ns</td><td>1.44</td><td>0.02</td><td>0.0032</td><td>40 B</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>

@@ -1,0 +1,45 @@
+framework: .NET 8.0.34
+os: Ubuntu 26.04.1 LTS
+arch: X64
+processorCount: 8
+dynamicCodeCompiled: True
+serverGC: True
+latencyMode: Interactive
+totalAvailableMemoryBytes: 3221225472
+appContext System.GC.Server: (unset)
+appContext System.GC.Concurrent: (unset)
+appContext System.GC.DynamicAdaptationMode: (unset)
+appContext System.Runtime.TieredCompilation: (unset)
+appContext System.Runtime.TieredPGO: (unset)
+appContext System.Runtime.TieredCompilation.QuickJitForLoops: (unset)
+env DOTNET_gcServer=1
+env DOTNET_SDK_VERSION=11.0.100
+env DOTNET_CLI_TELEMETRY_OPTOUT=1
+env DOTNET_VERSION=11.0.0
+env DOTNET_GCDynamicAdaptationMode=0
+env DOTNET_RUNNING_IN_CONTAINER=true
+env DOTNET_USE_POLLING_FILE_WATCHER=true
+env DOTNET_GENERATE_ASPNET_CERTIFICATE=false
+env DOTNET_NOLOGO=1
+gcConfig ConcurrentGC=True
+gcConfig GCConserveMem=0
+gcConfig GCCpuGroup=False
+gcConfig GCDynamicAdaptationMode=0
+gcConfig GCHeapAffinitizeMask=0
+gcConfig GCHeapAffinitizeRanges=
+gcConfig GCHeapHardLimit=3221225472
+gcConfig GCHeapHardLimitLOH=0
+gcConfig GCHeapHardLimitLOHPercent=0
+gcConfig GCHeapHardLimitPOH=0
+gcConfig GCHeapHardLimitPOHPercent=0
+gcConfig GCHeapHardLimitPercent=0
+gcConfig GCHeapHardLimitSOH=0
+gcConfig GCHeapHardLimitSOHPercent=0
+gcConfig GCHighMemPercent=0
+gcConfig GCLargePages=False
+gcConfig GCName=
+gcConfig HeapCount=8
+gcConfig MaxHeapCount=0
+gcConfig NoAffinitize=False
+gcConfig RetainVM=False
+gcConfig ServerGC=True

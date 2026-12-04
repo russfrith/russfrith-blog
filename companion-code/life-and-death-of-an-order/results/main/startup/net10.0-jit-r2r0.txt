@@ -1,0 +1,120 @@
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 41709
+firstCallUs: 5046.8
+launchToFirstResultUs: 57691
+firstBatchNsPerCall: 1531.9
+steadyNsPerCall: 80.9
+settledAtMs: 174.2
+batches: 10193
+check: 1427219203.16
+---
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 35999
+firstCallUs: 1598.9
+launchToFirstResultUs: 44003
+firstBatchNsPerCall: 530.1
+steadyNsPerCall: 80.8
+settledAtMs: 184.6
+batches: 10268
+check: 1437720663.83
+---
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 52628
+firstCallUs: 1569.5
+launchToFirstResultUs: 60688
+firstBatchNsPerCall: 524.4
+steadyNsPerCall: 81.3
+settledAtMs: 184.1
+batches: 10116
+check: 1416437695.08
+---
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 52023
+firstCallUs: 1593.7
+launchToFirstResultUs: 60003
+firstBatchNsPerCall: 553.5
+steadyNsPerCall: 81.0
+settledAtMs: 183.9
+batches: 10229
+check: 1432259907.77
+---
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 39914
+firstCallUs: 1662.2
+launchToFirstResultUs: 48151
+firstBatchNsPerCall: 534.7
+steadyNsPerCall: 79.6
+settledAtMs: 183.9
+batches: 10370
+check: 1452002656.77
+---
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 49461
+firstCallUs: 1724.2
+launchToFirstResultUs: 58156
+firstBatchNsPerCall: 589.8
+steadyNsPerCall: 82.2
+settledAtMs: 183.7
+batches: 10093
+check: 1413217251.52
+---
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 49964
+firstCallUs: 1550.8
+launchToFirstResultUs: 58208
+firstBatchNsPerCall: 549.5
+steadyNsPerCall: 81.6
+settledAtMs: 183.5
+batches: 10148
+check: 1420918320.08
+---
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 36073
+firstCallUs: 1618.6
+launchToFirstResultUs: 44082
+firstBatchNsPerCall: 549.0
+steadyNsPerCall: 82.5
+settledAtMs: 184.9
+batches: 9955
+check: 1393894572.26
+---
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 34311
+firstCallUs: 1479.3
+launchToFirstResultUs: 42397
+firstBatchNsPerCall: 561.5
+steadyNsPerCall: 80.8
+settledAtMs: 184.8
+batches: 10274
+check: 1438560781.77
+---
+target: Pricing.Price
+framework: .NET 10.0.15
+dynamicCodeCompiled: True
+launchToMainUs: 52145
+firstCallUs: 1518.1
+launchToFirstResultUs: 60573
+firstBatchNsPerCall: 538.5
+steadyNsPerCall: 80.4
+settledAtMs: 183.0
+batches: 10301
+check: 1442341314.02
+---

@@ -1,0 +1,7 @@
+microsoft.dotnet.ilcompiler: 10.0.15 11.0.0 8.0.34 9.0.23 
+microsoft.netcore.app.crossgen2.linux-x64: 10.0.15 11.0.0 8.0.34 9.0.23 
+runtime.linux-x64.microsoft.dotnet.ilcompiler: 10.0.15 11.0.0 8.0.34 9.0.23 
+-rwxr-xr-x 1 root root 1924680 Dec  4 08:11 /work/pub/aot-net10.0/Lab
+-rwxr-xr-x 1 root root 1904320 Dec  4 08:11 /work/pub/aot-net11.0/Lab
+-rwxr-xr-x 1 root root 2806696 Dec  4 08:10 /work/pub/aot-net8.0/Lab
+-rwxr-xr-x 1 root root 2129472 Dec  4 08:11 /work/pub/aot-net9.0/Lab

@@ -1,0 +1,360 @@
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 32976
+firstCallUs: 80.5
+launchToFirstResultUs: 34152
+firstBatchNsPerCall: 35.1
+steadyNsPerCall: 8.2
+settledAtMs: 12.1
+batches: 112187
+check: 112187001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 19516
+firstCallUs: 91.6
+launchToFirstResultUs: 20601
+firstBatchNsPerCall: 36.1
+steadyNsPerCall: 8.3
+settledAtMs: 12.4
+batches: 112524
+check: 112524001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 31860
+firstCallUs: 78.1
+launchToFirstResultUs: 32862
+firstBatchNsPerCall: 31.9
+steadyNsPerCall: 8.0
+settledAtMs: 12.1
+batches: 115375
+check: 115375001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 17226
+firstCallUs: 81.0
+launchToFirstResultUs: 18270
+firstBatchNsPerCall: 32.4
+steadyNsPerCall: 7.9
+settledAtMs: 12.0
+batches: 115846
+check: 115846001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 42658
+firstCallUs: 86.8
+launchToFirstResultUs: 43697
+firstBatchNsPerCall: 33.9
+steadyNsPerCall: 7.9
+settledAtMs: 12.2
+batches: 117419
+check: 117419001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 42150
+firstCallUs: 82.0
+launchToFirstResultUs: 43352
+firstBatchNsPerCall: 32.2
+steadyNsPerCall: 7.9
+settledAtMs: 12.4
+batches: 114843
+check: 114843001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 18180
+firstCallUs: 83.4
+launchToFirstResultUs: 19409
+firstBatchNsPerCall: 34.7
+steadyNsPerCall: 7.9
+settledAtMs: 12.3
+batches: 116461
+check: 116461001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 41748
+firstCallUs: 81.2
+launchToFirstResultUs: 42936
+firstBatchNsPerCall: 33.5
+steadyNsPerCall: 7.9
+settledAtMs: 11.8
+batches: 117136
+check: 117136001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 17431
+firstCallUs: 102.5
+launchToFirstResultUs: 18723
+firstBatchNsPerCall: 38.0
+steadyNsPerCall: 7.9
+settledAtMs: 13.3
+batches: 115787
+check: 115787001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 44316
+firstCallUs: 94.5
+launchToFirstResultUs: 45473
+firstBatchNsPerCall: 36.4
+steadyNsPerCall: 8.1
+settledAtMs: 24.5
+batches: 114613
+check: 114613001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 29682
+firstCallUs: 81.5
+launchToFirstResultUs: 30728
+firstBatchNsPerCall: 31.9
+steadyNsPerCall: 8.0
+settledAtMs: 12.0
+batches: 116870
+check: 116870001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 28344
+firstCallUs: 84.3
+launchToFirstResultUs: 29602
+firstBatchNsPerCall: 34.0
+steadyNsPerCall: 7.9
+settledAtMs: 12.0
+batches: 116834
+check: 116834001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 32523
+firstCallUs: 86.9
+launchToFirstResultUs: 33561
+firstBatchNsPerCall: 32.4
+steadyNsPerCall: 7.9
+settledAtMs: 13.2
+batches: 117572
+check: 117572001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 22855
+firstCallUs: 82.0
+launchToFirstResultUs: 23938
+firstBatchNsPerCall: 33.0
+steadyNsPerCall: 8.0
+settledAtMs: 12.1
+batches: 117274
+check: 117274001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 57909
+firstCallUs: 106.6
+launchToFirstResultUs: 59007
+firstBatchNsPerCall: 31.8
+steadyNsPerCall: 8.0
+settledAtMs: 12.1
+batches: 116866
+check: 116866001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 31009
+firstCallUs: 80.5
+launchToFirstResultUs: 32019
+firstBatchNsPerCall: 33.2
+steadyNsPerCall: 7.9
+settledAtMs: 12.4
+batches: 116982
+check: 116982001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 16493
+firstCallUs: 77.7
+launchToFirstResultUs: 17518
+firstBatchNsPerCall: 31.7
+steadyNsPerCall: 7.8
+settledAtMs: 12.5
+batches: 117370
+check: 117370001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 47220
+firstCallUs: 82.0
+launchToFirstResultUs: 48317
+firstBatchNsPerCall: 33.9
+steadyNsPerCall: 7.9
+settledAtMs: 12.4
+batches: 114983
+check: 114983001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 32777
+firstCallUs: 80.3
+launchToFirstResultUs: 33927
+firstBatchNsPerCall: 33.2
+steadyNsPerCall: 7.9
+settledAtMs: 12.2
+batches: 115236
+check: 115236001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 27756
+firstCallUs: 83.9
+launchToFirstResultUs: 28859
+firstBatchNsPerCall: 32.0
+steadyNsPerCall: 7.9
+settledAtMs: 12.5
+batches: 115869
+check: 115869001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 30187
+firstCallUs: 80.4
+launchToFirstResultUs: 31274
+firstBatchNsPerCall: 32.0
+steadyNsPerCall: 7.9
+settledAtMs: 11.9
+batches: 116912
+check: 116912001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 49311
+firstCallUs: 77.5
+launchToFirstResultUs: 50342
+firstBatchNsPerCall: 33.6
+steadyNsPerCall: 7.9
+settledAtMs: 12.2
+batches: 118048
+check: 118048001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 17091
+firstCallUs: 83.6
+launchToFirstResultUs: 18144
+firstBatchNsPerCall: 44.5
+steadyNsPerCall: 7.9
+settledAtMs: 12.2
+batches: 114420
+check: 114420001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 47428
+firstCallUs: 77.9
+launchToFirstResultUs: 48511
+firstBatchNsPerCall: 33.6
+steadyNsPerCall: 7.9
+settledAtMs: 13.0
+batches: 116675
+check: 116675001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 28807
+firstCallUs: 81.3
+launchToFirstResultUs: 29961
+firstBatchNsPerCall: 33.1
+steadyNsPerCall: 8.0
+settledAtMs: 12.5
+batches: 115832
+check: 115832001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 29366
+firstCallUs: 80.3
+launchToFirstResultUs: 30378
+firstBatchNsPerCall: 31.7
+steadyNsPerCall: 7.9
+settledAtMs: 12.7
+batches: 116262
+check: 116262001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 41515
+firstCallUs: 78.6
+launchToFirstResultUs: 42534
+firstBatchNsPerCall: 35.3
+steadyNsPerCall: 7.7
+settledAtMs: 12.3
+batches: 117135
+check: 117135001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 39143
+firstCallUs: 78.7
+launchToFirstResultUs: 40184
+firstBatchNsPerCall: 32.0
+steadyNsPerCall: 7.8
+settledAtMs: 12.6
+batches: 118014
+check: 118014001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 35315
+firstCallUs: 79.3
+launchToFirstResultUs: 36370
+firstBatchNsPerCall: 31.7
+steadyNsPerCall: 7.8
+settledAtMs: 13.1
+batches: 117363
+check: 117363001
+---
+target: control
+framework: .NET 11.0.0
+dynamicCodeCompiled: True
+launchToMainUs: 43337
+firstCallUs: 91.6
+launchToFirstResultUs: 44396
+firstBatchNsPerCall: 31.7
+steadyNsPerCall: 7.9
+settledAtMs: 12.0
+batches: 118220
+check: 118220001
+---

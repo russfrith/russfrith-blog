@@ -1,0 +1,4 @@
+framework: .NET 8.0.34
+variant,phase,calls,bytesPerCall,check
+NoHelper,first30,30,0.00,3869.10
+NoHelper,afterWarmup,100000,0.00,12897000.00

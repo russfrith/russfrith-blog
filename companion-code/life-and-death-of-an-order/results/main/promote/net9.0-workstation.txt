@@ -1,0 +1,11 @@
+framework: .NET 9.0.23
+-- natural collections, driven by allocating more orders
+start: retainedGen=0 droppedAlive=True
+after collection #1 (gen1 count=0, gen2 count=0): retainedGen=1 droppedAlive=False ordersPriced=39068
+after collection #1345 (gen1 count=1, gen2 count=0): retainedGen=2 droppedAlive=False ordersPriced=52732854
+end: retainedGen=2 droppedAlive=False ordersPriced=52732854 sink=7356233124
+-- induced collections (GC.Collect), for comparison
+new: retainedGen=0 droppedAlive=True
+after GC.Collect(0): retainedGen=1 droppedAlive=False
+after GC.Collect(1): retainedGen=2 droppedAlive=False
+after GC.Collect(2): retainedGen=2 droppedAlive=False

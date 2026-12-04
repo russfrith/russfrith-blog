@@ -1,0 +1,4 @@
+framework: .NET 9.0.23
+variant,phase,calls,bytesPerCall,check
+Local,first30,30,40.00,3869.10
+Local,afterWarmup,100000,0.00,12897000.00

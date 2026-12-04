@@ -1,0 +1,7 @@
+  Determining projects to restore...
+  Restored /work/src/OrderLife/OrderLife.csproj (in 7.15 sec).
+  Restored /work/src/Lab/Lab.csproj (in 7.15 sec).
+  OrderLife -> /work/artifacts/bin/OrderLife/release_net8.0/OrderLife.dll
+  Lab -> /work/artifacts/bin/Lab/release_net8.0_linux-x64/Lab.dll
+  Generating native code
+  Lab -> /work/pub/aot-net8.0/

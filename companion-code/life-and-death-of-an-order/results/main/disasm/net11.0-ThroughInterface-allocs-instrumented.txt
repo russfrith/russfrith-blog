@@ -1,0 +1,4 @@
+framework: .NET 11.0.0
+variant,phase,calls,bytesPerCall,check
+ThroughInterface,first30,30,40.00,3869.10
+ThroughInterface,afterWarmup,100000,0.00,12897000.00

@@ -1,0 +1,4 @@
+framework: .NET 11.0.0
+variant,phase,calls,bytesPerCall,check
+ForeachInterface,first30,30,40.00,3869.10
+ForeachInterface,afterWarmup,100000,40.00,12897000.00

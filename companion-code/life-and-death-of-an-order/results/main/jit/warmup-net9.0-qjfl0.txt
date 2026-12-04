@@ -1,0 +1,11 @@
+target: Pricing.Price
+framework: .NET 9.0.23
+dynamicCodeCompiled: True
+launchToMainUs: -1
+firstCallUs: 1573.2
+launchToFirstResultUs: -1
+firstBatchNsPerCall: 217.4
+steadyNsPerCall: 86.3
+settledAtMs: 27.1
+batches: 10719
+check: 1500869471.25
