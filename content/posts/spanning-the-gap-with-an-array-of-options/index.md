@@ -15,13 +15,13 @@ This post answers two separate questions. First: why reach for `Span<T>` and `Re
 
 The companion code for this post (the full BenchmarkDotNet suite behind every number below) is on GitHub: [companion-code/spanning-the-gap-with-an-array-of-options](https://github.com/russfrith/russfrith-blog/tree/master/companion-code/spanning-the-gap-with-an-array-of-options).
 
-## Why Span<T> still isn't the default
+## Why `Span<T>` still isn't the default
 
 Despite those performance wins, `Span<T>` and `ReadOnlySpan<T>` remain underused in everyday application code. Library authors and the .NET runtime itself lean on them heavily for parsers, serializers, and high-throughput APIs, but most application developers still reach for arrays, strings, and `List<T>` out of habit, or because the old conversion rules felt awkward enough to just avoid. C# 14's first-class implicit span conversions lower that friction: arrays and strings now flow into span-based parameters without ceremony, overload resolution favors the span overloads more often, and type inference works without extra type arguments. The practical effect is that allocation-free techniques that used to live mostly in framework internals become realistic for ordinary business logic too, which is the thread running through the rest of this post.
 
 > Donald Knuth's famous line is usually trimmed to "premature optimization is the root of all evil," but the fuller quote is the useful part: he's describing programmers who burn time worrying about the speed of code that was never going to be a bottleneck, while the small fraction of cases that actually matter go unmeasured. It's a trap worth naming here because "the compiler can now do this conversion automatically" and "therefore it's faster" are two different claims, and it's easy to let the first slide into the second. `List<T>` is the right default precisely because it's clear and well-understood. Whether `Span<T>` is worth reaching for is a question a profiler answers, not one you decide in advance. The question isn't whether it's faster, but whether this particular call site is one where that speed is worth the reach.
 
-## Overview of Span<T>
+## Overview of `Span<T>`
 
 `Span<T>` is a `ref struct` representing a contiguous region of memory: a managed array, a `stackalloc`'d stack buffer, a slice of a string, or unmanaged memory. It gives you bounds-checked, type-safe access to that memory without copying it and without a heap allocation.
 
