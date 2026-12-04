@@ -1,0 +1,22 @@
+services:
+  experiments:
+    build: .
+    volumes:
+      - ./results:/results
+    environment:
+      AMQP_URI: amqp://demo:demo@rabbitmq:5672
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  # Scenario 5 only. RabbitMQ 4.2.9, pinned by digest.
+  rabbitmq:
+    image: rabbitmq:4.2-management@sha256:29cdbed2649e55c0af6deb5e5c0500f7c1c703b27393f428a6eb40865a3ce6a9
+    environment:
+      RABBITMQ_DEFAULT_USER: demo
+      RABBITMQ_DEFAULT_PASS: demo
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 24

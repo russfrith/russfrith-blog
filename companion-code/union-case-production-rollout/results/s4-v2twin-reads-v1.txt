@@ -1,0 +1,45 @@
+reader ContractVersion=2twin (consumer code: v1)
+closed  | approved     | stored: {"$type":"Approved","approvedBy":"alice"}
+closed  | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+closed  | approved     | switch expression, no discard: Approved by alice
+closed  | approved     | switch expression, discard arm: Approved by alice
+closed  | approved     | switch statement: Approved by alice
+closed  | approved     | if/else chain: Approved by alice
+closed  | rejected     | stored: {"$type":"Rejected","reason":"missing documents"}
+closed  | rejected     | deserialize: Rejected Rejected { Reason = missing documents }
+closed  | rejected     | switch expression, no discard: Rejected: missing documents
+closed  | rejected     | switch expression, discard arm: Rejected: missing documents
+closed  | rejected     | switch statement: Rejected: missing documents
+closed  | rejected     | if/else chain: Rejected: missing documents
+dto     | approved     | stored: {"status":"Approved","approvedBy":"alice","reason":null}
+dto     | approved     | deserialize: DecisionDto DecisionDto { Status = Approved, ApprovedBy = alice, Reason =  }
+dto     | approved     | strict status switch: Approved by alice
+dto     | approved     | approved-or-else: Approved by alice
+dto     | approved     | unknown-status path: Approved by alice
+dto     | rejected     | stored: {"status":"Rejected","approvedBy":null,"reason":"missing documents"}
+dto     | rejected     | deserialize: DecisionDto DecisionDto { Status = Rejected, ApprovedBy = , Reason = missing documents }
+dto     | rejected     | strict status switch: Rejected: missing documents
+dto     | rejected     | approved-or-else: Rejected: missing documents
+dto     | rejected     | unknown-status path: Rejected: missing documents
+lenient | approved     | stored: {"$type":"Approved","approvedBy":"alice"}
+lenient | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+lenient | approved     | switch expression, no discard: Approved by alice
+lenient | rejected     | stored: {"$type":"Rejected","reason":"missing documents"}
+lenient | rejected     | deserialize: Rejected Rejected { Reason = missing documents }
+lenient | rejected     | switch expression, no discard: Rejected: missing documents
+open    | approved     | stored: {"approvedBy":"alice","kind":"Approved"}
+open    | approved     | deserialize: OpenDecision holding Approved Approved { ApprovedBy = alice, Kind = Approved }
+open    | approved     | switch expression with Unknown arm: Approved by alice
+open    | rejected     | stored: {"reason":"missing documents","kind":"Rejected"}
+open    | rejected     | deserialize: OpenDecision holding Rejected Rejected { Reason = missing documents, Kind = Rejected }
+open    | rejected     | switch expression with Unknown arm: Rejected: missing documents
+tagged  | approved     | stored: {"approvedBy":"alice","kind":"Approved"}
+tagged  | approved     | deserialize: TaggedDecision holding Approved Approved { ApprovedBy = alice, Kind = Approved }
+tagged  | approved     | switch expression, no discard: Approved by alice
+tagged  | rejected     | stored: {"reason":"missing documents","kind":"Rejected"}
+tagged  | rejected     | deserialize: TaggedDecision holding Rejected Rejected { Reason = missing documents, Kind = Rejected }
+tagged  | rejected     | switch expression, no discard: Rejected: missing documents
+union   | approved     | stored: {"approvedBy":"alice"}
+union   | approved     | deserialize: THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Unions.Decision' because the case type 'Contracts.Unions.Rejected' can never be selected uniquely. The case type 'Contracts.Unions.NeedsReview' recognizes every property name recognized by 'Contracts.Unions.Rejected' and has no stricter required-property or unmapped-member constraints.
+union   | rejected     | stored: {"reason":"missing documents"}
+union   | rejected     | deserialize: THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Unions.Decision' because the case type 'Contracts.Unions.Rejected' can never be selected uniquely. The case type 'Contracts.Unions.NeedsReview' recognizes every property name recognized by 'Contracts.Unions.Rejected' and has no stricter required-property or unmapped-member constraints.

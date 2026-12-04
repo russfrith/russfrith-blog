@@ -1,0 +1,14 @@
+Callers compiled against Contracts 1.0.0.0
+Running against Contracts 1.0.0.0 (ContractVersion=1)
+Consumer code: v1 (unchanged)
+
+default(Decision).Value is null: True
+default | switch expression, no discard  | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was Contracts.Unions.Decision.
+default | switch expression, discard arm | Discard arm ran
+default | switch statement               | No case matched
+default | if/else chain                  | No branch matched
+new Decision[1][0] switch expression | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was Contracts.Unions.Decision.
+default serialized | null
+"null" deserialized | <null>
+default to DTO | THROWS ArgumentException: Uninitialized decision (Parameter 'decision')
+default(OpenDecision) with Unknown arm | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was Contracts.Tagged.OpenDecision.

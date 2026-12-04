@@ -1,0 +1,79 @@
+reader ContractVersion=2distinct (consumer code: updated)
+closed  | approved     | stored: {"$type":"Approved","approvedBy":"alice"}
+closed  | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+closed  | approved     | switch expression, no discard: Approved by alice
+closed  | approved     | switch expression, discard arm: Approved by alice
+closed  | approved     | switch statement: Approved by alice
+closed  | approved     | if/else chain: Approved by alice
+closed  | needs-review | stored: {"$type":"NeedsReview","queue":"fraud-team","priority":2}
+closed  | needs-review | deserialize: NeedsReview NeedsReview { Queue = fraud-team, Priority = 2 }
+closed  | needs-review | switch expression, no discard: Needs review: NeedsReview { Queue = fraud-team, Priority = 2 }
+closed  | needs-review | switch expression, discard arm: Needs review: NeedsReview { Queue = fraud-team, Priority = 2 }
+closed  | needs-review | switch statement: Needs review: NeedsReview { Queue = fraud-team, Priority = 2 }
+closed  | needs-review | if/else chain: Needs review: NeedsReview { Queue = fraud-team, Priority = 2 }
+closed  | rejected     | stored: {"$type":"Rejected","reason":"missing documents"}
+closed  | rejected     | deserialize: Rejected Rejected { Reason = missing documents }
+closed  | rejected     | switch expression, no discard: Rejected: missing documents
+closed  | rejected     | switch expression, discard arm: Rejected: missing documents
+closed  | rejected     | switch statement: Rejected: missing documents
+closed  | rejected     | if/else chain: Rejected: missing documents
+dto     | approved     | stored: {"status":"Approved","approvedBy":"alice","reason":null,"queue":null,"priority":null}
+dto     | approved     | deserialize: DecisionDto DecisionDto { Status = Approved, ApprovedBy = alice, Reason = , Queue = , Priority =  }
+dto     | approved     | strict status switch: Approved by alice
+dto     | approved     | approved-or-else: Approved by alice
+dto     | approved     | unknown-status path: Approved by alice
+dto     | needs-review | stored: {"status":"NeedsReview","approvedBy":null,"reason":null,"queue":"fraud-team","priority":2}
+dto     | needs-review | deserialize: DecisionDto DecisionDto { Status = NeedsReview, ApprovedBy = , Reason = , Queue = fraud-team, Priority = 2 }
+dto     | needs-review | strict status switch: Needs review: DecisionDto { Status = NeedsReview, ApprovedBy = , Reason = , Queue = fraud-team, Priority = 2 }
+dto     | needs-review | approved-or-else: Rejected: 
+dto     | needs-review | unknown-status path: Needs review: DecisionDto { Status = NeedsReview, ApprovedBy = , Reason = , Queue = fraud-team, Priority = 2 }
+dto     | rejected     | stored: {"status":"Rejected","approvedBy":null,"reason":"missing documents","queue":null,"priority":null}
+dto     | rejected     | deserialize: DecisionDto DecisionDto { Status = Rejected, ApprovedBy = , Reason = missing documents, Queue = , Priority =  }
+dto     | rejected     | strict status switch: Rejected: missing documents
+dto     | rejected     | approved-or-else: Rejected: missing documents
+dto     | rejected     | unknown-status path: Rejected: missing documents
+lenient | approved     | stored: {"$type":"Approved","approvedBy":"alice"}
+lenient | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+lenient | approved     | switch expression, no discard: Approved by alice
+lenient | needs-review | stored: {"$type":"NeedsReview","queue":"fraud-team","priority":2}
+lenient | needs-review | deserialize: NeedsReview NeedsReview { Queue = fraud-team, Priority = 2 }
+lenient | needs-review | switch expression, no discard: Needs review: NeedsReview { Queue = fraud-team, Priority = 2 }
+lenient | rejected     | stored: {"$type":"Rejected","reason":"missing documents"}
+lenient | rejected     | deserialize: Rejected Rejected { Reason = missing documents }
+lenient | rejected     | switch expression, no discard: Rejected: missing documents
+open    | approved     | stored: {"approvedBy":"alice","kind":"Approved"}
+open    | approved     | deserialize: OpenDecision holding Approved Approved { ApprovedBy = alice, Kind = Approved }
+open    | approved     | switch expression with Unknown arm: Approved by alice
+open    | needs-review | stored: {"queue":"fraud-team","priority":2,"kind":"NeedsReview"}
+open    | needs-review | deserialize: OpenDecision holding NeedsReview NeedsReview { Queue = fraud-team, Priority = 2, Kind = NeedsReview }
+open    | needs-review | switch expression with Unknown arm: Needs review: NeedsReview { Queue = fraud-team, Priority = 2, Kind = NeedsReview }
+open    | rejected     | stored: {"reason":"missing documents","kind":"Rejected"}
+open    | rejected     | deserialize: OpenDecision holding Rejected Rejected { Reason = missing documents, Kind = Rejected }
+open    | rejected     | switch expression with Unknown arm: Rejected: missing documents
+tagged  | approved     | stored: {"approvedBy":"alice","kind":"Approved"}
+tagged  | approved     | deserialize: TaggedDecision holding Approved Approved { ApprovedBy = alice, Kind = Approved }
+tagged  | approved     | switch expression, no discard: Approved by alice
+tagged  | needs-review | stored: {"queue":"fraud-team","priority":2,"kind":"NeedsReview"}
+tagged  | needs-review | deserialize: TaggedDecision holding NeedsReview NeedsReview { Queue = fraud-team, Priority = 2, Kind = NeedsReview }
+tagged  | needs-review | switch expression, no discard: Needs review: NeedsReview { Queue = fraud-team, Priority = 2, Kind = NeedsReview }
+tagged  | rejected     | stored: {"reason":"missing documents","kind":"Rejected"}
+tagged  | rejected     | deserialize: TaggedDecision holding Rejected Rejected { Reason = missing documents, Kind = Rejected }
+tagged  | rejected     | switch expression, no discard: Rejected: missing documents
+union   | approved     | stored: {"approvedBy":"alice"}
+union   | approved     | deserialize: Decision holding Approved Approved { ApprovedBy = alice }
+union   | approved     | switch expression, no discard: Approved by alice
+union   | approved     | switch expression, discard arm: Approved by alice
+union   | approved     | switch statement: Approved by alice
+union   | approved     | if/else chain: Approved by alice
+union   | needs-review | stored: {"queue":"fraud-team","priority":2}
+union   | needs-review | deserialize: Decision holding NeedsReview NeedsReview { Queue = fraud-team, Priority = 2 }
+union   | needs-review | switch expression, no discard: Needs review: NeedsReview { Queue = fraud-team, Priority = 2 }
+union   | needs-review | switch expression, discard arm: Needs review: NeedsReview { Queue = fraud-team, Priority = 2 }
+union   | needs-review | switch statement: Needs review: NeedsReview { Queue = fraud-team, Priority = 2 }
+union   | needs-review | if/else chain: Needs review: NeedsReview { Queue = fraud-team, Priority = 2 }
+union   | rejected     | stored: {"reason":"missing documents"}
+union   | rejected     | deserialize: Decision holding Rejected Rejected { Reason = missing documents }
+union   | rejected     | switch expression, no discard: Rejected: missing documents
+union   | rejected     | switch expression, discard arm: Rejected: missing documents
+union   | rejected     | switch statement: Rejected: missing documents
+union   | rejected     | if/else chain: Rejected: missing documents

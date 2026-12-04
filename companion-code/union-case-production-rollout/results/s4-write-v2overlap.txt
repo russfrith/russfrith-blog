@@ -1,0 +1,19 @@
+ContractVersion=2overlap writing:
+  union-approved.json: {"approvedBy":"alice"}
+  union-rejected.json: {"reason":"missing documents"}
+  union-needs-review.json: {"reason":"manual check requested","reviewer":"bob"}
+  closed-approved.json: {"$type":"Approved","approvedBy":"alice"}
+  closed-rejected.json: {"$type":"Rejected","reason":"missing documents"}
+  closed-needs-review.json: {"$type":"NeedsReview","reason":"manual check requested","reviewer":"bob"}
+  dto-approved.json: {"status":"Approved","approvedBy":"alice","reason":null,"reviewer":null}
+  dto-rejected.json: {"status":"Rejected","approvedBy":null,"reason":"missing documents","reviewer":null}
+  dto-needs-review.json: {"status":"NeedsReview","approvedBy":null,"reason":"manual check requested","reviewer":"bob"}
+  tagged-approved.json: {"approvedBy":"alice","kind":"Approved"}
+  tagged-rejected.json: {"reason":"missing documents","kind":"Rejected"}
+  tagged-needs-review.json: {"reason":"manual check requested","reviewer":"bob","kind":"NeedsReview"}
+  open-approved.json: {"approvedBy":"alice","kind":"Approved"}
+  open-rejected.json: {"reason":"missing documents","kind":"Rejected"}
+  open-needs-review.json: {"reason":"manual check requested","reviewer":"bob","kind":"NeedsReview"}
+  lenient-approved.json: {"$type":"Approved","approvedBy":"alice"}
+  lenient-rejected.json: {"$type":"Rejected","reason":"missing documents"}
+  lenient-needs-review.json: {"$type":"NeedsReview","reason":"manual check requested","reviewer":"bob"}

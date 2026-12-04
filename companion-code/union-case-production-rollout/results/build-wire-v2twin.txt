@@ -1,0 +1,23 @@
+  Determining projects to restore...
+  Restored /work/src/Wire/Wire.csproj (in 2 ms).
+  1 of 2 projects are up-to-date for restore.
+  Contracts -> /work/artifacts/v2twin/bin/Contracts/release/Contracts.dll
+/work/src/Shared/Handlers.cs(78,61): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Closed.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+/work/src/Shared/Handlers.cs(144,68): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Tagged.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+/work/src/Shared/Handlers.cs(13,62): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Unions.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+/work/src/Shared/Handlers.cs(181,61): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Lenient.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+/work/src/Shared/Handlers.cs(163,66): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Tagged.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+  Wire -> /work/artifacts/v2twin/bin/Wire/release/Wire.dll
+
+Build succeeded.
+
+/work/src/Shared/Handlers.cs(78,61): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Closed.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+/work/src/Shared/Handlers.cs(144,68): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Tagged.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+/work/src/Shared/Handlers.cs(13,62): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Unions.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+/work/src/Shared/Handlers.cs(181,61): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Lenient.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+/work/src/Shared/Handlers.cs(163,66): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Contracts.Tagged.NeedsReview' is not covered. [/work/src/Wire/Wire.csproj]
+    5 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.83
+exit code: 0

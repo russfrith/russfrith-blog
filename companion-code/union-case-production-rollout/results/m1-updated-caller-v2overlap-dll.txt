@@ -1,0 +1,37 @@
+Callers compiled against Contracts 2.0.0.0
+Running against Contracts 2.0.0.0 (ContractVersion=2overlap)
+Consumer code: updated (handles NeedsReview)
+
+union   | approved     | switch expression, no discard      | Approved by alice
+union   | approved     | switch expression, discard arm     | Approved by alice
+union   | approved     | switch statement                   | Approved by alice
+union   | approved     | if/else chain                      | Approved by alice
+union   | rejected     | switch expression, no discard      | Rejected: missing documents
+union   | rejected     | switch expression, discard arm     | Rejected: missing documents
+union   | rejected     | switch statement                   | Rejected: missing documents
+union   | rejected     | if/else chain                      | Rejected: missing documents
+union   | needs-review | switch expression, no discard      | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+union   | needs-review | switch expression, discard arm     | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+union   | needs-review | switch statement                   | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+union   | needs-review | if/else chain                      | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+closed  | approved     | switch expression, no discard      | Approved by alice
+closed  | approved     | switch expression, discard arm     | Approved by alice
+closed  | approved     | switch statement                   | Approved by alice
+closed  | approved     | if/else chain                      | Approved by alice
+closed  | rejected     | switch expression, no discard      | Rejected: missing documents
+closed  | rejected     | switch expression, discard arm     | Rejected: missing documents
+closed  | rejected     | switch statement                   | Rejected: missing documents
+closed  | rejected     | if/else chain                      | Rejected: missing documents
+closed  | needs-review | switch expression, no discard      | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+closed  | needs-review | switch expression, discard arm     | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+closed  | needs-review | switch statement                   | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+closed  | needs-review | if/else chain                      | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+tagged  | approved     | switch expression, no discard      | Approved by alice
+tagged  | rejected     | switch expression, no discard      | Rejected: missing documents
+tagged  | needs-review | switch expression, no discard      | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob, Kind = NeedsReview }
+open    | approved     | switch expression with Unknown arm | Approved by alice
+open    | rejected     | switch expression with Unknown arm | Rejected: missing documents
+open    | needs-review | switch expression with Unknown arm | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob, Kind = NeedsReview }
+lenient | approved     | switch expression, no discard      | Approved by alice
+lenient | rejected     | switch expression, no discard      | Rejected: missing documents
+lenient | needs-review | switch expression, no discard      | Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }

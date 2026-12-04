@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The V1 / V2_* constants come from Directory.Build.props. -->
+  <PropertyGroup>
+    <AssemblyVersion Condition="'$(ContractVersion)' == '1'">1.0.0.0</AssemblyVersion>
+    <AssemblyVersion Condition="'$(ContractVersion)' != '1'">2.0.0.0</AssemblyVersion>
+  </PropertyGroup>
+</Project>

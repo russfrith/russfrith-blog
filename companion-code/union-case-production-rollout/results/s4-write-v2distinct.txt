@@ -1,0 +1,19 @@
+ContractVersion=2distinct writing:
+  union-approved.json: {"approvedBy":"alice"}
+  union-rejected.json: {"reason":"missing documents"}
+  union-needs-review.json: {"queue":"fraud-team","priority":2}
+  closed-approved.json: {"$type":"Approved","approvedBy":"alice"}
+  closed-rejected.json: {"$type":"Rejected","reason":"missing documents"}
+  closed-needs-review.json: {"$type":"NeedsReview","queue":"fraud-team","priority":2}
+  dto-approved.json: {"status":"Approved","approvedBy":"alice","reason":null,"queue":null,"priority":null}
+  dto-rejected.json: {"status":"Rejected","approvedBy":null,"reason":"missing documents","queue":null,"priority":null}
+  dto-needs-review.json: {"status":"NeedsReview","approvedBy":null,"reason":null,"queue":"fraud-team","priority":2}
+  tagged-approved.json: {"approvedBy":"alice","kind":"Approved"}
+  tagged-rejected.json: {"reason":"missing documents","kind":"Rejected"}
+  tagged-needs-review.json: {"queue":"fraud-team","priority":2,"kind":"NeedsReview"}
+  open-approved.json: {"approvedBy":"alice","kind":"Approved"}
+  open-rejected.json: {"reason":"missing documents","kind":"Rejected"}
+  open-needs-review.json: {"queue":"fraud-team","priority":2,"kind":"NeedsReview"}
+  lenient-approved.json: {"$type":"Approved","approvedBy":"alice"}
+  lenient-rejected.json: {"$type":"Rejected","reason":"missing documents"}
+  lenient-needs-review.json: {"$type":"NeedsReview","queue":"fraud-team","priority":2}

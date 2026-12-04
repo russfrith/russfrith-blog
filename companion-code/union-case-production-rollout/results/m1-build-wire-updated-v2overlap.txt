@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /work/src/Wire/Wire.csproj (in 2 ms).
+  1 of 2 projects are up-to-date for restore.
+  Contracts -> /work/artifacts/v2overlap-updated/bin/Contracts/release/Contracts.dll
+  Wire -> /work/artifacts/v2overlap-updated/bin/Wire/release/Wire.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.51
+exit code: 0

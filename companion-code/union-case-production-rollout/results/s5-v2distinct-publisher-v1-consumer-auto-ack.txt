@@ -1,0 +1,28 @@
+publisher ContractVersion=2distinct
+union   | approved     | published {"approvedBy":"alice"}
+union   | rejected     | published {"reason":"missing documents"}
+union   | needs-review | published {"queue":"fraud-team","priority":2}
+closed  | approved     | published {"$type":"Approved","approvedBy":"alice"}
+closed  | rejected     | published {"$type":"Rejected","reason":"missing documents"}
+closed  | needs-review | published {"$type":"NeedsReview","queue":"fraud-team","priority":2}
+dto     | approved     | published {"status":"Approved","approvedBy":"alice","reason":null,"queue":null,"priority":null}
+dto     | rejected     | published {"status":"Rejected","approvedBy":null,"reason":"missing documents","queue":null,"priority":null}
+dto     | needs-review | published {"status":"NeedsReview","approvedBy":null,"reason":null,"queue":"fraud-team","priority":2}
+open    | approved     | published {"approvedBy":"alice","kind":"Approved"}
+open    | rejected     | published {"reason":"missing documents","kind":"Rejected"}
+open    | needs-review | published {"queue":"fraud-team","priority":2,"kind":"NeedsReview"}
+consumer ContractVersion=1, ack mode=auto-ack
+union   | approved     | redelivered=False, x-delivery-count=0 | handled: Approved by alice
+union   | rejected     | redelivered=False, x-delivery-count=0 | handled: Rejected: missing documents
+union   | needs-review | redelivered=False, x-delivery-count=0 | FAILED JsonException: The custom type classifier for union type 'Contracts.Unions.Decision' returned null for JSON token type 'StartObject'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.
+closed  | approved     | redelivered=False, x-delivery-count=0 | handled: Approved by alice
+closed  | rejected     | redelivered=False, x-delivery-count=0 | handled: Rejected: missing documents
+closed  | needs-review | redelivered=False, x-delivery-count=0 | FAILED JsonException: Read unrecognized type discriminator id 'NeedsReview'. Path: $ | LineNumber: 0 | BytePositionInLine: 31.
+dto     | approved     | redelivered=False, x-delivery-count=0 | handled: Approved by alice
+dto     | rejected     | redelivered=False, x-delivery-count=0 | handled: Rejected: missing documents
+dto     | needs-review | redelivered=False, x-delivery-count=0 | FAILED InvalidOperationException: Unknown status 'NeedsReview'
+open    | approved     | redelivered=False, x-delivery-count=0 | handled: Approved by alice
+open    | rejected     | redelivered=False, x-delivery-count=0 | handled: Rejected: missing documents
+open    | needs-review | redelivered=False, x-delivery-count=0 | handled: Parked: Unknown { Kind = NeedsReview, Data = queue: "fraud-team", priority: 2 }
+left in decisions-2distinct-auto-ack-1796356743: 0
+in decisions-2distinct-auto-ack-1796356743.dlq: 0

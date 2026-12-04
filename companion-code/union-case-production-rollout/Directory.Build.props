@@ -1,0 +1,33 @@
+<Project>
+  <!--
+    ContractVersion picks which version of the Contracts library gets compiled:
+      1          Decision = Approved | Rejected
+      2twin      adds NeedsReview(string Reason): exactly the JSON shape of Rejected
+      2overlap   adds NeedsReview(string Reason, string Reviewer): Rejected's shape plus a required field
+      2distinct  adds NeedsReview(string Queue, int Priority): a shape no v1 case has
+    ConsumerUpdated=true compiles the consumer code with NeedsReview handling (the "consumers first" mitigation).
+    Each combination builds into its own artifacts folder so the outputs never overwrite each other.
+  -->
+  <PropertyGroup>
+    <ContractVersion Condition="'$(ContractVersion)' == ''">1</ContractVersion>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts/v$(ContractVersion)$(ArtifactsSuffix)</ArtifactsPath>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ContractVersion)' == '1'">
+    <DefineConstants>$(DefineConstants);V1</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ContractVersion)' == '2twin'">
+    <DefineConstants>$(DefineConstants);V2;V2_TWIN</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ContractVersion)' == '2overlap'">
+    <DefineConstants>$(DefineConstants);V2;V2_OVERLAP</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ContractVersion)' == '2distinct'">
+    <DefineConstants>$(DefineConstants);V2;V2_DISTINCT</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ConsumerUpdated)' == 'true'">
+    <DefineConstants>$(DefineConstants);CONSUMER_UPDATED</DefineConstants>
+  </PropertyGroup>
+</Project>

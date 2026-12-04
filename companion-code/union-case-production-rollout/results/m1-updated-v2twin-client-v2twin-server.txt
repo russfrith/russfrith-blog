@@ -1,0 +1,64 @@
+client ContractVersion=2twin (consumer code: updated), server ContractVersion=2twin
+union   | approved     | HTTP 500: SERVER THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Unions.Decision' because the case type 'Contracts.Unions.Rejected' can never be selected uniquely. The case type 'Contracts.Unions.NeedsReview' recognizes every property name recognized by 'Contracts.Unions.Rejected' and has no stricter required-property or unmapped-member constraints.
+union   | rejected     | HTTP 500: SERVER THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Unions.Decision' because the case type 'Contracts.Unions.Rejected' can never be selected uniquely. The case type 'Contracts.Unions.NeedsReview' recognizes every property name recognized by 'Contracts.Unions.Rejected' and has no stricter required-property or unmapped-member constraints.
+union   | needs-review | HTTP 500: SERVER THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Unions.Decision' because the case type 'Contracts.Unions.Rejected' can never be selected uniquely. The case type 'Contracts.Unions.NeedsReview' recognizes every property name recognized by 'Contracts.Unions.Rejected' and has no stricter required-property or unmapped-member constraints.
+closed  | approved     | wire: {"$type":"Approved","approvedBy":"alice"}
+closed  | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+closed  | approved     | switch expression, no discard: Approved by alice
+closed  | approved     | switch expression, discard arm: Approved by alice
+closed  | approved     | switch statement: Approved by alice
+closed  | approved     | if/else chain: Approved by alice
+closed  | rejected     | wire: {"$type":"Rejected","reason":"missing documents"}
+closed  | rejected     | deserialize: Rejected Rejected { Reason = missing documents }
+closed  | rejected     | switch expression, no discard: Rejected: missing documents
+closed  | rejected     | switch expression, discard arm: Rejected: missing documents
+closed  | rejected     | switch statement: Rejected: missing documents
+closed  | rejected     | if/else chain: Rejected: missing documents
+closed  | needs-review | wire: {"$type":"NeedsReview","reason":"manual check requested"}
+closed  | needs-review | deserialize: NeedsReview NeedsReview { Reason = manual check requested }
+closed  | needs-review | switch expression, no discard: Needs review: NeedsReview { Reason = manual check requested }
+closed  | needs-review | switch expression, discard arm: Needs review: NeedsReview { Reason = manual check requested }
+closed  | needs-review | switch statement: Needs review: NeedsReview { Reason = manual check requested }
+closed  | needs-review | if/else chain: Needs review: NeedsReview { Reason = manual check requested }
+dto     | approved     | wire: {"status":"Approved","approvedBy":"alice","reason":null}
+dto     | approved     | deserialize: DecisionDto DecisionDto { Status = Approved, ApprovedBy = alice, Reason =  }
+dto     | approved     | strict status switch: Approved by alice
+dto     | approved     | approved-or-else: Approved by alice
+dto     | approved     | unknown-status path: Approved by alice
+dto     | rejected     | wire: {"status":"Rejected","approvedBy":null,"reason":"missing documents"}
+dto     | rejected     | deserialize: DecisionDto DecisionDto { Status = Rejected, ApprovedBy = , Reason = missing documents }
+dto     | rejected     | strict status switch: Rejected: missing documents
+dto     | rejected     | approved-or-else: Rejected: missing documents
+dto     | rejected     | unknown-status path: Rejected: missing documents
+dto     | needs-review | wire: {"status":"NeedsReview","approvedBy":null,"reason":"manual check requested"}
+dto     | needs-review | deserialize: DecisionDto DecisionDto { Status = NeedsReview, ApprovedBy = , Reason = manual check requested }
+dto     | needs-review | strict status switch: Needs review: DecisionDto { Status = NeedsReview, ApprovedBy = , Reason = manual check requested }
+dto     | needs-review | approved-or-else: Rejected: manual check requested
+dto     | needs-review | unknown-status path: Needs review: DecisionDto { Status = NeedsReview, ApprovedBy = , Reason = manual check requested }
+tagged  | approved     | wire: {"approvedBy":"alice","kind":"Approved"}
+tagged  | approved     | deserialize: TaggedDecision holding Approved Approved { ApprovedBy = alice, Kind = Approved }
+tagged  | approved     | switch expression, no discard: Approved by alice
+tagged  | rejected     | wire: {"reason":"missing documents","kind":"Rejected"}
+tagged  | rejected     | deserialize: TaggedDecision holding Rejected Rejected { Reason = missing documents, Kind = Rejected }
+tagged  | rejected     | switch expression, no discard: Rejected: missing documents
+tagged  | needs-review | wire: {"reason":"manual check requested","kind":"NeedsReview"}
+tagged  | needs-review | deserialize: TaggedDecision holding NeedsReview NeedsReview { Reason = manual check requested, Kind = NeedsReview }
+tagged  | needs-review | switch expression, no discard: Needs review: NeedsReview { Reason = manual check requested, Kind = NeedsReview }
+open    | approved     | wire: {"approvedBy":"alice","kind":"Approved"}
+open    | approved     | deserialize: OpenDecision holding Approved Approved { ApprovedBy = alice, Kind = Approved }
+open    | approved     | switch expression with Unknown arm: Approved by alice
+open    | rejected     | wire: {"reason":"missing documents","kind":"Rejected"}
+open    | rejected     | deserialize: OpenDecision holding Rejected Rejected { Reason = missing documents, Kind = Rejected }
+open    | rejected     | switch expression with Unknown arm: Rejected: missing documents
+open    | needs-review | wire: {"reason":"manual check requested","kind":"NeedsReview"}
+open    | needs-review | deserialize: OpenDecision holding NeedsReview NeedsReview { Reason = manual check requested, Kind = NeedsReview }
+open    | needs-review | switch expression with Unknown arm: Needs review: NeedsReview { Reason = manual check requested, Kind = NeedsReview }
+lenient | approved     | wire: {"$type":"Approved","approvedBy":"alice"}
+lenient | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+lenient | approved     | switch expression, no discard: Approved by alice
+lenient | rejected     | wire: {"$type":"Rejected","reason":"missing documents"}
+lenient | rejected     | deserialize: Rejected Rejected { Reason = missing documents }
+lenient | rejected     | switch expression, no discard: Rejected: missing documents
+lenient | needs-review | wire: {"$type":"NeedsReview","reason":"manual check requested"}
+lenient | needs-review | deserialize: NeedsReview NeedsReview { Reason = manual check requested }
+lenient | needs-review | switch expression, no discard: Needs review: NeedsReview { Reason = manual check requested }

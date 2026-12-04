@@ -1,0 +1,19 @@
+ContractVersion=2twin writing:
+  union-approved: NOT WRITTEN, THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Unions.Decision' because the case type 'Contracts.Unions.Rejected' can never be selected uniquely. The case type 'Contracts.Unions.NeedsReview' recognizes every property name recognized by 'Contracts.Unions.Rejected' and has no stricter required-property or unmapped-member constraints.
+  union-rejected: NOT WRITTEN, THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Unions.Decision' because the case type 'Contracts.Unions.Rejected' can never be selected uniquely. The case type 'Contracts.Unions.NeedsReview' recognizes every property name recognized by 'Contracts.Unions.Rejected' and has no stricter required-property or unmapped-member constraints.
+  union-needs-review: NOT WRITTEN, THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Unions.Decision' because the case type 'Contracts.Unions.Rejected' can never be selected uniquely. The case type 'Contracts.Unions.NeedsReview' recognizes every property name recognized by 'Contracts.Unions.Rejected' and has no stricter required-property or unmapped-member constraints.
+  closed-approved.json: {"$type":"Approved","approvedBy":"alice"}
+  closed-rejected.json: {"$type":"Rejected","reason":"missing documents"}
+  closed-needs-review.json: {"$type":"NeedsReview","reason":"manual check requested"}
+  dto-approved.json: {"status":"Approved","approvedBy":"alice","reason":null}
+  dto-rejected.json: {"status":"Rejected","approvedBy":null,"reason":"missing documents"}
+  dto-needs-review.json: {"status":"NeedsReview","approvedBy":null,"reason":"manual check requested"}
+  tagged-approved.json: {"approvedBy":"alice","kind":"Approved"}
+  tagged-rejected.json: {"reason":"missing documents","kind":"Rejected"}
+  tagged-needs-review.json: {"reason":"manual check requested","kind":"NeedsReview"}
+  open-approved.json: {"approvedBy":"alice","kind":"Approved"}
+  open-rejected.json: {"reason":"missing documents","kind":"Rejected"}
+  open-needs-review.json: {"reason":"manual check requested","kind":"NeedsReview"}
+  lenient-approved.json: {"$type":"Approved","approvedBy":"alice"}
+  lenient-rejected.json: {"$type":"Rejected","reason":"missing documents"}
+  lenient-needs-review.json: {"$type":"NeedsReview","reason":"manual check requested"}

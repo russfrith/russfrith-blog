@@ -1,0 +1,79 @@
+reader ContractVersion=2overlap (consumer code: updated)
+closed  | approved     | stored: {"$type":"Approved","approvedBy":"alice"}
+closed  | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+closed  | approved     | switch expression, no discard: Approved by alice
+closed  | approved     | switch expression, discard arm: Approved by alice
+closed  | approved     | switch statement: Approved by alice
+closed  | approved     | if/else chain: Approved by alice
+closed  | needs-review | stored: {"$type":"NeedsReview","reason":"manual check requested","reviewer":"bob"}
+closed  | needs-review | deserialize: NeedsReview NeedsReview { Reason = manual check requested, Reviewer = bob }
+closed  | needs-review | switch expression, no discard: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+closed  | needs-review | switch expression, discard arm: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+closed  | needs-review | switch statement: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+closed  | needs-review | if/else chain: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+closed  | rejected     | stored: {"$type":"Rejected","reason":"missing documents"}
+closed  | rejected     | deserialize: Rejected Rejected { Reason = missing documents }
+closed  | rejected     | switch expression, no discard: Rejected: missing documents
+closed  | rejected     | switch expression, discard arm: Rejected: missing documents
+closed  | rejected     | switch statement: Rejected: missing documents
+closed  | rejected     | if/else chain: Rejected: missing documents
+dto     | approved     | stored: {"status":"Approved","approvedBy":"alice","reason":null,"reviewer":null}
+dto     | approved     | deserialize: DecisionDto DecisionDto { Status = Approved, ApprovedBy = alice, Reason = , Reviewer =  }
+dto     | approved     | strict status switch: Approved by alice
+dto     | approved     | approved-or-else: Approved by alice
+dto     | approved     | unknown-status path: Approved by alice
+dto     | needs-review | stored: {"status":"NeedsReview","approvedBy":null,"reason":"manual check requested","reviewer":"bob"}
+dto     | needs-review | deserialize: DecisionDto DecisionDto { Status = NeedsReview, ApprovedBy = , Reason = manual check requested, Reviewer = bob }
+dto     | needs-review | strict status switch: Needs review: DecisionDto { Status = NeedsReview, ApprovedBy = , Reason = manual check requested, Reviewer = bob }
+dto     | needs-review | approved-or-else: Rejected: manual check requested
+dto     | needs-review | unknown-status path: Needs review: DecisionDto { Status = NeedsReview, ApprovedBy = , Reason = manual check requested, Reviewer = bob }
+dto     | rejected     | stored: {"status":"Rejected","approvedBy":null,"reason":"missing documents","reviewer":null}
+dto     | rejected     | deserialize: DecisionDto DecisionDto { Status = Rejected, ApprovedBy = , Reason = missing documents, Reviewer =  }
+dto     | rejected     | strict status switch: Rejected: missing documents
+dto     | rejected     | approved-or-else: Rejected: missing documents
+dto     | rejected     | unknown-status path: Rejected: missing documents
+lenient | approved     | stored: {"$type":"Approved","approvedBy":"alice"}
+lenient | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+lenient | approved     | switch expression, no discard: Approved by alice
+lenient | needs-review | stored: {"$type":"NeedsReview","reason":"manual check requested","reviewer":"bob"}
+lenient | needs-review | deserialize: NeedsReview NeedsReview { Reason = manual check requested, Reviewer = bob }
+lenient | needs-review | switch expression, no discard: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+lenient | rejected     | stored: {"$type":"Rejected","reason":"missing documents"}
+lenient | rejected     | deserialize: Rejected Rejected { Reason = missing documents }
+lenient | rejected     | switch expression, no discard: Rejected: missing documents
+open    | approved     | stored: {"approvedBy":"alice","kind":"Approved"}
+open    | approved     | deserialize: OpenDecision holding Approved Approved { ApprovedBy = alice, Kind = Approved }
+open    | approved     | switch expression with Unknown arm: Approved by alice
+open    | needs-review | stored: {"reason":"manual check requested","reviewer":"bob","kind":"NeedsReview"}
+open    | needs-review | deserialize: OpenDecision holding NeedsReview NeedsReview { Reason = manual check requested, Reviewer = bob, Kind = NeedsReview }
+open    | needs-review | switch expression with Unknown arm: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob, Kind = NeedsReview }
+open    | rejected     | stored: {"reason":"missing documents","kind":"Rejected"}
+open    | rejected     | deserialize: OpenDecision holding Rejected Rejected { Reason = missing documents, Kind = Rejected }
+open    | rejected     | switch expression with Unknown arm: Rejected: missing documents
+tagged  | approved     | stored: {"approvedBy":"alice","kind":"Approved"}
+tagged  | approved     | deserialize: TaggedDecision holding Approved Approved { ApprovedBy = alice, Kind = Approved }
+tagged  | approved     | switch expression, no discard: Approved by alice
+tagged  | needs-review | stored: {"reason":"manual check requested","reviewer":"bob","kind":"NeedsReview"}
+tagged  | needs-review | deserialize: TaggedDecision holding NeedsReview NeedsReview { Reason = manual check requested, Reviewer = bob, Kind = NeedsReview }
+tagged  | needs-review | switch expression, no discard: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob, Kind = NeedsReview }
+tagged  | rejected     | stored: {"reason":"missing documents","kind":"Rejected"}
+tagged  | rejected     | deserialize: TaggedDecision holding Rejected Rejected { Reason = missing documents, Kind = Rejected }
+tagged  | rejected     | switch expression, no discard: Rejected: missing documents
+union   | approved     | stored: {"approvedBy":"alice"}
+union   | approved     | deserialize: Decision holding Approved Approved { ApprovedBy = alice }
+union   | approved     | switch expression, no discard: Approved by alice
+union   | approved     | switch expression, discard arm: Approved by alice
+union   | approved     | switch statement: Approved by alice
+union   | approved     | if/else chain: Approved by alice
+union   | needs-review | stored: {"reason":"manual check requested","reviewer":"bob"}
+union   | needs-review | deserialize: Decision holding NeedsReview NeedsReview { Reason = manual check requested, Reviewer = bob }
+union   | needs-review | switch expression, no discard: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+union   | needs-review | switch expression, discard arm: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+union   | needs-review | switch statement: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+union   | needs-review | if/else chain: Needs review: NeedsReview { Reason = manual check requested, Reviewer = bob }
+union   | rejected     | stored: {"reason":"missing documents"}
+union   | rejected     | deserialize: Decision holding Rejected Rejected { Reason = missing documents }
+union   | rejected     | switch expression, no discard: Rejected: missing documents
+union   | rejected     | switch expression, discard arm: Rejected: missing documents
+union   | rejected     | switch statement: Rejected: missing documents
+union   | rejected     | if/else chain: Rejected: missing documents

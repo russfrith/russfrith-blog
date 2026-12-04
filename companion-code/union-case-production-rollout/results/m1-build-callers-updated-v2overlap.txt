@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /work/src/Contracts/Contracts.csproj (in 2 ms).
+  Restored /work/src/Callers/Callers.csproj (in 2 ms).
+  Contracts -> /work/artifacts/v2overlap-updated/bin/Contracts/release/Contracts.dll
+  Callers -> /work/artifacts/v2overlap-updated/bin/Callers/release/Callers.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.35
+exit code: 0

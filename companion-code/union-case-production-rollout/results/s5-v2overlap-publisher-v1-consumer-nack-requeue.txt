@@ -1,0 +1,34 @@
+publisher ContractVersion=2overlap
+union   | approved     | published {"approvedBy":"alice"}
+union   | rejected     | published {"reason":"missing documents"}
+union   | needs-review | published {"reason":"manual check requested","reviewer":"bob"}
+closed  | approved     | published {"$type":"Approved","approvedBy":"alice"}
+closed  | rejected     | published {"$type":"Rejected","reason":"missing documents"}
+closed  | needs-review | published {"$type":"NeedsReview","reason":"manual check requested","reviewer":"bob"}
+dto     | approved     | published {"status":"Approved","approvedBy":"alice","reason":null,"reviewer":null}
+dto     | rejected     | published {"status":"Rejected","approvedBy":null,"reason":"missing documents","reviewer":null}
+dto     | needs-review | published {"status":"NeedsReview","approvedBy":null,"reason":"manual check requested","reviewer":"bob"}
+open    | approved     | published {"approvedBy":"alice","kind":"Approved"}
+open    | rejected     | published {"reason":"missing documents","kind":"Rejected"}
+open    | needs-review | published {"reason":"manual check requested","reviewer":"bob","kind":"NeedsReview"}
+consumer ContractVersion=1, ack mode=nack-requeue
+union   | approved     | redelivered=False, x-delivery-count=0 | handled: Approved by alice
+union   | rejected     | redelivered=False, x-delivery-count=0 | handled: Rejected: missing documents
+union   | needs-review | redelivered=False, x-delivery-count=0 | handled: Rejected: manual check requested
+closed  | approved     | redelivered=False, x-delivery-count=0 | handled: Approved by alice
+closed  | rejected     | redelivered=False, x-delivery-count=0 | handled: Rejected: missing documents
+closed  | needs-review | redelivered=False, x-delivery-count=0 | FAILED JsonException: Read unrecognized type discriminator id 'NeedsReview'. Path: $ | LineNumber: 0 | BytePositionInLine: 32.
+dto     | approved     | redelivered=False, x-delivery-count=0 | handled: Approved by alice
+dto     | rejected     | redelivered=False, x-delivery-count=0 | handled: Rejected: missing documents
+dto     | needs-review | redelivered=False, x-delivery-count=0 | FAILED InvalidOperationException: Unknown status 'NeedsReview'
+open    | approved     | redelivered=False, x-delivery-count=0 | handled: Approved by alice
+open    | rejected     | redelivered=False, x-delivery-count=0 | handled: Rejected: missing documents
+open    | needs-review | redelivered=False, x-delivery-count=0 | handled: Parked: Unknown { Kind = NeedsReview, Data = reason: "manual check requested", reviewer: "bob" }
+closed  | needs-review | redelivered=True, x-delivery-count=1 | FAILED JsonException: Read unrecognized type discriminator id 'NeedsReview'. Path: $ | LineNumber: 0 | BytePositionInLine: 32.
+dto     | needs-review | redelivered=True, x-delivery-count=1 | FAILED InvalidOperationException: Unknown status 'NeedsReview'
+closed  | needs-review | redelivered=True, x-delivery-count=2 | FAILED JsonException: Read unrecognized type discriminator id 'NeedsReview'. Path: $ | LineNumber: 0 | BytePositionInLine: 32.
+dto     | needs-review | redelivered=True, x-delivery-count=2 | FAILED InvalidOperationException: Unknown status 'NeedsReview'
+left in decisions-2overlap-nack-requeue-1796356743: 0
+in decisions-2overlap-nack-requeue-1796356743.dlq: 2
+  dead-lettered: closed needs-review
+  dead-lettered: dto needs-review

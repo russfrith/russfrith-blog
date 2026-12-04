@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /work/src/Contracts/Contracts.csproj (in 1 ms).
+  Restored /work/src/Callers/Callers.csproj (in 2 ms).
+  Contracts -> /work/artifacts/v2twin-updated/bin/Contracts/release/Contracts.dll
+  Callers -> /work/artifacts/v2twin-updated/bin/Callers/release/Callers.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.44
+exit code: 0

@@ -1,0 +1,13 @@
+ContractVersion=1 writing:
+  union-approved.json: {"approvedBy":"alice"}
+  union-rejected.json: {"reason":"missing documents"}
+  closed-approved.json: {"$type":"Approved","approvedBy":"alice"}
+  closed-rejected.json: {"$type":"Rejected","reason":"missing documents"}
+  dto-approved.json: {"status":"Approved","approvedBy":"alice","reason":null}
+  dto-rejected.json: {"status":"Rejected","approvedBy":null,"reason":"missing documents"}
+  tagged-approved.json: {"approvedBy":"alice","kind":"Approved"}
+  tagged-rejected.json: {"reason":"missing documents","kind":"Rejected"}
+  open-approved.json: {"approvedBy":"alice","kind":"Approved"}
+  open-rejected.json: {"reason":"missing documents","kind":"Rejected"}
+  lenient-approved.json: {"$type":"Approved","approvedBy":"alice"}
+  lenient-rejected.json: {"$type":"Rejected","reason":"missing documents"}

@@ -1,0 +1,38 @@
+Callers compiled against Contracts 1.0.0.0
+Running against Contracts 2.0.0.0 (ContractVersion=2twin)
+Consumer code: v1 (unchanged)
+
+union   | approved     | switch expression, no discard      | Approved by alice
+union   | approved     | switch expression, discard arm     | Approved by alice
+union   | approved     | switch statement                   | Approved by alice
+union   | approved     | if/else chain                      | Approved by alice
+union   | rejected     | switch expression, no discard      | Rejected: missing documents
+union   | rejected     | switch expression, discard arm     | Rejected: missing documents
+union   | rejected     | switch statement                   | Rejected: missing documents
+union   | rejected     | if/else chain                      | Rejected: missing documents
+union   | needs-review | switch expression, no discard      | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was Contracts.Unions.Decision.
+union   | needs-review | switch expression, discard arm     | Discard arm ran
+union   | needs-review | switch statement                   | No case matched
+union   | needs-review | if/else chain                      | No branch matched
+closed  | approved     | switch expression, no discard      | Approved by alice
+closed  | approved     | switch expression, discard arm     | Approved by alice
+closed  | approved     | switch statement                   | Approved by alice
+closed  | approved     | if/else chain                      | Approved by alice
+closed  | rejected     | switch expression, no discard      | Rejected: missing documents
+closed  | rejected     | switch expression, discard arm     | Rejected: missing documents
+closed  | rejected     | switch statement                   | Rejected: missing documents
+closed  | rejected     | if/else chain                      | Rejected: missing documents
+closed  | needs-review | switch expression, no discard      | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was NeedsReview { Reason = manual check requested }.
+closed  | needs-review | switch expression, discard arm     | Discard arm ran
+closed  | needs-review | switch statement                   | No case matched
+closed  | needs-review | if/else chain                      | No branch matched
+tagged  | approved     | switch expression, no discard      | Approved by alice
+tagged  | rejected     | switch expression, no discard      | Rejected: missing documents
+tagged  | needs-review | switch expression, no discard      | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was Contracts.Tagged.TaggedDecision.
+open    | approved     | switch expression with Unknown arm | Approved by alice
+open    | rejected     | switch expression with Unknown arm | Rejected: missing documents
+open    | needs-review | switch expression with Unknown arm | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was Contracts.Tagged.OpenDecision.
+lenient | approved     | switch expression, no discard      | Approved by alice
+lenient | rejected     | switch expression, no discard      | Rejected: missing documents
+lenient | needs-review | switch expression, no discard      | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was NeedsReview { Reason = manual check requested }.
+exit code: 0
