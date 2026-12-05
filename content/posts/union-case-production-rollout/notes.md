@@ -4,7 +4,7 @@ Temporary handoff notes while switching machines. Delete when the post is publis
 
 ## Where things stand (2026-12-03)
 
-- Draft written (`index.md`, draft: true). Rewritten 2026-12-04 to be more explanatory: about 2,640 words by `wc -w` excluding front matter, code blocks and references, over the brief's 2,200 cap. Decide whether to trim.
+- Draft written (`index.md`, draft: true). Rewritten 2026-12-04 to be more explanatory: about 2,740 words after the 2026-12-05 edits (closing rewritten as prose, library advice added) by `wc -w` excluding front matter, code blocks and references, over the brief's 2,200 cap. Decide whether to trim.
 - All scenarios (1-6) and all four mitigations ran. Raw output: `companion-code/union-case-production-rollout/results/`. Status and design decisions: that folder's `NOTES.md`.
 - Committed on master 2026-12-04 (draft, companion code, these notes). Not pushed.
 
