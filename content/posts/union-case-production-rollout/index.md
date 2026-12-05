@@ -14,7 +14,7 @@ categories: ["programming"]
 
 Say a loan service returns a `Decision`, and for years a decision has been either `Approved` or `Rejected`. Now the business wants a third answer, `NeedsReview`, and the team that owns the service adds it and ships a new release. The services, clients and queue consumers that read those decisions belong to other teams, on other release schedules, and they won't all upgrade the same day. So what does each of them do with a `NeedsReview` it has never heard of?
 
-I wrote about C# 15 unions [in October](/posts/the-case-you-forgot-to-handle/). That post was about the compiler. Add a case, rebuild, and the compiler warns you about every `switch` that doesn't handle it. That only works when every piece of code that reads the union gets rebuilt at the same time as the change. This post is about the period in between, when some readers have the new version and some don't.
+I wrote about C# 15 unions [in October](/posts/the-case-you-forgot-to-handle/). That post was about the compiler. Add a case, rebuild, and the compiler warns you about every `switch` that doesn't handle it. That only works when every piece of code that reads the union gets rebuilt at the same time as the change. This post is about the period in between, when some consumers have the new version and some don't.
 
 ## What's already known
 
@@ -28,7 +28,7 @@ All three stay inside a single process. None of them follows the change out to a
 
 ## The experiment
 
-Everything ran in Docker on the .NET 11.0.100 SDK and runtime 11.0.0, using a pinned `mcr.microsoft.com/dotnet/sdk:11.0.100` image. .NET 11 is a Standard Term Support release, supported until November 2028.[[4](#references)] When I wrote the October post, unions and `closed` hierarchies still needed a preview language version. On the released SDK they don't.[[5](#references)]
+Everything ran in Docker on the .NET 11.0.100 SDK and runtime 11.0.0, using a pinned `mcr.microsoft.com/dotnet/sdk:11.0.100` image, with System.Text.Json for all serialization (I didn't test Newtonsoft.Json). When I wrote the October post, unions and `closed` hierarchies still needed a preview language version. On the released SDK they don't.[[4](#references)]
 
 Version 1 of the contract looks like this:
 
@@ -50,7 +50,7 @@ Version 2 adds `NeedsReview`. Because the structural classifier decides by prope
 
 For comparison, I built the same three outcomes two other ways:
 
-- A `closed` record hierarchy (an abstract base record whose subtypes all live in the same assembly), serialized with `InferClosedTypePolymorphism`. That writes a `$type` property, a *discriminator* that names the subtype outright: `{"$type":"Approved","approvedBy":"alice"}`.[[6](#references)]
+- A `closed` record hierarchy (an abstract base record whose subtypes all live in the same assembly), serialized with `InferClosedTypePolymorphism`. That writes a `$type` property, a *discriminator* that names the subtype outright: `{"$type":"Approved","approvedBy":"alice"}`.[[5](#references)]
 - A flat `DecisionDto` class with a `Status` string, the way many APIs model this today.
 
 The consumer code was written once against version 1 and never edited. It handles a decision in four styles, since each behaves differently when a case is missing:
@@ -62,7 +62,7 @@ The consumer code was written once against version 1 and never edited. It handle
 
 ## What broke, and how
 
-"Old reader" in this table means any code built against version 1 that reads data from version 2: an old HTTP client calling the new server, or an old build reading JSON the new build stored.
+"Old reader" in this table means a consumer built against version 1 that deserializes data from version 2: an old HTTP client calling the new server, or an old build reading JSON the new build stored.
 
 | Situation | Union, structural classifier | Closed hierarchy, `$type` | DTO with status string |
 |---|---|---|---|
@@ -77,7 +77,7 @@ The HTTP client and the stored JSON produced the same results in every case. Tha
 
 ### The old DLL
 
-First, the case the other sources covered: a caller compiled against version 1, running with version 2's DLL in place of the old one, no rebuild. The switch expression without a discard arm threw, as expected. The other three styles didn't. The discard arm ran its fallback, and the switch statement and the `if` chain matched nothing and moved on. If your fallback is "log and continue," then every `NeedsReview` is now being logged and continued.
+First, the case the other sources covered: a caller compiled against version 1, running with version 2's DLL in place of the old one, no rebuild. This is the less common path (most callers get a new version through a rebuild), but it's what plugins and shared deployments do. The switch expression without a discard arm threw, as expected. The other three styles didn't. The discard arm ran its fallback, and the switch statement and the `if` chain matched nothing and moved on. If your fallback is "log and continue," then every `NeedsReview` is now being logged and continued.
 
 The exception messages also differ. The closed hierarchy's message shows the value that slipped through, but the union's shows only the union type:
 
@@ -134,10 +134,10 @@ The overlap union went down neither path. The consumer read it as `Rejected`, ha
 
 I tested four common mitigations against the same scenarios:
 
-- **Deploy updated consumers first**, so every reader knows about `NeedsReview` before any producer sends it.
+- **Deploy updated consumers first**, so every consumer knows about `NeedsReview` before any producer sends it.
 - **An explicit discriminator.** Every case writes a `kind` property with its own name, and a small custom classifier picks the case by that name instead of by property shape.
 - **An explicit unknown path.** The same discriminator, plus an `Unknown` case that the classifier falls back to when it sees a `kind` it doesn't recognize.
-- **A contract DTO.** The service keeps the union internally and maps it to a DTO at the edge, so readers never see the union at all.
+- **A contract DTO.** The service keeps the union internally and maps it to a DTO at the edge, so consumers never see the union at all.
 
 | Mitigation | Fixed | Didn't fix |
 |---|---|---|
@@ -175,7 +175,7 @@ I also tried `IgnoreUnrecognizedTypeDiscriminators` on the closed hierarchy, hop
 
 The results suggest an order of operations. The first two steps come straight from what I measured; the rest is my judgment applied to it.
 
-1. **List every reader, not just every caller.** That includes processes that reference the DLL, clients that deserialize the response, queue consumers, anything that reads stored JSON, and the previous release of the producer itself, which becomes a reader the moment you roll back.
+1. **List every consumer, not just every caller.** That includes processes that reference the DLL, clients that deserialize the response, queue consumers, anything that reads stored JSON, and the previous release of the producer itself, which becomes a consumer the moment you roll back.
 2. **Make readers tolerant one release before you need it.** An unknown path or a discriminator only helps a reader that already has it. Adding `Unknown` in the same release as `NeedsReview` protects nobody still running the old version.
 3. **Ship updated consumers first.** In my runs they worked against both the old and new producer, except with the twin shape, where the updated union reader couldn't even read version 1 data.
 4. **Ship the producer, but hold back the new case.** Deploy the code that can produce `NeedsReview` behind a flag that keeps it from being sent until consumers have confirmed they're ready. A rollback stays cheap until the first `NeedsReview` gets stored.
@@ -184,18 +184,15 @@ The results suggest an order of operations. The first two steps come straight fr
 
 ## When a union should stay internal
 
-Everything that went well in October went well because the union never left one compilation. Inside a bounded context, where one model and one team own every `switch`,[[7](#references)] adding a case is a refactoring, and the compiler gives you the list of places to change. I covered bounded contexts in more depth in [an earlier post](/posts/ddd-misunderstood-concepts/#bounded-contexts).
+Everything that went well in October went well because the union never left one compilation. Inside a bounded context, where one model and one team own every `switch`,[[6](#references)] adding a case is a refactoring, and the compiler gives you the list of places to change. I covered bounded contexts in more depth in [an earlier post](/posts/ddd-misunderstood-concepts/#bounded-contexts).
 
-Once a union crosses that boundary, in a public package, an API response, a message or a stored document, it becomes part of what Eric Evans calls a published language: a documented format that other parties build against, and that you can't change on your own schedule.[[8](#references)] Every reader of that format runs on its own release cycle, and the compiler sees none of them. In those cases I would keep the union inside the context and map it to a contract type at the edge, with an explicit discriminator and a documented rule for what a reader should do with a status it doesn't recognize. Microsoft already treats adding a case to a public union as a breaking change,[[1](#references)] so if a union is part of a library's public API, a new case means a new major version.
+Once a union crosses that boundary, in a public package, an API response, a message or a stored document, it becomes part of what Eric Evans calls a published language: a documented format that other parties build against, and that you can't change on your own schedule.[[7](#references)] Every reader of that format runs on its own release cycle, and the compiler sees none of them. In those cases I would keep the union inside the context and map it to a contract type at the edge, with an explicit discriminator and a documented rule for what a reader should do with a status it doesn't recognize. Microsoft already treats adding a case to a public union as a breaking change,[[1](#references)] so if a union is part of a library's public API, a new case means a new major version. So in a library, a union belongs in the public API only when its cases will never change. Otherwise, expose something that can grow, and keep the union for the code you own on both ends.
 
-## Things to check this week
+## What I'd take from this
 
-- Search for discard arms (`_ =>`) in switches over your unions and closed types, and decide which are deliberate fallbacks and which are hiding cases.
-- Find switch statements and `if` chains over those types. The compiler said nothing about them in any of my builds.
-- Check whether any queue consumer uses automatic acknowledgement. In my runs, that's where failed messages disappeared without a trace.
-- List every union or closed type that gets serialized (responses, caches, queues, JSON columns), and note which classifier or discriminator it uses.
-- Search client code for status checks shaped like `== "Approved" ? ... : ...`.
-- Run your previous release against data your current release wrote.
+Most of this won't happen to most teams. Libraries usually get a new case through a package upgrade and a rebuild, and then the October advice is enough: the compiler finds the switches. The rest of this post is about the paths the compiler can't see, and they're worth knowing about before a union ends up in a response or a database, not after. The simplest way to avoid most of it is to keep unions where you own both the producer and every consumer, which is where they work best anyway.
+
+A few of the failures didn't depend on unions at all. A queue consumer with automatic acknowledgement lost every failed message, whatever the type. The `Status == "Approved" ? approve : reject` shortcut misread the new status more often than the union did. And a discard arm hid the new case in every build. Those are worth looking for in code you have today.
 
 ## Companion code
 
@@ -206,8 +203,7 @@ The [companion code](https://github.com/russfrith/russfrith-blog/tree/master/com
 1. Microsoft. [.NET API changes that affect compatibility](https://learn.microsoft.com/en-us/dotnet/core/compatibility/library-change-rules), _Microsoft Learn_, 2026.
 2. Engincan Veske. [C# 15 Union Types and Closed Hierarchies in .NET 11](https://abp.io/community/articles/c-15-union-types-and-closed-hierarchies-in-.net-11-ixs91te3), _ABP Community_, September 23, 2026.
 3. robertodalmonte. [csharp-unions-probed](https://github.com/robertodalmonte/csharp-unions-probed), _GitHub_, 2026.
-4. Microsoft. [.NET releases, patches, and support](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support), _Microsoft Learn_, 2026.
-5. Microsoft. [What's new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15), _Microsoft Learn_, 2026.
-6. Microsoft. [How to serialize properties of derived classes with System.Text.Json](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/polymorphism), _Microsoft Learn_, 2026.
-7. Martin Fowler. [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html), _martinfowler.com_, January 15, 2014.
-8. Eric Evans. [Domain-Driven Design Reference](https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf), _Domain Language_, 2015.
+4. Microsoft. [What's new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15), _Microsoft Learn_, 2026.
+5. Microsoft. [How to serialize properties of derived classes with System.Text.Json](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/polymorphism), _Microsoft Learn_, 2026.
+6. Martin Fowler. [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html), _martinfowler.com_, January 15, 2014.
+7. Eric Evans. [Domain-Driven Design Reference](https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf), _Domain Language_, 2015.
