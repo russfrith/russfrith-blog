@@ -1,0 +1,5 @@
+Pending  | Waiting for payment
+Paid     | Ready to ship
+Shipped  | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+Unmatched value was Shipped.
+exit code: 0

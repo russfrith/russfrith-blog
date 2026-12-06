@@ -1,0 +1,10 @@
+  Determining projects to restore...
+  Restored /work/src/e04-strict-settings/E04.csproj (in 1 ms).
+  E04 -> /work/out/e04-strict-before/E04.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.42
+exit code: 0

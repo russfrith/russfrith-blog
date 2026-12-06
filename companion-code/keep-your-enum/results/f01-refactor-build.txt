@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /work/src/f01-refactor/F01.csproj (in 2 ms).
+/work/src/f01-refactor/Before.cs(17,64): warning CS8524: The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value. For example, the pattern '(Before.OrderStatus)4' is not covered. [/work/src/f01-refactor/F01.csproj]
+  F01 -> /work/out/f01-refactor/F01.dll
+
+Build succeeded.
+
+/work/src/f01-refactor/Before.cs(17,64): warning CS8524: The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value. For example, the pattern '(Before.OrderStatus)4' is not covered. [/work/src/f01-refactor/F01.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.27
+exit code: 0

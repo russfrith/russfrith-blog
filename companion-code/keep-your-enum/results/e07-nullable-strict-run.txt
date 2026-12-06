@@ -1,0 +1,7 @@
+Paid  | with null arm          | Ready to ship
+Paid  | without null arm       | Ready to ship
+Paid  | unnamed covered, no null | Ready to ship
+null  | with null arm          | No status yet
+null  | without null arm       | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+null  | unnamed covered, no null | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+exit code: 0

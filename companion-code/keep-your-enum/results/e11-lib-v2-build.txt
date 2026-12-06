@@ -1,0 +1,10 @@
+  Determining projects to restore...
+  Restored /work/src/e11-lib/Lib.csproj (in 2 ms).
+  Lib -> /work/out/e11-lib-v2/Lib.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.17
+exit code: 0

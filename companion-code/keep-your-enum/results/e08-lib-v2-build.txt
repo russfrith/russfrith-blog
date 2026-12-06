@@ -1,0 +1,10 @@
+  Determining projects to restore...
+  Restored /work/src/e08-lib/Lib.csproj (in 1 ms).
+  Lib -> /work/out/e08-lib-v2/Lib.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.26
+exit code: 0

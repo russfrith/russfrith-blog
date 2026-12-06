@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /work/src/e06-flags/E06.csproj (in 1 ms).
+/work/src/e06-flags/Program.cs(13,55): warning CS8524: The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value. For example, the pattern '(Permissions)3' is not covered. [/work/src/e06-flags/E06.csproj]
+  E06 -> /work/out/e06-flags-default/E06.dll
+
+Build succeeded.
+
+/work/src/e06-flags/Program.cs(13,55): warning CS8524: The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value. For example, the pattern '(Permissions)3' is not covered. [/work/src/e06-flags/E06.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.33
+exit code: 0

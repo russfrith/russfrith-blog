@@ -1,0 +1,6 @@
+Pending   | Waiting for payment
+Paid      | Ready to ship
+Shipped   | On the way
+Cancelled | No case matched
+(OrderStatus)42 | No case matched
+exit code: 0

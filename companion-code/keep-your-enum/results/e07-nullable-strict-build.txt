@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /work/src/e07-nullable/E07.csproj (in 1 ms).
+/work/src/e07-nullable/Program.cs(30,81): warning CS8655: The switch expression does not handle some null inputs (it is not exhaustive). For example, the pattern 'null' is not covered. [/work/src/e07-nullable/E07.csproj]
+  E07 -> /work/out/e07-nullable-strict/E07.dll
+
+Build succeeded.
+
+/work/src/e07-nullable/Program.cs(30,81): warning CS8655: The switch expression does not handle some null inputs (it is not exhaustive). For example, the pattern 'null' is not covered. [/work/src/e07-nullable/E07.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.29
+exit code: 0

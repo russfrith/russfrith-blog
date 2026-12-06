@@ -1,0 +1,41 @@
+-- union
+pending    | Missing  | pending A1
+pending    | Full     | pending A1
+pending    | FullNull | pending A1
+pending    | Discard  | pending A1
+paid       | Missing  | paid 25
+paid       | Full     | paid 25
+paid       | FullNull | paid 25
+paid       | Discard  | paid 25
+shipped    | Missing  | shipped 1Z999
+shipped    | Full     | shipped 1Z999
+shipped    | FullNull | shipped 1Z999
+shipped    | Discard  | shipped 1Z999
+default    | Missing  | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+Unmatched value was Unions.OrderState.
+default    | Full     | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+Unmatched value was Unions.OrderState.
+default    | FullNull | uninitialized
+default    | Discard  | something else
+-- closed hierarchy
+pending    | Missing      | pending A1
+pending    | Full         | pending A1
+pending    | FullNullArm  | pending A1
+pending    | NullableFull | pending A1
+pending    | Discard      | pending A1
+paid       | Missing      | paid 25
+paid       | Full         | paid 25
+paid       | FullNullArm  | paid 25
+paid       | NullableFull | paid 25
+paid       | Discard      | paid 25
+shipped    | Missing      | shipped 1Z999
+shipped    | Full         | shipped 1Z999
+shipped    | FullNullArm  | shipped 1Z999
+shipped    | NullableFull | shipped 1Z999
+shipped    | Discard      | shipped 1Z999
+null       | Missing      | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+null       | Full         | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+null       | FullNullArm  | null
+null       | NullableFull | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+null       | Discard      | something else
+exit code: 0

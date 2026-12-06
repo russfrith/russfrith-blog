@@ -1,0 +1,12 @@
+Lib.dll version 2.0.0.0
+union     | Pending   | pending A1
+union     | Paid      | paid 25
+union     | Shipped   | shipped 1Z999
+union     | Cancelled | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+Unmatched value was Lib.OrderState.
+hierarchy | HPending  | pending A1
+hierarchy | HPaid     | paid 25
+hierarchy | HShipped  | shipped 1Z999
+hierarchy | HCancelled | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+Unmatched value was HCancelled { OrderId = A1, Reason = out of stock }.
+exit code: 0

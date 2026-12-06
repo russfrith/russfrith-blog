@@ -1,0 +1,7 @@
+Lib.dll version 2.0.0.0
+Pending   | Waiting for payment
+Paid      | Ready to ship
+Shipped   | On the way
+Cancelled | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+Unmatched value was Cancelled.
+exit code: 0

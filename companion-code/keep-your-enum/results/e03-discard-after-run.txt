@@ -1,0 +1,6 @@
+Pending   | Waiting for payment
+Paid      | Ready to ship
+Shipped   | On the way
+Cancelled | THROWS ArgumentOutOfRangeException: Unknown status (Parameter 'status')
+Actual value was Cancelled.
+exit code: 0

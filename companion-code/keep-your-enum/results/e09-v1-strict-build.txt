@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /work/src/e09-union-and-closed/E09.csproj (in 1 ms).
+/work/src/e09-union-and-closed/Program.cs(149,58): warning CS8655: The switch expression does not handle some null inputs (it is not exhaustive). For example, the pattern 'null' is not covered. [/work/src/e09-union-and-closed/E09.csproj]
+  E09 -> /work/out/e09-v1-strict/E09.dll
+
+Build succeeded.
+
+/work/src/e09-union-and-closed/Program.cs(149,58): warning CS8655: The switch expression does not handle some null inputs (it is not exhaustive). For example, the pattern 'null' is not covered. [/work/src/e09-union-and-closed/E09.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.22
+exit code: 0

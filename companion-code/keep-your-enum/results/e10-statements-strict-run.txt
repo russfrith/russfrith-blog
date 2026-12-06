@@ -1,0 +1,6 @@
+union     | pending   | pending A1
+union     | cancelled | No case matched
+union     | default   | No case matched
+hierarchy | pending   | pending A1
+hierarchy | cancelled | No case matched
+exit code: 0

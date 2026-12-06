@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /work/src/e01-all-named/E01.csproj (in 80 ms).
+/work/src/e01-all-named/Program.cs(11,65): warning CS8524: The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value. For example, the pattern '(OrderStatus)3' is not covered. [/work/src/e01-all-named/E01.csproj]
+  E01 -> /work/out/e01-all-named/E01.dll
+
+Build succeeded.
+
+/work/src/e01-all-named/Program.cs(11,65): warning CS8524: The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value. For example, the pattern '(OrderStatus)3' is not covered. [/work/src/e01-all-named/E01.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.96
+exit code: 0

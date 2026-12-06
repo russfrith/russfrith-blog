@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    Extra=V2     adds the Cancelled case to every contract (the "someone added a case" change).
+    Strict=true  the settings under test: CS8509 as an error, CS8524 suppressed.
+    Nothing else is configured; warnings are not treated as errors unless Strict says so.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Extra)' != ''">
+    <DefineConstants>$(DefineConstants);$(Extra)</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Strict)' == 'true'">
+    <WarningsAsErrors>$(WarningsAsErrors);CS8509</WarningsAsErrors>
+    <NoWarn>$(NoWarn);CS8524</NoWarn>
+  </PropertyGroup>
+</Project>

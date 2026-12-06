@@ -1,0 +1,8 @@
+Lib.dll version 1.0.0.0
+union     | Pending   | pending A1
+union     | Paid      | paid 25
+union     | Shipped   | shipped 1Z999
+hierarchy | HPending  | pending A1
+hierarchy | HPaid     | paid 25
+hierarchy | HShipped  | shipped 1Z999
+exit code: 0

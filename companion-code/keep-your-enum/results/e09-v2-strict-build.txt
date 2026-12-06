@@ -1,0 +1,16 @@
+  Determining projects to restore...
+  Restored /work/src/e09-union-and-closed/E09.csproj (in 2 ms).
+/work/src/e09-union-and-closed/Program.cs(119,52): error CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Hier.Cancelled' is not covered. [/work/src/e09-union-and-closed/E09.csproj]
+/work/src/e09-union-and-closed/Program.cs(65,57): error CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Unions.Cancelled' is not covered. [/work/src/e09-union-and-closed/E09.csproj]
+/work/src/e09-union-and-closed/Program.cs(149,58): warning CS8655: The switch expression does not handle some null inputs (it is not exhaustive). For example, the pattern 'null' is not covered. [/work/src/e09-union-and-closed/E09.csproj]
+
+Build FAILED.
+
+/work/src/e09-union-and-closed/Program.cs(149,58): warning CS8655: The switch expression does not handle some null inputs (it is not exhaustive). For example, the pattern 'null' is not covered. [/work/src/e09-union-and-closed/E09.csproj]
+/work/src/e09-union-and-closed/Program.cs(119,52): error CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Hier.Cancelled' is not covered. [/work/src/e09-union-and-closed/E09.csproj]
+/work/src/e09-union-and-closed/Program.cs(65,57): error CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Unions.Cancelled' is not covered. [/work/src/e09-union-and-closed/E09.csproj]
+    1 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:00.21
+exit code: 1

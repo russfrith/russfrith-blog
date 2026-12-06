@@ -1,0 +1,15 @@
+  Determining projects to restore...
+  Restored /work/src/e08-consumer/Consumer.csproj (in 4 ms).
+  1 of 2 projects are up-to-date for restore.
+  Lib -> /work/out/e08-consumer-v2-default/Lib.dll
+/work/src/e08-consumer/Program.cs(12,65): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Lib.OrderStatus.Cancelled' is not covered. [/work/src/e08-consumer/Consumer.csproj]
+  Consumer -> /work/out/e08-consumer-v2-default/Consumer.dll
+
+Build succeeded.
+
+/work/src/e08-consumer/Program.cs(12,65): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Lib.OrderStatus.Cancelled' is not covered. [/work/src/e08-consumer/Consumer.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.48
+exit code: 0

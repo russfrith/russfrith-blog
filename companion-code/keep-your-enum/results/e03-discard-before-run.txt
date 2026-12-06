@@ -1,0 +1,4 @@
+Pending   | Waiting for payment
+Paid      | Ready to ship
+Shipped   | On the way
+exit code: 0

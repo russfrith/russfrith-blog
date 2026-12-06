@@ -1,0 +1,7 @@
+None          | nothing
+Read          | read only
+Write         | write only
+Execute       | execute only
+Read | Write  | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+Unmatched value was Read, Write.
+exit code: 0

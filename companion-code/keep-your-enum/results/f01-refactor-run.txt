@@ -1,0 +1,27 @@
+== Before: enum and optional fields (enum as number, the System.Text.Json default)
+Pending   | {"orderId":"A1","status":0,"paidAmount":null,"trackingNumber":null,"shippedAt":null,"cancelReason":null} | round trip equal: True
+Paid      | {"orderId":"A2","status":1,"paidAmount":25,"trackingNumber":null,"shippedAt":null,"cancelReason":null} | round trip equal: True
+Shipped   | {"orderId":"A3","status":2,"paidAmount":25,"trackingNumber":"1Z999","shippedAt":"2026-12-01T09:30:00+00:00","cancelReason":null} | round trip equal: True
+Cancelled | {"orderId":"A4","status":3,"paidAmount":null,"trackingNumber":null,"shippedAt":null,"cancelReason":"out of stock"} | round trip equal: True
+== Before: states the type allows but the business does not
+Pending with a CancelReason  | constructed; JSON {"orderId":"A5","status":0,"paidAmount":null,"trackingNumber":null,"shippedAt":null,"cancelReason":"changed my mind"}
+Shipped with no tracking     | constructed; Shipped, tracking 
+== Before: values the enum accepts from the wire
+{"orderId":"A7","status":42} | number converter | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+Unmatched value was 42.
+{"orderId":"A7","status":42} | string converter | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input.
+Unmatched value was 42.
+{"orderId":"A7","status":"Refunded"} | number converter | THROWS JsonException: The JSON value could not be converted to Before.OrderStatus. Path: $.status | LineNumber: 0 | BytePositionInLine: 35.
+{"orderId":"A7","status":"Refunded"} | string converter | THROWS JsonException: The JSON value could not be converted to Before.OrderStatus. Path: $.status | LineNumber: 0 | BytePositionInLine: 35.
+== After: closed hierarchy (InferClosedTypePolymorphism)
+Pending   | {"orderId":"A1","state":{"$type":"Pending"}} | round trip equal: True
+Paid      | {"orderId":"A2","state":{"$type":"Paid","amount":25}} | round trip equal: True
+Shipped   | {"orderId":"A3","state":{"$type":"Shipped","amount":25,"trackingNumber":"1Z999","shippedAt":"2026-12-01T09:30:00+00:00"}} | round trip equal: True
+Cancelled | {"orderId":"A4","state":{"$type":"Cancelled","reason":"out of stock"}} | round trip equal: True
+== After: input from the wire
+{"orderId":"A7","state":{"$type":"Refunded"}} | THROWS JsonException: Read unrecognized type discriminator id 'Refunded'. Path: $.state | LineNumber: 0 | BytePositionInLine: 44.
+{"orderId":"A7","state":{"amount":25}} | THROWS NotSupportedException: The JSON payload for polymorphic interface or abstract type 'After.OrderState' must specify a type discriminator. Path: $.state | LineNumber: 0 | BytePositionInLine: 34.
+{"orderId":"A7","state":{"$type":"Pending","reason":"changed my mind"}} | deserialized Order { OrderId = A7, State = Pending { } }
+{"orderId":"A7","state":{"$type":"Shipped","amount":25}} | deserialized Order { OrderId = A7, State = Shipped { Amount = 25, TrackingNumber = , ShippedAt = 01/01/0001 00:00:00 +00:00 } }
+{"orderId":"A7","state":null} | deserialized Order { OrderId = A7, State =  }
+exit code: 0

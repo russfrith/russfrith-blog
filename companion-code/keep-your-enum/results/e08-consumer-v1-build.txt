@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /work/src/e08-lib/Lib.csproj (in 2 ms).
+  Restored /work/src/e08-consumer/Consumer.csproj (in 34 ms).
+  Lib -> /work/out/e08-consumer-v1/Lib.dll
+  Consumer -> /work/out/e08-consumer-v1/Consumer.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.62
+exit code: 0

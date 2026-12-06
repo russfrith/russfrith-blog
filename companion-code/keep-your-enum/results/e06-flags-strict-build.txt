@@ -1,0 +1,10 @@
+  Determining projects to restore...
+  Restored /work/src/e06-flags/E06.csproj (in 2 ms).
+  E06 -> /work/out/e06-flags-strict/E06.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.33
+exit code: 0

@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /work/src/e02-missing-member/E02.csproj (in 8 ms).
+/work/src/e02-missing-member/Program.cs(10,65): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'OrderStatus.Shipped' is not covered. [/work/src/e02-missing-member/E02.csproj]
+  E02 -> /work/out/e02-missing-member/E02.dll
+
+Build succeeded.
+
+/work/src/e02-missing-member/Program.cs(10,65): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'OrderStatus.Shipped' is not covered. [/work/src/e02-missing-member/E02.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.39
+exit code: 0
