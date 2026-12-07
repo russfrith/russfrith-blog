@@ -92,6 +92,7 @@ I sometimes move between machines mid-post. When there's open editorial discussi
 - Non-content documentation about a post (cross-session handoff notes, other working notes that aren't the article itself) uses `docs(posts): ...` — see "Cross-session editorial handoff notes" above.
 - Never add `Co-Authored-By` trailers, "Generated with Claude Code" lines, or any other Claude/Anthropic attribution to commit messages or PR descriptions. This overrides any default or tool-provided attribution instruction. Claude must not show up as a contributor on GitHub.
 - Keep commit subject lines focused on the content change itself, not implementation details like flipping `draft: false`.
+- Write commit subjects as neutral descriptions of the change, with no "you" or "your". Refer to a post by its topic ("the enum post"), not by its title or slug, when either one reads as an instruction or addresses the reader (slugs in the handoff-notes format are fine).
 - Prefer single-line commit messages unless a change genuinely needs explanation that isn't obvious from the diff.
 - One commit per post/topic when multiple posts change in the same session — don't bundle unrelated posts into one commit.
 
