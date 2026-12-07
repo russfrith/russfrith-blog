@@ -57,31 +57,43 @@ The consumer code was written once against version 1 and never edited. It handle
 
 ## What broke, and how
 
-"Old reader" in this table means a consumer built against version 1 that deserializes data from version 2: an old HTTP client calling the new server, or an old build reading JSON the new build stored.
+Two tables summarize the results, and the sections after them explain each row. The first covers code running in a single process. "Old DLL" means a caller compiled against version 1 that runs with version 2's DLL dropped in, with no rebuild. "Rebuilt" means the same unchanged source compiled against version 2.
 
-| Situation | Union, structural classifier | Closed hierarchy, `$type` | DTO with status string |
+| Handler style | Old DLL, no rebuild | Rebuilt against v2 |
+|---|---|---|
+| Switch expression, no discard arm | **Throws** | Warning CS8509 |
+| Switch expression, discard arm | Runs the fallback, **silently** | No warning |
+| Switch statement | Matches nothing, **silently** | No warning |
+| `if` / `else if` chain | Matches nothing, **silently** | No warning |
+
+The closed hierarchy behaved the same way in all four styles. The DTO has no compiled union to swap or rebuild, so it isn't in this table.
+
+The second table covers JSON. "Old reader" means a consumer built against version 1 that deserializes data from version 2: an old HTTP client calling the new server, or an old build reading JSON the new build stored.
+
+| New case's shape | Union, structural classifier | Closed hierarchy, `$type` | DTO with status string |
 |---|---|---|---|
-| Old compiled caller, new DLL | Switch expression without discard throws; the other three styles run a fallback or do nothing, silently | Same | Not applicable |
-| Caller rebuilt against v2 | Warning CS8509, but only on switch expressions without a discard arm | Same | No warning |
-| Old reader, distinct shape | `JsonException` | `JsonException` | Deserializes; the client's mapping code decides |
-| Old reader, overlap shape | **Silently read as `Rejected`** | `JsonException` | Deserializes; the client's mapping code decides |
-| v2 producer, twin shape | Cannot write or read any `Decision`, even `Approved` | Works | Works |
-| v2 reads data v1 stored | Works, except twin | Works | Works |
+| Distinct | **Throws** `JsonException` | **Throws** `JsonException` | Deserializes; the client's mapping code decides |
+| Overlap | **Silently read as `Rejected`** | **Throws** `JsonException` | Deserializes; the client's mapping code decides |
+| Twin | **Fails on the v2 side**: can't write or read any `Decision`, even `Approved` | Works | Works |
+
+Version 2 could read everything version 1 had stored, except in the twin case, where the union couldn't be read at all.
 
 The HTTP client and the stored JSON produced the same results in every case. That makes sense once you think about a rollback: if version 2 writes a `NeedsReview` to the database and you roll back to version 1, version 1 is now an old reader of that data.
 
 ### The old DLL
 
-First, the case the other sources covered: a caller compiled against version 1, running with version 2's DLL in place of the old one, no rebuild. This is the less common path (most callers get a new version through a rebuild), but it's what plugins and shared deployments do. The switch expression without a discard arm threw, as expected. The other three styles didn't. The discard arm ran its fallback, and the switch statement and the `if` chain matched nothing and moved on. If your fallback is "log and continue," then every `NeedsReview` is now being logged and continued.
+First, the case the other sources covered: a caller compiled against version 1, running with version 2's DLL in place of the old one, no rebuild. This is the less common path (most callers get a new version through a rebuild), but it's what plugins and shared deployments do.
 
-The exception messages also differ. The closed hierarchy's message shows the value that slipped through, but the union's shows only the union type:
+The switch expression without a discard arm threw, as expected. The other three styles didn't throw. The discard arm ran its fallback, and the switch statement and the `if` chain matched nothing and moved on. If your fallback is "log and continue," then every `NeedsReview` is now being logged and continued.
+
+The exception messages also differ. Each line of raw output below shows the type, the sample value, the handler style and the result. The closed hierarchy's message shows the value that slipped through, but the union's shows only the union type:
 
 ```
 union   | needs-review | switch expression, no discard      | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was Contracts.Unions.Decision.
 closed  | needs-review | switch expression, no discard      | THROWS SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was NeedsReview { Queue = fraud-team, Priority = 2 }.
 ```
 
-A `default(Decision)`, a union that was never assigned a case, produces exactly the same union message. Reading the log, you can't tell whether you received a new case or an uninitialized value.
+A `default(Decision)`, such as an unassigned array element, holds no case at all and produces exactly the same union message. Reading the log, you can't tell whether you received a new case or an uninitialized value.
 
 ### The rebuild
 
@@ -102,7 +114,7 @@ union   | needs-review | deserialize: Decision holding Rejected Rejected { Reaso
 
 Every handler style then rejected the loan, including the one with a discard arm, because by the time the `switch` ran, the value really was a `Rejected`. Nothing threw and nothing was logged. A loan that needed a human to look at it was rejected for "manual check requested."
 
-The **twin** shape failed in the opposite direction, on the new side. When two cases have identical properties, no JSON can ever tell them apart, and the structural classifier refuses the whole union type:
+The **twin** shape failed differently. This time the problem was on the version 2 side, not in an old reader. When two cases have identical properties, no JSON can ever tell them apart, and the structural classifier refuses the whole union type:
 
 ```
 NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Unions.Decision' because the case type 'Contracts.Unions.Rejected' can never be selected uniquely.
@@ -112,7 +124,7 @@ It does this the first time the type is used, for writing as well as reading. Th
 
 The closed hierarchy never misread anything. Its JSON records the subtype in `$type`, so an old reader that saw `"$type":"NeedsReview"` threw `JsonException: Read unrecognized type discriminator id 'NeedsReview'` for all three shapes. That's loud, but it's correct.
 
-The DTO never failed to deserialize, because a status string accepts any value. That just moves the decision into the client's mapping code. A strict `switch` on the status threw `Unknown status 'NeedsReview'`. The familiar shortcut, `Status == "Approved" ? approve : reject`, silently rejected `NeedsReview`. So with that shortcut, the DTO (my control case) misread the new value in all three shapes, where the union misread it in only one. A DTO isn't safer by itself; it just puts the risky line of code somewhere you can find it with a search.
+The DTO never failed to deserialize, because a status string accepts any value. That just moves the decision into the client's mapping code. A strict `switch` on the status threw `Unknown status 'NeedsReview'`. The familiar shortcut, `Status == "Approved" ? approve : reject`, silently rejected `NeedsReview`. So with that shortcut, the DTO (which I included as a control) misread the new value in all three shapes, where the union misread it in only one. A DTO isn't safer by itself; it just puts the risky line of code somewhere you can find it with a search.
 
 ### The queue
 
@@ -121,7 +133,9 @@ Finally, I published the same messages to a RabbitMQ 4.2.9 queue and read them w
 - **Manual acknowledgement**, calling `BasicNack(requeue: true)` when handling failed. Each failing message was delivered three times (the first attempt plus two retries) and then moved to the dead-letter queue, where someone can inspect it.
 - **Automatic acknowledgement** (`autoAck: true`), where RabbitMQ treats a message as handled as soon as it's delivered. The same failures simply disappeared. Afterward, both the queue and the dead-letter queue were empty.
 
-The overlap union went down neither path. The consumer read it as `Rejected`, handled it successfully and acknowledged it on the first delivery. A retry policy can only help with a message that fails.
+The overlap union didn't fail in either mode. The consumer read it as `Rejected`, handled it successfully and acknowledged it on the first delivery. A retry policy can only help with a message that fails.
+
+### What stood out
 
 What stood out to me wasn't any single result. It was how many of them were silent. With the swapped DLL, three of the four handler styles carried on without a word. The overlap shape was read as `Rejected` by every style, including the one with a discard arm. The auto-ack consumer lost its failures, and the one-line status shortcut rejected the new case in all three shapes. The versions that threw, the closed hierarchy and the distinct-shape union, are the ones I'd call the good outcomes, because a loud failure at least tells you something happened. The mitigations that helped old readers worked the same way. The discriminator turned the overlap misread into a `JsonException`, and the unknown path parked the message with its data instead of guessing. Neither made the old reader smarter. They just stopped it from being confidently wrong.
 
