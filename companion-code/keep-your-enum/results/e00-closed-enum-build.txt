@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /work/src/e00-closed-enum/E00.csproj (in 77 ms).
+/work/src/e00-closed-enum/Color.cs(2,20): error CS0106: The modifier 'closed' is not valid for this item [/work/src/e00-closed-enum/E00.csproj]
+
+Build FAILED.
+
+/work/src/e00-closed-enum/Color.cs(2,20): error CS0106: The modifier 'closed' is not valid for this item [/work/src/e00-closed-enum/E00.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.20
+exit code: 1

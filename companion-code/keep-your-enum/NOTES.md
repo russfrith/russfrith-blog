@@ -4,7 +4,7 @@ Status, decisions and next commands for this experiment. The README explains how
 
 ## Status
 
-- Done: experiments e01-e11 and the f01 refactor (`run.sh`). Raw output is in `results/`.
+- Done: experiments e00-e11 and the f01 refactor (`run.sh`). Raw output is in `results/`.
 - Draft post: `content/posts/keep-your-enum/index.md` (draft: true).
 - Not run: database persistence (the post has an AUTHOR-TODO for it).
 

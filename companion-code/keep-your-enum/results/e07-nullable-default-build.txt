@@ -1,5 +1,5 @@
   Determining projects to restore...
-  Restored /work/src/e07-nullable/E07.csproj (in 2 ms).
+  Restored /work/src/e07-nullable/E07.csproj (in 1 ms).
 /work/src/e07-nullable/Program.cs(14,69): warning CS8524: The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value. For example, the pattern '(OrderStatus)3' is not covered. [/work/src/e07-nullable/E07.csproj]
 /work/src/e07-nullable/Program.cs(22,72): warning CS8524: The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value. For example, the pattern '(OrderStatus)3' is not covered. [/work/src/e07-nullable/E07.csproj]
 /work/src/e07-nullable/Program.cs(30,81): warning CS8655: The switch expression does not handle some null inputs (it is not exhaustive). For example, the pattern 'null' is not covered. [/work/src/e07-nullable/E07.csproj]
@@ -13,5 +13,5 @@ Build succeeded.
     3 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:00.34
+Time Elapsed 00:00:00.38
 exit code: 0

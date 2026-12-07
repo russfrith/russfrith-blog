@@ -1,10 +1,10 @@
   Determining projects to restore...
-  Restored /work/src/e10-statements-union-closed/E10.csproj (in 1 ms).
+  Restored /work/src/e10-statements-union-closed/E10.csproj (in 2 ms).
   E10 -> /work/out/e10-statements-default/E10.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:00.24
+Time Elapsed 00:00:00.23
 exit code: 0

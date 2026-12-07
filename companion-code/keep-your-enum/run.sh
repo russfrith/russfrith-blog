@@ -31,6 +31,9 @@ both() { build "$1" "$2" "$3" "${@:4}"; run "$3" "$2.dll"; }
 
 { echo "dotnet --version: $(dotnet --version)"; dotnet --list-runtimes; } > "$R/00-versions.txt"
 
+echo "== 0. closed modifier on an enum"
+build e00-closed-enum E00 e00-closed-enum
+
 echo "== 1. All named members, no discard arm"
 both e01-all-named E01 e01-all-named
 

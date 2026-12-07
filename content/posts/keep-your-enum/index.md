@@ -12,7 +12,9 @@ tags: ["csharp", "dotnet", "architecture"]
 categories: ["programming"]
 ---
 
-C# 15 added unions and closed hierarchies, and I wrote about both. The obvious follow-up question is whether every enum should become one of them. I don't think so, but I would rather test that than assert it. So this post covers what the compiler checks for an enum switch, what it doesn't, whether a closed hierarchy does any better, and the point where I'd stop using an enum. The short version is that the switch is not the reason to leave the enum. The data is.
+C# 15 added unions and closed hierarchies, and I wrote about both. This post started with a narrower question, which was whether an enum could be closed too. It can't. `closed` works on a class, but put it on an enum and the build fails, so any integer can still be cast to your `OrderStatus`. That left two follow-ups. How close can build settings get you to a closed enum, and should you replace the enum with one of the new types instead?
+
+This post covers what the compiler checks for an enum switch, what it doesn't, whether a closed hierarchy does any better, and when I'd stop using an enum. In short, a couple of build settings recover the missing-case check for switch expressions, so I wouldn't give up an enum just to get that check. I'd give it up when the cases start needing their own data.
 
 Everything below ran in Docker on the .NET 11.0.100 SDK (runtime 11.0.0), using a pinned `mcr.microsoft.com/dotnet/sdk:11.0.100` image. The code and the raw output are in the [companion code](https://github.com/russfrith/russfrith-blog/tree/master/companion-code/keep-your-enum) <!-- TODO: confirm this link resolves after the folder is pushed -->, and every output line I quote comes from its `results/` folder. I only tested what is listed here, and in particular I did not touch a database.
 
@@ -100,7 +102,7 @@ I assumed it would, so I repeated the checks on a union and on a closed hierarch
 
 So for the "someone added a case" change, the compiler protects a configured enum and a closed hierarchy about equally. In the October post I compared unions and `closed` with `object` and interface switches, and that comparison still holds. Against an enum with the settings above, the exhaustiveness gain is small.
 
-The holes move around instead of disappearing. An enum can hold a value nobody declared. A hierarchy can't, but it can be null, and a `default` union has no value at all and gets no warning. The exception text differs too. The enum's says "Unmatched value was Cancelled." The closed hierarchy's shows the whole record, and the union's says only "Unmatched value was Lib.OrderState.", which is the hardest of the three to diagnose from a log.
+Each design still has gaps, just different ones. An enum can hold a value nobody declared. A hierarchy can't, but it can be null, and a `default` union has no value at all and gets no warning. The exception text differs too. The enum's says "Unmatched value was Cancelled." The closed hierarchy's shows the whole record, and the union's says only "Unmatched value was Lib.OrderState.", which is the hardest of the three to diagnose from a log.
 
 The last row matters most, and it is the subject of the next few sections. I tested three-case examples with one added case, and I did not try tuple, `when` or property patterns, so treat the table as what I measured and not as a complete map.
 
@@ -178,7 +180,7 @@ I also expected the refactor to protect the wire format more than it does. Three
 - `"state":null` deserialized with a null `State`.
 - Untested: the serializer's stricter options (required members, nullable annotation checks). I can't say whether they close those gaps.
 
-The compiler checks your own switches. Validating what arrives over the wire is still your job.
+The compiler only checks your switches, so you still have to validate incoming JSON.
 
 <!-- AUTHOR-TODO: database persistence. I did not run it. If I cover it, say how the hierarchy maps (table per hierarchy, JSON column, etc.) and show the actual results. -->
 
@@ -200,7 +202,7 @@ The compiler checks your own switches. Validating what arrives over the wire is 
 | Unrelated types that need one common label | union |
 | A set that other people must be able to extend | interface or open base class (no exhaustiveness check) |
 
-The switch alone isn't a good enough reason to move, because a configured enum gets you nearly the same compile-time check. Move for the data. If you keep the enum, make CS8509 an error, decide deliberately about CS8524, and remember that the check only covers switch expressions you rebuild. If you outgrow it, I'd move when the second nullable field shows up, not the first. That rule is mine and not a measured result.
+I wouldn't move just for the switch check, since a configured enum gets you nearly the same one, but I would for the data. If you keep the enum, make CS8509 an error, decide deliberately about CS8524, and remember that the check only covers switch expressions you rebuild. If you outgrow it, I'd move when the second nullable field shows up, not the first. That rule is mine and not a measured result.
 
 ## References
 

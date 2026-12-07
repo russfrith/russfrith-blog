@@ -1,5 +1,5 @@
   Determining projects to restore...
-  Restored /work/src/e04-strict-settings/E04.csproj (in 1 ms).
+  Restored /work/src/e04-strict-settings/E04.csproj (in 2 ms).
 /work/src/e04-strict-settings/Program.cs(29,65): error CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'OrderStatus.Cancelled' is not covered. [/work/src/e04-strict-settings/E04.csproj]
 
 Build FAILED.
@@ -8,5 +8,5 @@ Build FAILED.
     0 Warning(s)
     1 Error(s)
 
-Time Elapsed 00:00:00.35
+Time Elapsed 00:00:00.32
 exit code: 1

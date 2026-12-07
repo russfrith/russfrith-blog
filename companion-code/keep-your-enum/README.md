@@ -21,7 +21,7 @@ The container builds every experiment, runs it and writes raw output to `results
 
 | Path | What it is |
 |---|---|
-| `src/e01-*` to `src/e11-*` | One small program per compiler experiment (see the table below) |
+| `src/e00-*` to `src/e11-*` | One small program per compiler experiment (see the table below) |
 | `src/f01-refactor` | The enum with optional fields versus a closed hierarchy, with JSON round trips |
 | `Directory.Build.props` | `-p:Extra=V2` adds the `Cancelled` case; `-p:Strict=true` makes CS8509 an error and suppresses CS8524 |
 | `run.sh` | The whole experiment, run inside the container |
@@ -29,6 +29,7 @@ The container builds every experiment, runs it and writes raw output to `results
 
 | Experiment | Question |
 |---|---|
+| e00 | Can an enum be marked `closed`? |
 | e01 | Enum switch expression, every member named, no discard arm |
 | e02 | Same, one member missing |
 | e03 | Same, with a discard arm, before and after adding a member |
