@@ -4,7 +4,7 @@ Temporary handoff notes while switching machines. Delete when the post is publis
 
 ## Where things stand (2026-12-03)
 
-- Draft written (`index.md`, draft: true). Rewritten 2026-12-04 to be more explanatory: about 2,740 words after the 2026-12-05 edits (closing rewritten as prose, library advice added) by `wc -w` excluding front matter, code blocks and references, over the brief's 2,200 cap. Decide whether to trim.
+- Draft written (`index.md`, draft: true). Rewritten 2026-12-04 to be more explanatory: about 2,730 words after the 2026-12-06 cuts (closing rewritten as prose, library advice added, silent-failures paragraph added, four cuts made) by `wc -w` excluding front matter, code blocks and references, over the brief's 2,200 cap. Decide whether to trim.
 - All scenarios (1-6) and all four mitigations ran. Raw output: `companion-code/union-case-production-rollout/results/`. Status and design decisions: that folder's `NOTES.md`.
 - Committed on master 2026-12-04 (draft, companion code, these notes). Not pushed.
 
@@ -17,8 +17,7 @@ Temporary handoff notes while switching machines. Delete when the post is publis
 
 ## Open for me
 
-- `<!-- AUTHOR-TODO: what surprised me -->` after the queue section.
-- Cover image: added (Pexels, Javier Balseiro). The profile URL `https://www.pexels.com/@javierbalseiro/` is inferred from the file name; confirm it resolves.
+- Silent-failures paragraph after the queue section (replaced the AUTHOR-TODO comment). Drafted by Claude; I plan to edit it lightly. The closing's second paragraph partly repeats it, so consider trimming one.
 - Companion code link: TODO comment to confirm it resolves after push.
 - Possible follow-up post (not this one): the `Result<T>` angle, e.g. `Result<T> = Ok<T> | Error`. Kept out of this post because it's a different change (the error set grows inside `Error` rather than the union gaining a case), there are no measured results for it, and the draft is at the word limit. A follow-up would need its own experiment: a generic union through the structural classifier, new error codes in v2, old readers, and whether `Result<T>` across an API boundary repeats the overlap misclassification.
 - The Oct 15 post says unions and `closed` are preview, which was accurate when written; Learn (What's new in C# 15, updated 2026-11-19) says they aren't at GA. The new post now says "when I wrote the October post, they still needed a preview language version" (the earlier "my October post now gets wrong" wording was dropped as unfair). Decide whether to add an update note to the Oct post.
