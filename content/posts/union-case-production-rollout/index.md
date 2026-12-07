@@ -50,15 +50,10 @@ Version 2 adds `NeedsReview`. Because the structural classifier decides by prope
 
 For comparison, I built the same three outcomes two other ways:
 
-- A `closed` record hierarchy (an abstract base record whose subtypes all live in the same assembly), serialized with `InferClosedTypePolymorphism`. That writes a `$type` property, a *discriminator* that names the subtype outright: `{"$type":"Approved","approvedBy":"alice"}`.[[5](#references)]
+- A `closed` record hierarchy (an abstract base record whose subtypes all live in the same assembly), serialized with `InferClosedTypePolymorphism`. That writes a `$type` property, a *discriminator* that states the subtype outright: `{"$type":"Approved","approvedBy":"alice"}`.[[5](#references)]
 - A flat `DecisionDto` class with a `Status` string, the way many APIs model this today.
 
-The consumer code was written once against version 1 and never edited. It handles a decision in four styles, since each behaves differently when a case is missing:
-
-- A switch expression with no discard arm (no `_ => ...` catch-all).
-- A switch expression with a discard arm.
-- A switch statement.
-- An `if`/`else if` chain.
+The consumer code was written once against version 1 and never edited. It handles a decision in four styles, since each behaves differently when a case is missing: a switch expression without a discard arm (no `_ => ...` catch-all), a switch expression with one, a switch statement, and an `if`/`else if` chain.
 
 ## What broke, and how
 
@@ -115,9 +110,9 @@ NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify uni
 
 It does this the first time the type is used, for writing as well as reading. The version 2 server returned a 500 for every decision, including `Approved`. The overlap shape avoided this only because `Reviewer` is required, which gives version 2's classifier a way to tell the two cases apart.
 
-The closed hierarchy never misread anything. Its JSON names the subtype in `$type`, so an old reader that saw `"$type":"NeedsReview"` threw `JsonException: Read unrecognized type discriminator id 'NeedsReview'` for all three shapes. That's loud, but it's correct.
+The closed hierarchy never misread anything. Its JSON records the subtype in `$type`, so an old reader that saw `"$type":"NeedsReview"` threw `JsonException: Read unrecognized type discriminator id 'NeedsReview'` for all three shapes. That's loud, but it's correct.
 
-The DTO never failed to deserialize, because a status string accepts any value. That just moves the decision into the client's mapping code. A strict `switch` on the status threw `Unknown status 'NeedsReview'`. The familiar shortcut, `Status == "Approved" ? approve : reject`, silently rejected `NeedsReview` in all three shapes. So the DTO, my control case, misread the new value more often than the union did. A DTO isn't safer by itself; it just puts the risky line of code somewhere you can find it with a search.
+The DTO never failed to deserialize, because a status string accepts any value. That just moves the decision into the client's mapping code. A strict `switch` on the status threw `Unknown status 'NeedsReview'`. The familiar shortcut, `Status == "Approved" ? approve : reject`, silently rejected `NeedsReview`. So with that shortcut, the DTO (my control case) misread the new value in all three shapes, where the union misread it in only one. A DTO isn't safer by itself; it just puts the risky line of code somewhere you can find it with a search.
 
 ### The queue
 
@@ -128,16 +123,16 @@ Finally, I published the same messages to a RabbitMQ 4.2.9 queue and read them w
 
 The overlap union went down neither path. The consumer read it as `Rejected`, handled it successfully and acknowledged it on the first delivery. A retry policy can only help with a message that fails.
 
-<!-- AUTHOR-TODO: what surprised me -->
+What stood out to me wasn't any single result. It was how many of them were silent. With the swapped DLL, three of the four handler styles carried on without a word. The overlap shape was read as `Rejected` by every style, including the one with a discard arm. The auto-ack consumer lost its failures, and the one-line status shortcut rejected the new case in all three shapes. The versions that threw, the closed hierarchy and the distinct-shape union, are the ones I'd call the good outcomes, because a loud failure at least tells you something happened. The mitigations that helped old readers worked the same way. The discriminator turned the overlap misread into a `JsonException`, and the unknown path parked the message with its data instead of guessing. Neither made the old reader smarter. They just stopped it from being confidently wrong.
 
 ## What the mitigations fix
 
 I tested four common mitigations against the same scenarios:
 
-- **Deploy updated consumers first**, so every consumer knows about `NeedsReview` before any producer sends it.
-- **An explicit discriminator.** Every case writes a `kind` property with its own name, and a small custom classifier picks the case by that name instead of by property shape.
-- **An explicit unknown path.** The same discriminator, plus an `Unknown` case that the classifier falls back to when it sees a `kind` it doesn't recognize.
-- **A contract DTO.** The service keeps the union internally and maps it to a DTO at the edge, so consumers never see the union at all.
+- **Deploy updated consumers first**, before any producer sends `NeedsReview`.
+- **An explicit discriminator.** Every case writes a `kind` property, and a custom classifier picks the case by it instead of by property shape.
+- **An explicit unknown path.** The same discriminator, plus an `Unknown` case for any `kind` the classifier doesn't recognize.
+- **A contract DTO.** An internal union mapped to a DTO at the edge, so consumers never see the union.
 
 | Mitigation | Fixed | Didn't fix |
 |---|---|---|
@@ -146,7 +141,7 @@ I tested four common mitigations against the same scenarios:
 | Explicit unknown path | Old readers set `NeedsReview` aside with its data intact, for all three shapes | An old caller with the new DLL still threw; `default` still threw; no equivalent for the closed hierarchy |
 | Contract DTO mapped from an internal union | Deserialization never failed; the internal union could change shape freely, twin included | Whatever the client's mapping does with an unknown status |
 
-The unknown path was the only mitigation that changed what an old reader did with the new case, so here's the gist of it:
+The unknown path was the only mitigation that let an old reader carry on with the new case without misreading it, so here's the gist of it:
 
 ```csharp
 public sealed record Unknown
@@ -169,11 +164,9 @@ open    | needs-review | switch expression with Unknown arm: Parked: Unknown { K
 
 It doesn't help inside a single process. There, `NeedsReview` is a real case in the version 2 DLL, not an unknown one, so the old caller's switch still threw. It also doesn't hide the change from the compiler. Rebuilding against version 2 still raised CS8509 on that switch, which is what you want. The 35-line classifier is in the companion code.
 
-I also tried `IgnoreUnrecognizedTypeDiscriminators` on the closed hierarchy, hoping for a built-in unknown path. It only changed the exception to a `NotSupportedException` saying the payload "must specify a type discriminator." A closed base record is abstract, so when the serializer ignores the unknown `$type`, it has nothing it can create instead.
-
 ## A rollout playbook
 
-The results suggest an order of operations. The first two steps come straight from what I measured; the rest is my judgment applied to it.
+The results suggest an order of operations. Every step leans on something I measured except step 4, which is my own judgment.
 
 1. **List every consumer, not just every caller.** That includes processes that reference the DLL, clients that deserialize the response, queue consumers, anything that reads stored JSON, and the previous release of the producer itself, which becomes a consumer the moment you roll back.
 2. **Make readers tolerant one release before you need it.** An unknown path or a discriminator only helps a reader that already has it. Adding `Unknown` in the same release as `NeedsReview` protects nobody still running the old version.
@@ -191,8 +184,6 @@ Once a union crosses that boundary, in a public package, an API response, a mess
 ## What I'd take from this
 
 Most of this won't happen to most teams. Libraries usually get a new case through a package upgrade and a rebuild, and then the October advice is enough: the compiler finds the switches. The rest of this post is about the paths the compiler can't see, and they're worth knowing about before a union ends up in a response or a database, not after. The simplest way to avoid most of it is to keep unions where you own both the producer and every consumer, which is where they work best anyway.
-
-A few of the failures didn't depend on unions at all. A queue consumer with automatic acknowledgement lost every failed message, whatever the type. The `Status == "Approved" ? approve : reject` shortcut misread the new status more often than the union did. And a discard arm hid the new case in every build. Those are worth looking for in code you have today.
 
 ## Companion code
 
