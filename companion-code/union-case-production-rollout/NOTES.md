@@ -5,7 +5,7 @@ Status, decisions and next commands for this experiment. The README explains how
 ## Status
 
 - Done: scenarios 1-7 and the four mitigations (`run.sh`). Raw output is in `results/`.
-- Draft post written: `content/posts/union-case-production-rollout/index.md` (draft: true).
+- Post published 2026-12-08: `content/posts/union-case-production-rollout/index.md`.
 
 ## Environment
 
@@ -34,4 +34,4 @@ Status, decisions and next commands for this experiment. The README explains how
 docker compose up --build --exit-code-from experiments
 ```
 
-Nothing left to build. Next: author review of the draft.
+Nothing left to build.

@@ -1,8 +1,8 @@
 ---
 title: "You Added a Union Case. Who Breaks in Production?"
 description: "What happens to compiled callers, HTTP clients, stored JSON and rollbacks when a C# 15 union gains a case, and which mitigations actually help"
-date: 2026-12-03T16:00:00-05:00
-draft: true
+date: 2026-12-08T13:53:34-05:00
+draft: false
 cover:
   image: pexels-javierbalseiro-40149838.jpg
   alt: "A close-up of a vintage industrial control panel with gauges and levers, showcasing retro technology"
