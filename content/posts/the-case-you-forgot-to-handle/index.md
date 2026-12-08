@@ -11,7 +11,7 @@ tags: ["csharp", "dotnet"]
 categories: ["programming"]
 ---
 
-*Update, December 2026: C# 15 and .NET 11 were released in November, and unions and `closed` classes are no longer preview features. The "It's preview" note under "Fine print" no longer applies, and you don't need to set a preview language version on the released SDK. See [What's new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15).*
+*Update, December 2026: C# 15 and .NET 11 were released in November, and unions and `closed` classes are no longer preview features. The "It's preview" note under "Fine print" no longer applies, and you don't need to set a preview language version on the released SDK. See [What's new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15). I follow what happens after release in [You Added a Union Case](/posts/union-case-production-rollout/).*
 
 Somewhere in your codebase there is a `switch` with a `_ =>` arm that throws for anything it doesn't recognize, because the type it's switching on never told the compiler what "everything" meant. This is a story about that arm, and the C# 15 feature that retires it.
 
