@@ -4,7 +4,7 @@ Status, decisions and next commands for this experiment. The README explains how
 
 ## Status
 
-- Done: scenarios 1-6 and the four mitigations (`run.sh`). Raw output is in `results/`.
+- Done: scenarios 1-7 and the four mitigations (`run.sh`). Raw output is in `results/`.
 - Draft post written: `content/posts/union-case-production-rollout/index.md` (draft: true).
 
 ## Environment
@@ -26,6 +26,7 @@ Status, decisions and next commands for this experiment. The README explains how
 - All JSON uses `JsonSerializerOptions.Web`.
 - Mitigations: `tagged` (kind discriminator + custom classifier), `open` (same plus an `Unknown` case), `lenient` (closed with `IgnoreUnrecognizedTypeDiscriminators`), DTO `unknown-status path`, and consumers first (`-p:ConsumerUpdated=true`, `m1-` files).
 - Scenario 5: RabbitMQ 4.2.9 (`rabbitmq:4.2-management`, pinned by digest), RabbitMQ.Client 7.3.0. Quorum queue, `x-delivery-limit` 2, dead-letter to `<queue>.dlq`. Consumer modes: `nack-requeue` and `auto-ack`.
+- Scenario 7: separate project and `Contracts/Strict.cs`, so scenarios 1-6 are untouched. The v2 build of `src/Strict` fails by design (CS7036); the v2 writer is the v1 `Strict.dll` with the v2 contract swapped in.
 
 ## Next commands
 

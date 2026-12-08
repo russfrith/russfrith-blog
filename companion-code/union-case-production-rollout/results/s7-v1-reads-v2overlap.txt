@@ -1,0 +1,7 @@
+Running against ContractVersion=1
+strict | approved     | stored: {"approvedBy":"alice"}
+strict | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+strict | needs-review | stored: {"reason":"manual check requested","reviewer":"bob"}
+strict | needs-review | deserialize: THROWS JsonException: The custom type classifier for union type 'Contracts.Strict.StrictDecision' returned null for JSON token type 'StartObject'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.
+strict | rejected     | stored: {"reason":"missing documents"}
+strict | rejected     | deserialize: Rejected Rejected { Reason = missing documents }

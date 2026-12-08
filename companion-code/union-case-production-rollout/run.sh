@@ -98,4 +98,23 @@ done
 echo "== Scenario 6: default(union)"
 dotnet "$(bin 1 Callers)/Callers.dll" default > "$R/s6-default.txt" 2>&1
 
+echo "== Scenario 7: a contract written to fail loudly"
+build Strict 1 "s7-build-v1.txt"
+strict() { dotnet "$(bin "$1" Strict)/Strict.dll" "${@:2}"; }
+strict 1 match > "$R/s7-match-baseline-v1-dll.txt" 2>&1
+strict 1 write "$R/stored/strict-v1" > "$R/s7-write-v1.txt" 2>&1
+strict 1 extra > "$R/s7-extra-property.txt" 2>&1
+for v in $V2S; do
+  d="$W/s7-$v"
+  rm -rf "$d" && cp -r "$(bin 1 Strict)" "$d"
+  cp "$(bin "$v" Contracts)/Contracts.dll" "$d/"
+  dotnet "$d/Strict.dll" match > "$R/s7-match-v1-caller-v$v-dll.txt" 2>&1
+  # Expected to fail: the v1 call to Match has one delegate too few for v2.
+  build Strict "$v" "s7-match-recompile-v$v.txt"
+  # The v2 writer is the same Strict.dll, run with the v2 contract swapped in; write does not call Match.
+  dotnet "$d/Strict.dll" write "$R/stored/strict-v$v" > "$R/s7-write-v$v.txt" 2>&1
+  strict 1 read "$R/stored/strict-v$v" > "$R/s7-v1-reads-v$v.txt" 2>&1
+  dotnet "$d/Strict.dll" read "$R/stored/strict-v1" > "$R/s7-v$v-reads-v1.txt" 2>&1
+done
+
 echo "== Done."

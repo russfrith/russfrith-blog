@@ -1,0 +1,4 @@
+Running against ContractVersion=2distinct
+strict | approved     | wrote: {"approvedBy":"alice"}
+strict | rejected     | wrote: {"reason":"missing documents"}
+strict | needs-review | wrote: {"queue":"fraud-team","priority":2}

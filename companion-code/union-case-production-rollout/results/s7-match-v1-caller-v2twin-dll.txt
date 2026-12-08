@@ -1,0 +1,4 @@
+Running against ContractVersion=2twin
+match  | approved     | THROWS MissingMethodException: Method not found: '!!0 Contracts.Strict.MatchedDecision.Match(System.Func`2<Contracts.Unions.Approved,!!0>, System.Func`2<Contracts.Unions.Rejected,!!0>)'.
+match  | rejected     | THROWS MissingMethodException: Method not found: '!!0 Contracts.Strict.MatchedDecision.Match(System.Func`2<Contracts.Unions.Approved,!!0>, System.Func`2<Contracts.Unions.Rejected,!!0>)'.
+match  | needs-review | THROWS MissingMethodException: Method not found: '!!0 Contracts.Strict.MatchedDecision.Match(System.Func`2<Contracts.Unions.Approved,!!0>, System.Func`2<Contracts.Unions.Rejected,!!0>)'.

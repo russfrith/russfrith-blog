@@ -25,6 +25,7 @@ The container builds every combination, runs every scenario and writes raw outpu
 | `src/Callers` | In-process caller (scenario 1) and the `default(union)` test (scenario 6) |
 | `src/Wire` | HTTP server and client, and the stored-JSON writer and reader (scenarios 3 and 4) |
 | `src/Queue` | RabbitMQ publisher (v2) and consumer (v1) (scenario 5) |
+| `src/Strict` | A contract written to fail loudly: a `Match` method and a union that rejects unknown properties (scenario 7) |
 | `run.sh` | The whole experiment, run inside the container |
 | `results/` | Raw output from the last run |
 
@@ -43,6 +44,7 @@ closed hierarchy with `IgnoreUnrecognizedTypeDiscriminators` (`lenient`).
 | `s4-` | v2 writes and v1 reads, and v1 writes and v2 reads; the JSON itself is in `results/stored/` |
 | `s5-` | v2 publisher, v1 consumer on RabbitMQ, with nack-and-requeue or auto-ack |
 | `s6-` | `default(union)` |
+| `s7-` | `Match` with a swapped DLL and a rebuild (the v2 rebuilds are meant to fail), and a strict union with `JsonUnmappedMemberHandling.Disallow` |
 | `m1-` | Consumers updated and deployed first |
 | `build-` | Build output for each version |
 

@@ -1,0 +1,5 @@
+Running against ContractVersion=2distinct
+strict | approved     | stored: {"approvedBy":"alice"}
+strict | approved     | deserialize: Approved Approved { ApprovedBy = alice }
+strict | rejected     | stored: {"reason":"missing documents"}
+strict | rejected     | deserialize: Rejected Rejected { Reason = missing documents }

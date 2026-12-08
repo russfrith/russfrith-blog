@@ -1,0 +1,5 @@
+Running against ContractVersion=2twin
+strict | approved     | stored: {"approvedBy":"alice"}
+strict | approved     | deserialize: THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Strict.StrictDecision' because the case type 'Contracts.Strict.Rejected' can never be selected uniquely. The case type 'Contracts.Strict.NeedsReview' recognizes every property name recognized by 'Contracts.Strict.Rejected' and has no stricter required-property or unmapped-member constraints.
+strict | rejected     | stored: {"reason":"missing documents"}
+strict | rejected     | deserialize: THROWS NotSupportedException: The JsonUnionTypeStructuralClassifier cannot classify union type 'Contracts.Strict.StrictDecision' because the case type 'Contracts.Strict.Rejected' can never be selected uniquely. The case type 'Contracts.Strict.NeedsReview' recognizes every property name recognized by 'Contracts.Strict.Rejected' and has no stricter required-property or unmapped-member constraints.

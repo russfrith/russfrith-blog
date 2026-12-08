@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /work/src/Strict/Strict.csproj (in 1 ms).
+  1 of 2 projects are up-to-date for restore.
+  Contracts -> /work/artifacts/v1/bin/Contracts/release/Contracts.dll
+  Strict -> /work/artifacts/v1/bin/Strict/release/Strict.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.23
+exit code: 0

@@ -180,14 +180,15 @@ It doesn't help inside a single process. There, `NeedsReview` is a real case in 
 
 ## A rollout playbook
 
-The results suggest an order of operations. Every step leans on something I measured except step 4, which is my own judgment.
+Here's the order I'd follow. I didn't test the flag in step 5, but the rest comes out of my runs.
 
 1. **List every consumer, not just every caller.** That includes processes that reference the DLL, clients that deserialize the response, queue consumers, anything that reads stored JSON, and the previous release of the producer itself, which becomes a consumer the moment you roll back.
-2. **Make readers tolerant one release before you need it.** An unknown path or a discriminator only helps a reader that already has it. Adding `Unknown` in the same release as `NeedsReview` protects nobody still running the old version.
-3. **Ship updated consumers first.** In my runs they worked against both the old and new producer, except with the twin shape, where the updated union reader couldn't even read version 1 data.
-4. **Ship the producer, but hold back the new case.** Deploy the code that can produce `NeedsReview` behind a flag that keeps it from being sent until consumers have confirmed they're ready. A rollback stays cheap until the first `NeedsReview` gets stored.
-5. **Test the rollback before you roll forward.** Point the previous build at data the new build wrote. In my results, that was exactly as dangerous as an old client calling a new server.
-6. **Check the shape of every new case.** If it shares properties with an existing case and you rely on the structural classifier, an old reader will pick the existing case and say nothing.
+2. **Give readers a way to say "I don't know this" one release before you need it.** An unknown path or a discriminator only helps a reader that already has it. Adding `Unknown` in the same release as `NeedsReview` protects nobody still running the old version. Ignoring what you don't recognize isn't the same thing, and it's how the overlap case became a rejection.
+3. **Consider failing fast, and know what it costs.** I like code that fails early, but I'm not convinced every contract should be written this way. A `Match` method with one delegate per case makes a new case a compile error for rebuilt callers. Callers that weren't rebuilt get a `MissingMethodException` on every value, `Approved` included, and callers who write their own `switch` get no protection at all. For JSON, `JsonUnmappedMemberHandling.Disallow` turned the overlap misread into a `JsonException`, but it also rejected a harmless new property. I'd reach for these where a wrong answer is worse than no answer. Either one has to be in version 1 to help.
+4. **Ship updated consumers first.** In my runs they worked against both the old and new producer, except with the twin shape, where the updated union reader couldn't even read version 1 data.
+5. **Ship the producer, but hold back the new case.** Deploy the code that can produce `NeedsReview` behind a flag that keeps it from being sent until consumers have confirmed they're ready. A rollback stays cheap until the first `NeedsReview` gets stored.
+6. **Test the rollback before you roll forward.** Point the previous build at data the new build wrote. In my results, that was exactly as dangerous as an old client calling a new server.
+7. **Check the shape of every new case.** If it shares properties with an existing case and you rely on the structural classifier, an old reader will pick the existing case and say nothing.
 
 ## When a union should stay internal
 

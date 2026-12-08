@@ -1,0 +1,3 @@
+Running against ContractVersion=1
+strict | approved     | wrote: {"approvedBy":"alice"}
+strict | rejected     | wrote: {"reason":"missing documents"}

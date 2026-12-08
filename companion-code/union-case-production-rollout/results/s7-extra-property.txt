@@ -1,0 +1,4 @@
+Running against ContractVersion=1
+input: {"approvedBy":"alice","note":"added later"}
+default union | Approved Approved { ApprovedBy = alice }
+strict union  | THROWS JsonException: The custom type classifier for union type 'Contracts.Strict.StrictDecision' returned null for JSON token type 'StartObject'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.

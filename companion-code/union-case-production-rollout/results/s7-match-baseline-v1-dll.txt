@@ -1,0 +1,3 @@
+Running against ContractVersion=1
+match  | approved     | Approved by alice
+match  | rejected     | Rejected: missing documents
