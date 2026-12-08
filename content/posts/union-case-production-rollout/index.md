@@ -192,9 +192,9 @@ Here's the order I'd follow. I didn't test the flag in step 5, but the rest come
 
 ## When a union should stay internal
 
-The October post's advice works because the union never leaves one compilation. Inside a bounded context, where one model and one team own every `switch`,[[6](#references)] adding a case is a refactoring, and the compiler gives you the list of places to change. I covered bounded contexts in more depth in [an earlier post](/posts/ddd-misunderstood-concepts/#bounded-contexts).
+The October post's advice works because the union never leaves one compilation. Inside a [bounded context](/posts/ddd-misunderstood-concepts/#bounded-contexts), where one team owns the model and every `switch`, adding a case is a refactoring, and the compiler gives you the list of places to change.
 
-Once a union crosses that boundary, in a public package, an API response, a message or a stored document, it becomes part of what Eric Evans calls a published language: a documented format that other parties build against, and that you can't change on your own schedule.[[7](#references)] Every reader of that format runs on its own release cycle, and the compiler sees none of them. In those cases I would keep the union inside the context and map it to a contract type at the edge, with an explicit discriminator and a documented rule for what a reader should do with a status it doesn't recognize. Microsoft already treats adding a case to a public union as a breaking change,[[1](#references)] so if a union is part of a library's public API, a new case means a new major version. That's why a union belongs in a library's public API only when its cases will never change. Otherwise, expose something that can grow, and keep the union for the code you own on both ends.
+Once a union crosses that boundary, in a public package, an API response, a message or a stored document, it becomes a published contract. Other parties build against it, and you can't change it on your own schedule. Every reader of that contract runs on its own release cycle, and the compiler sees none of them. In those cases I would keep the union inside the context and map it to a contract type at the edge, with an explicit discriminator and a documented rule for what a reader should do with a status it doesn't recognize. Microsoft already treats adding a case to a public union as a breaking change,[[1](#references)] so if a union is part of a library's public API, a new case means a new major version. That's why a union belongs in a library's public API only when its cases will never change. Otherwise, expose something that can grow, and keep the union for the code you own on both ends.
 
 ## What I'd take from this
 
@@ -211,5 +211,3 @@ The [companion code](https://github.com/russfrith/russfrith-blog/tree/master/com
 3. robertodalmonte. [csharp-unions-probed](https://github.com/robertodalmonte/csharp-unions-probed), _GitHub_, 2026.
 4. Microsoft. [What's new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15), _Microsoft Learn_, 2026.
 5. Microsoft. [How to serialize properties of derived classes with System.Text.Json](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/polymorphism), _Microsoft Learn_, 2026.
-6. Martin Fowler. [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html), _martinfowler.com_, January 15, 2014.
-7. Eric Evans. [Domain-Driven Design Reference](https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf), _Domain Language_, 2015.
