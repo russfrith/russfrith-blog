@@ -12,7 +12,7 @@ tags: ["tls", "certificates"]
 categories: ["cloud"]
 ---
 
-If your TLS certificates renew automatically today, you probably set that up once and haven't had a reason to look at it since. Two changes in early 2027 shorten how long public certificates last, and anything in that setup that quietly assumed the old lifetimes is going to stop working.
+If your TLS certificates renew automatically today, you probably set that up once and haven't had a reason to look at it since. Two changes in early 2027 shorten how long public certificates last, and anything in that setup that quietly assumed the old lifetimes is likely to cause trouble.
 
 The first change comes from Let's Encrypt. On 10 February 2027, its default `classic` profile starts issuing 64-day certificates instead of 90-day ones ([Let's Encrypt](https://letsencrypt.org/2026/10/07/64-day-certs)). If you use Let's Encrypt and have never chosen a profile, every certificate you issue or renew from that date on will last 64 days. If you already opted into the 45-day or 6-day profiles, your certificates are shorter than that already, and this change doesn't affect you.
 
@@ -89,7 +89,7 @@ Many hosting platforms run the whole process themselves, so you never see an ACM
 
 AWS and Google Cloud follow the same pattern, with their own conditions. AWS Certificate Manager renews a DNS-validated certificate automatically, as long as an AWS service is still using it and its validation CNAME records are still in public DNS ([ACM DNS validation](https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html)). Email-validated certificates need someone to click a link, and AWS says it will deprecate email validation for new certificates and renewals throughout 2027, so plan to replace those with DNS-validated ones ([ACM email validation](https://docs.aws.amazon.com/acm/latest/userguide/email-renewal-validation.html)). ACM also doesn't renew certificates you imported. Google-managed certificates on a load balancer renew automatically too, provided the domain's A and AAAA records point only at the load balancer and nothing such as a CDN or firewall blocks validation ([Google Cloud](https://docs.cloud.google.com/load-balancing/docs/ssl-certificates/google-managed-certs)).
 
-For these managed certificates, the renewal timing is the platform's job, so shorter lifetimes mostly aren't your problem. What stays yours are the conditions renewal depends on. If someone moves DNS, adds an intermediate CNAME, restricts the app to private access or adds a CAA record that doesn't allow the platform's CA, the next renewal can fail without anyone noticing until the certificate expires. Shorter lifetimes bring that next renewal closer, so a change made today shows up sooner than it used to. Certificates you uploaded yourself, to App Service or anywhere else, aren't renewed by the platform at all, and belong in the inventory alongside everything else.
+For these managed certificates, the renewal timing is the platform's job, so shorter lifetimes mostly aren't your problem. What stays yours are the conditions renewal depends on. If someone moves DNS, adds an intermediate CNAME, blocks the public access that renewal needs or adds a CAA record that doesn't allow the platform's CA, the next renewal can fail without anyone noticing until the certificate expires. Shorter lifetimes bring that next renewal closer, so a change made today shows up sooner than it used to. Certificates you uploaded yourself, to App Service or anywhere else, aren't renewed by the platform at all, and belong in the inventory alongside everything else.
 
 ## Take inventory
 
@@ -123,7 +123,7 @@ while read -r host; do
 done < hosts.txt
 ```
 
-The second searches Certificate Transparency logs for every name a public CA has issued a certificate for under your domain. It's useful for finding hostnames that never made it onto your list:
+The second searches Certificate Transparency logs for names under your domain that public CAs have issued certificates for. It's useful for finding hostnames that never made it onto your list:
 
 ```bash
 # Names that appear in Certificate Transparency logs (replace example.com)
