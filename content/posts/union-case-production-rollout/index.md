@@ -128,16 +128,16 @@ The DTO never failed to deserialize, because a status string accepts any value. 
 
 ### The queue
 
-Finally, I published the same messages to a RabbitMQ 4.2.9 queue and read them with a version 1 consumer. The queue was a quorum queue with `x-delivery-limit` set to 2, which tells RabbitMQ to stop redelivering a message after two retries and move it to a dead-letter queue instead. I ran the consumer two ways:
+Finally, I published the same messages to a RabbitMQ 4.2.9 queue and read them with a version 1 consumer. The queue was a quorum queue with `x-delivery-limit` set to 2, which tells RabbitMQ to stop redelivering a message after two retries and move it to a dead-letter queue instead. An acknowledgement is how a consumer tells RabbitMQ it has finished with a message, so RabbitMQ can delete it. I ran the consumer two ways:
 
-- **Manual acknowledgement**, calling `BasicNack(requeue: true)` when handling failed. Each failing message was delivered three times (the first attempt plus two retries) and then moved to the dead-letter queue, where someone can inspect it.
-- **Automatic acknowledgement** (`autoAck: true`), where RabbitMQ treats a message as handled as soon as it's delivered. The same failures simply disappeared. Afterward, both the queue and the dead-letter queue were empty.
+- **Manual acknowledgement**, where the consumer reports the outcome itself. When handling failed, it called `BasicNack(requeue: true)`, which hands the message back to the queue. Each failing message was delivered three times (the first attempt plus two retries) and then moved to the dead-letter queue, where someone can inspect it.
+- **Automatic acknowledgement** (`autoAck: true`), where RabbitMQ treats a message as handled as soon as it's delivered, so a handler that fails afterward has nothing left to retry. The same failures simply disappeared. Afterward, both the queue and the dead-letter queue were empty.
 
 The overlap union didn't fail in either mode. The consumer read it as `Rejected`, handled it successfully and acknowledged it on the first delivery. A retry policy can only help with a message that fails.
 
 ### What stood out
 
-What stood out to me wasn't any single result. It was how many of them were silent. With the swapped DLL, three of the four handler styles carried on without a word. The overlap shape was read as `Rejected` by every style, including the one with a discard arm. The auto-ack consumer lost its failures, and the one-line status shortcut rejected the new case in all three shapes. The versions that threw, the closed hierarchy and the distinct-shape union, are the ones I'd call the good outcomes, because a loud failure at least tells you something happened. The mitigations that helped old readers worked the same way. The discriminator turned the overlap misread into a `JsonException`, and the unknown path parked the message with its data instead of guessing. Neither made the old reader smarter. They just stopped it from being confidently wrong.
+What stood out to me wasn't any single result. It was how many of them were silent. With the swapped DLL, three of the four handler styles carried on without a word. The overlap shape was read as `Rejected` by every style, including the one with a discard arm. The consumer with automatic acknowledgement lost its failures, and the one-line status shortcut rejected the new case in all three shapes. The versions that threw, the closed hierarchy and the distinct-shape union, are the ones I'd call the good outcomes, because a loud failure at least tells you something happened. The mitigations that helped old readers worked the same way. The discriminator turned the overlap misread into a `JsonException`, and the unknown path parked the message with its data instead of guessing. Neither made the old reader smarter. They just stopped it from being confidently wrong.
 
 ## What the mitigations fix
 
