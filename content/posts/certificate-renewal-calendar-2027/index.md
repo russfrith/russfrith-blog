@@ -1,6 +1,6 @@
 ---
 title: "Your certificate renewal calendar is about to break"
-description: "Let's Encrypt moves to 64-day certificates on 10 February 2027 and public TLS certificates are capped at 100 days from 15 March 2027. How to find the fixed numbers that will break, and fix them."
+description: "Let's Encrypt moves to 64-day certificates on 10 February 2027 and public CAs cap them at 100 days from 15 March 2027, so fixed renewal numbers will break."
 date: 2026-12-05T12:00:00-05:00
 draft: true
 cover:
@@ -12,18 +12,18 @@ tags: ["tls", "certificates"]
 categories: ["cloud"]
 ---
 
-If your TLS certificates renew automatically today, you probably set that up once and haven't had a reason to look at it since. Two changes in early 2027 shorten how long public certificates last, and anything in that setup that quietly assumed the old lifetimes is likely to cause trouble.
+If your TLS certificates renew automatically, you probably set that up once and haven't had a reason to look at it since. Two changes in early 2027 shorten how long public certificates last, and anything in that setup that quietly assumed the old lifetimes is likely to cause trouble.
 
 The first change comes from Let's Encrypt. On 10 February 2027, its default `classic` profile starts issuing 64-day certificates instead of 90-day ones ([Let's Encrypt](https://letsencrypt.org/2026/10/07/64-day-certs)). If you use Let's Encrypt and have never chosen a profile, every certificate you issue or renew from that date on will last 64 days. If you already opted into the 45-day or 6-day profiles, your certificates are shorter than that already, and this change doesn't affect you.
 
 The second change applies to every public CA, not only Let's Encrypt. The CA/Browser Forum's Baseline Requirements, the rules a CA has to follow for browsers to trust it, limit certificates issued on or after 15 March 2027 to 100 days, and say CAs SHOULD NOT go past 99 ([Baseline Requirements, section 6.3.2](https://cabforum.org/working-groups/server/baseline-requirements/requirements/)). That includes the commercial certificate someone buys and installs by hand once a year. Certificates from a private PKI aren't covered.
 
-Neither date makes anything expire. Let's Encrypt isn't revoking valid certificates, and it expects its last 90-day certificate to expire on 11 May 2027. The Baseline Requirements apply by issue date, so a certificate issued before 15 March keeps its original expiry. What changes is the next certificate, the one your renewal process gets back the first time it runs after each date.
+Neither date makes anything expire. Let's Encrypt isn't revoking valid certificates, and it expects its last 90-day certificate to expire on 11 May 2027. The Baseline Requirements apply by issue date, so a certificate issued before 15 March keeps its original expiry. The difference shows up in the next certificate, the one your renewal process gets back the first time it runs after each date.
 
 What changes for you depends on where your certificates come from:
 
 - **Let's Encrypt:** 64-day certificates from 10 February 2027, then 45-day certificates from 16 February 2028. The 100-day industry limit doesn't change anything further for you.
-- **A commercial CA such as DigiCert or Sectigo:** certificates of at most 100 days from 15 March 2027, and at most 47 days from 15 March 2029. An annual or multi-year subscription doesn't get around this. You still pay for the subscription, but the certificate itself has to be reissued within the limit. DigiCert says its pricing is based on an annual subscription and replacing certificates more often doesn't cost more.
+- **A commercial CA such as DigiCert or Sectigo:** certificates of at most 100 days from 15 March 2027, and at most 47 days from 15 March 2029. An annual or multi-year subscription doesn't get around this. You still pay for the subscription, but the certificate itself has to be reissued within the limit. DigiCert [says](https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days) its pricing is based on an annual subscription and replacing certificates more often doesn't cost more.
 - **A platform that gets the certificate for you,** such as Azure App Service or Static Web Apps: the platform's CA follows the same industry limits, and the platform handles the renewals (more on that below).
 - **A private PKI,** such as an internal corporate CA: not covered by either change.
 
@@ -89,7 +89,7 @@ Many hosting platforms run the whole process themselves, so you never see an ACM
 
 AWS and Google Cloud follow the same pattern, with their own conditions. AWS Certificate Manager renews a DNS-validated certificate automatically, as long as an AWS service is still using it and its validation CNAME records are still in public DNS ([ACM DNS validation](https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html)). Email-validated certificates need someone to click a link, and AWS says it will deprecate email validation for new certificates and renewals throughout 2027, so plan to replace those with DNS-validated ones ([ACM email validation](https://docs.aws.amazon.com/acm/latest/userguide/email-renewal-validation.html)). ACM also doesn't renew certificates you imported. Google-managed certificates on a load balancer renew automatically too, provided the domain's A and AAAA records point only at the load balancer and nothing such as a CDN or firewall blocks validation ([Google Cloud](https://docs.cloud.google.com/load-balancing/docs/ssl-certificates/google-managed-certs)).
 
-For these managed certificates, the renewal timing is the platform's job, so shorter lifetimes mostly aren't your problem. What stays yours are the conditions renewal depends on. If someone moves DNS, adds an intermediate CNAME, blocks the public access that renewal needs or adds a CAA record that doesn't allow the platform's CA, the next renewal can fail without anyone noticing until the certificate expires. Shorter lifetimes bring that next renewal closer, so a change made today shows up sooner than it used to. Certificates you uploaded yourself, to App Service or anywhere else, aren't renewed by the platform at all, and belong in the inventory alongside everything else.
+For these managed certificates, the renewal timing is the platform's job, so shorter lifetimes mostly aren't your problem. What stays yours are the conditions renewal depends on. If someone moves DNS, adds an intermediate CNAME, blocks the public access that renewal needs or adds a CAA record that doesn't allow the platform's CA, the next renewal can fail without anyone noticing until the certificate expires. Shorter lifetimes bring that next renewal closer, so a change like that shows up sooner than it used to. Certificates you uploaded yourself, to App Service or anywhere else, aren't renewed by the platform at all, and belong in the inventory alongside everything else.
 
 ## Take inventory
 
@@ -149,16 +149,16 @@ kubectl get certificates.cert-manager.io -A -o custom-columns='NS:.metadata.name
 
 ## Checklist
 
-Each deadline needs different work, so the checklist is grouped by when it has to be done.
+The checklist starts with work that doesn't depend on a date, then follows the two deadlines.
 
-### Now
+### First steps
 
 - Build the inventory, with an owner for every certificate.
 - Upgrade ACME clients and confirm ARI is turned on.
 - Remove pinned renewal intervals.
 - Run the renewal check at least daily.
 - For platform-managed certificates, confirm the DNS records and public access that renewal depends on are still in place.
-- Test against the Let's Encrypt staging environment, which has issued 64-day certificates since 14 October 2026.
+- Test against the Let's Encrypt staging environment, which was scheduled to switch to 64-day certificates on 14 October 2026.
 
 ### Before 10 February 2027
 
@@ -177,7 +177,7 @@ Base expiry alerts on a share of the lifetime rather than a fixed number of days
 
 ## Where to start
 
-If you only do one thing this week, build the inventory. Everything else on the checklist depends on knowing which certificates you have, where each copy lives and who owns it.
+If you only do one thing first, build the inventory. Everything else on the checklist depends on knowing which certificates you have, where each copy lives and who owns it.
 
 ## Further reading
 
