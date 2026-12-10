@@ -1,8 +1,8 @@
 ---
 title: "Your certificate renewal calendar is about to break"
-description: "Let's Encrypt moves to 64-day certificates on 10 February 2027 and public CAs cap them at 100 days from 15 March 2027, so fixed renewal numbers will break."
-date: 2026-12-05T12:00:00-05:00
-draft: true
+description: "Let's Encrypt moves to 64-day certificates on February 10, 2027, and public CAs cap them at 100 days from March 15, 2027, so fixed renewal numbers will break."
+date: 2026-12-10T14:09:28-05:00
+draft: false
 cover:
   image: tumisu-ssl-2890762_1280.jpg
   alt: "Padlock over digital globe and network for internet security"
@@ -14,16 +14,16 @@ categories: ["cloud"]
 
 If your TLS certificates renew automatically, you probably set that up once and haven't had a reason to look at it since. Two changes in early 2027 shorten how long public certificates last, and anything in that setup that quietly assumed the old lifetimes is likely to cause trouble.
 
-The first change comes from Let's Encrypt. On 10 February 2027, its default `classic` profile starts issuing 64-day certificates instead of 90-day ones ([Let's Encrypt](https://letsencrypt.org/2026/10/07/64-day-certs)). If you use Let's Encrypt and have never chosen a profile, every certificate you issue or renew from that date on will last 64 days. If you already opted into the 45-day or 6-day profiles, your certificates are shorter than that already, and this change doesn't affect you.
+The first change comes from Let's Encrypt. On February 10, 2027, its default `classic` profile starts issuing 64-day certificates instead of 90-day ones ([Let's Encrypt](https://letsencrypt.org/2026/10/07/64-day-certs)). If you use Let's Encrypt and have never chosen a profile, every certificate you issue or renew from that date on will last 64 days. If you already opted into the 45-day or 6-day profiles, your certificates are shorter than that already, and this change doesn't affect you.
 
-The second change applies to every public CA, not only Let's Encrypt. The CA/Browser Forum's Baseline Requirements, the rules a CA has to follow for browsers to trust it, limit certificates issued on or after 15 March 2027 to 100 days, and say CAs SHOULD NOT go past 99 ([Baseline Requirements, section 6.3.2](https://cabforum.org/working-groups/server/baseline-requirements/requirements/)). That includes the commercial certificate someone buys and installs by hand once a year. Certificates from a private PKI aren't covered.
+The second change applies to every public CA, not only Let's Encrypt. The CA/Browser Forum's Baseline Requirements, the rules a CA has to follow for browsers to trust it, limit certificates issued on or after March 15, 2027, to 100 days, and say CAs SHOULD NOT go past 99 ([Baseline Requirements, section 6.3.2](https://cabforum.org/working-groups/server/baseline-requirements/requirements/)). That includes the commercial certificate someone buys and installs by hand once a year. Certificates from a private PKI aren't covered.
 
-Neither date makes anything expire. Let's Encrypt isn't revoking valid certificates, and it expects its last 90-day certificate to expire on 11 May 2027. The Baseline Requirements apply by issue date, so a certificate issued before 15 March keeps its original expiry. The difference shows up in the next certificate, the one your renewal process gets back the first time it runs after each date.
+Neither date makes anything expire. Let's Encrypt isn't revoking valid certificates, and it expects its last 90-day certificate to expire on May 11, 2027. The Baseline Requirements apply by issue date, so a certificate issued before March 15 keeps its original expiry. The difference shows up in the next certificate, the one your renewal process gets back the first time it runs after each date.
 
 What changes for you depends on where your certificates come from:
 
-- **Let's Encrypt:** 64-day certificates from 10 February 2027, then 45-day certificates from 16 February 2028. The 100-day industry limit doesn't change anything further for you.
-- **A commercial CA such as DigiCert or Sectigo:** certificates of at most 100 days from 15 March 2027, and at most 47 days from 15 March 2029. An annual or multi-year subscription doesn't get around this. You still pay for the subscription, but the certificate itself has to be reissued within the limit. DigiCert [says](https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days) its pricing is based on an annual subscription and replacing certificates more often doesn't cost more.
+- **Let's Encrypt:** 64-day certificates from February 10, 2027, then 45-day certificates from February 16, 2028. The 100-day industry limit doesn't change anything further for you.
+- **A commercial CA such as DigiCert or Sectigo:** certificates of at most 100 days from March 15, 2027, and at most 47 days from March 15, 2029. An annual or multi-year subscription doesn't get around this. You still pay for the subscription, but the certificate itself has to be reissued within the limit. DigiCert [says](https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days) its pricing is based on an annual subscription and replacing certificates more often doesn't cost more.
 - **A platform that gets the certificate for you,** such as Azure App Service or Static Web Apps: the platform's CA follows the same industry limits, and the platform handles the renewals (more on that below).
 - **A private PKI,** such as an internal corporate CA: not covered by either change.
 
@@ -35,9 +35,9 @@ Something also has to decide when to run that sequence, and that's where the tro
 
 ## The schedule keeps going after 2027
 
-Neither schedule stops in 2027. Let's Encrypt announced its step to 45 days on 16 February 2028 back in December 2025 ([Let's Encrypt](https://letsencrypt.org/2025/12/02/from-90-to-45)), and the industry's 47-day limit for 2029 was set in the same CA/B Forum vote as the 2026 and 2027 steps ([ballot SC-081v3](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)). Since every step is shorter than the last, replacing one hard-coded number with a smaller hard-coded number only lasts until the next step.
+Neither schedule stops in 2027. Let's Encrypt announced its step to 45 days on February 16, 2028, back in December 2025 ([Let's Encrypt](https://letsencrypt.org/2025/12/02/from-90-to-45)), and the industry's 47-day limit for 2029 was set in the same CA/B Forum vote as the 2026 and 2027 steps ([ballot SC-081v3](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)). Since every step is shorter than the last, replacing one hard-coded number with a smaller hard-coded number only lasts until the next step.
 
-The same schedules also shorten how long an earlier validation can be reused, and the two are easy to confuse. Let's Encrypt cuts its authorization reuse period from 30 days to 10 on 10 February 2027, and to 7 hours in 2028. That only affects you if something relies on a cached authorization, for example a DNS challenge someone completed by hand and expected to cover later renewals. The CA/B Forum's limit on reusing domain validation is a separate rule. It drops to 100 days on 15 March 2027 and to 10 days in 2029.
+The same schedules also shorten how long an earlier validation can be reused, and the two are easy to confuse. Let's Encrypt cuts its authorization reuse period from 30 days to 10 on February 10, 2027, and to 7 hours in 2028. That only affects you if something relies on a cached authorization, for example a DNS challenge someone completed by hand and expected to cover later renewals. The CA/B Forum's limit on reusing domain validation is a separate rule. It drops to 100 days on March 15, 2027, and to 10 days in 2029.
 
 ## What the renewal calendar looks like
 
@@ -50,7 +50,7 @@ Let's Encrypt recommends that clients without ARI (covered below) renew at about
 | 47 | 31 | 16 | about 12 |
 | 45 | 30 | 15 | about 12 |
 
-For example, a 64-day certificate issued on 10 February 2027 expires on 15 April, so it would renew around 25 March. A 100-day certificate issued on 15 March 2027 expires on 23 June and would renew around 21 May.
+For example, a 64-day certificate issued on February 10, 2027, expires on April 15, so it would renew around March 25. A 100-day certificate issued on March 15, 2027, expires on June 23 and would renew around May 21.
 
 The "days left" column matters most, because it's how long you have to notice and fix a renewal that failed. A 90-day certificate renewed at day 60 left you a month. A 64-day certificate renewed at day 43 leaves three weeks, and a 45-day one leaves about two.
 
@@ -158,15 +158,15 @@ The checklist starts with work that doesn't depend on a date, then follows the t
 - Remove pinned renewal intervals.
 - Run the renewal check at least daily.
 - For platform-managed certificates, confirm the DNS records and public access that renewal depends on are still in place.
-- Test against the Let's Encrypt staging environment, which was scheduled to switch to 64-day certificates on 14 October 2026.
+- Test against the Let's Encrypt staging environment, which was scheduled to switch to 64-day certificates on October 14, 2026.
 
-### Before 10 February 2027
+### Before February 10, 2027
 
 - Make sure every Let's Encrypt certificate renews without anyone touching it, including the reload.
 - After each renewal, check the certificate the server is actually serving, not just the file on disk.
 - Alert when a renewal fails and when one is overdue.
 
-### Before 15 March 2027
+### Before March 15, 2027
 
 - Automate paid and commercial certificates, or give each one an owner, a renewal date and a runbook.
 - Confirm that domain validation can be repeated without a person.
