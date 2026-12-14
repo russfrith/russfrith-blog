@@ -172,3 +172,29 @@ Follow-up on the open questions. Written 2026-12-04 before any of these runs. Ob
 - **Prediction:** The difference shrinks to within the spread (regression to the mean); medians differ by less than 3%.
 - **Proven wrong if:** .NET 11 is again higher with non-overlapping IQRs and a median difference of 3% or more.
 - **Result (2026-12-04):** **CONFIRMED.** Ten more runs each: .NET 10 pause time 8.29-9.47% (median about 8.55%), .NET 11 8.26-9.53% (median about 8.72%), ranges overlapping, median difference about 2%. Mean pause 1.56-1.79 vs 1.56-1.80 ms. Collections and rate identical. The earlier 6% gap did not reproduce. Both runtimes paused more than in the main run (7.7% and 8.2%), another sign the machine was in a different state for this follow-up. Evidence: `main/followup/load/`.
+
+---
+
+Second follow-up. Written 2026-12-14, before any of these runs, after the review pass. Output goes to `main/followup2/` (and, in a clean-clone rerun, to the same path in that clone's `results/`).
+
+## H23. Is the 10/11 slowdown specific to decimal? (clean rerun of H20)
+
+- **Question:** H20 was inconclusive because round 1 and round 2 differed by 25-35% on every runtime. With three alternating rounds on AC power and nothing else running, does a loop that sums integer cents show the same 10/11 penalty as the decimal loop?
+- **Method:** BenchmarkDotNet (in-process), `NoHelper` (decimal) and `NoHelperCents` (long cents times int), defaults and `DOTNET_TieredPGO=0`, three rounds, runtimes alternated (ascending, descending, ascending). A round is usable only if, for each runtime, each method's mean differs by less than 10% from the other rounds' means in the same configuration; otherwise it is reported as unusable and that comparison stays inconclusive.
+- **Prediction:** `NoHelper` shows the penalty again (10/11 at least 15% slower than 8/9 with defaults, reversed or gone with PGO off). `NoHelperCents` does not (10/11 within 15% of 8/9 with defaults). The cents loop runs in about 2-3 ns, so a small absolute difference is a large ratio; I am treating anything under 0.5 ns as noise.
+- **Proven wrong if:** `NoHelper` does not show a 15% penalty on 10/11, or `NoHelperCents` is 15% or more slower on 10/11 than on 8/9 with defaults and a difference of at least 0.5 ns.
+
+## H24. Is the workstation pause-share ordering across runtimes real, or session drift?
+
+- **Question:** Under workstation GC at a fixed 2,000,000 orders/s, the main run showed pause share of 9.7% (.NET 8), 8.7% (9), 7.7% (10) and 8.2% (11), and the unlimited run showed 10.1, 9.0, 8.4 and 8.3, with identical collection counts. A later 10-run rerun of 10 and 11 alone drifted up by about 10% against the main run. Does the ordering survive a design in which every runtime sits in every start position equally often?
+- **Method:** 12 rounds. Each round runs all four runtimes once, 30 s each, 4 threads, the same load parameters and container limits as H13 (8 CPUs, 4 GB), with the starting runtime rotated every round so each runtime starts first, second, third and fourth three times. Each run records its start time. On AC power, nothing else running.
+- **Prediction:** The ordering holds. .NET 8's median pause share is at least 15% above .NET 10's, with .NET 8's lowest run above .NET 10's highest; .NET 10 and 11 medians are within 5% of each other; and the median pause share across all four runtimes in the first four rounds differs from the last four by less than the 8-vs-10 gap, so drift cannot explain it.
+- **Proven wrong if:** .NET 8's median is less than 10% above .NET 10's, or its range overlaps .NET 10's completely, or the first-four-versus-last-four drift is at least as large as the 8-vs-10 gap.
+
+## H25. Can this setup read hardware performance counters?
+
+- **Disclosure:** the probe below was run before this entry was written, so this is a recorded observation, not a blind prediction.
+- **Question:** Can the slowdown's cause be examined with hardware counters (branch mispredictions, cache misses, instructions retired)?
+- **Prediction:** No. The Docker VM runs under WSL2, which usually exposes no hardware PMU to its containers, and the Windows shell used here is not elevated, which BenchmarkDotNet's hardware-counter diagnoser needs on Windows.
+- **Proven wrong if:** `/sys/bus/event_source/devices` in the container lists a `cpu` device.
+- **Result (2026-12-14):** **CONFIRMED.** The container lists `breakpoint`, `kprobe`, `msr`, `power`, `software`, `tracepoint` and `uprobe`, and no `cpu` device. `perf_event_paranoid` could not be read. Not attempted on the Windows host (not elevated; Hyper-V-backed WSL2 may also hide the PMU there). Hardware counters therefore stay untested, and the cause of the slowdown stays unexplained.

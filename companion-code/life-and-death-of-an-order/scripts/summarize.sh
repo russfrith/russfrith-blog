@@ -70,4 +70,22 @@ if [ -d "$R/allocs" ]; then
     grep -E '^[A-Za-z]+,(first30|afterWarmup),' "$file" | awk -F, -v f="$(basename "$file" .txt)" '{print f "," $1 "," $2 "," $4}' >> "$out"
   done
 fi
+if [ -d "$R/followup2" ]; then
+  F="$R/followup2"
+  # H23: NoHelper (decimal) vs NoHelperCents, per round
+  out="$S/followup2-bdn.csv"
+  echo "run,method,mean" > "$out"
+  for file in "$F"/bdn-*.txt; do
+    run=$(basename "$file" .txt)
+    grep -E '^\| (NoHelper|NoHelperCents) +\|' "$file" | awk -F'|' -v run="$run" '{
+      gsub(/^ +| +$/, "", $2); gsub(/^ +| +$/, "", $3); print run "," $2 "," $3 }' >> "$out"
+  done
+  # H24: one row per load run, in the order the runs started
+  out="$S/followup2-load.csv"
+  echo "startedAt,runtime,round,pauseTimePercent,pauseMeanMs,collectionsTotal,requestsPerSec" > "$out"
+  for file in "$F"/load/*.txt; do
+    base=$(basename "$file" .txt)
+    echo "$(grep -h '^startedAt: ' "$file" | cut -d' ' -f2),${base%%-*},${base##*-r},$(vals "$file" pauseTimePercent),$(vals "$file" pauseMeanMs),$(vals "$file" collectionsTotal),$(vals "$file" requestsPerSec)"
+  done | sort >> "$out"
+fi
 echo "wrote $S"

@@ -4,7 +4,7 @@
 # STAGES selects a subset, e.g. STAGES="jit allocs". OUT names the results subfolder.
 set -uo pipefail
 
-STAGES=${STAGES:-"env il jit disasm allocs bdn startup promote load handles followup"}
+STAGES=${STAGES:-"env il jit disasm allocs bdn startup promote load handles followup followup2"}
 R=/results/${OUT:-main}
 TFMS=(net8.0 net9.0 net10.0 net11.0)
 mkdir -p "$R"
@@ -196,6 +196,26 @@ if has followup; then
   for round in $(seq 1 10); do
     if (( round % 2 == 1 )); then seq="net10.0 net11.0"; else seq="net11.0 net10.0"; fi
     for f in $seq; do lab $f load 30 4 200000 10 2000000 > "$F/load/$f-workstation-r$round.txt"; done
+  done
+fi
+
+if has followup2; then
+  # Second follow-up (results/hypotheses.md H23-H24), added after the review pass.
+  log "followup2"
+  F="$R/followup2"; mkdir -p "$F/load"
+  # H23: is the 10/11 slowdown specific to decimal? Three alternating rounds, defaults and PGO off.
+  FSUB=('*.NoHelper' '*.NoHelperCents')
+  for round in 1 2 3; do for f in $(order $round); do
+    dotnet "$W/artifacts/bin/Bench/release_$f/Bench.dll" --filter "${FSUB[@]}" --artifacts "$F/bdn-$f-default-r$round" > "$F/bdn-$f-default-r$round.txt" 2>&1
+    DOTNET_TieredPGO=0 dotnet "$W/artifacts/bin/Bench/release_$f/Bench.dll" --filter "${FSUB[@]}" --artifacts "$F/bdn-$f-pgo0-r$round" > "$F/bdn-$f-pgo0-r$round.txt" 2>&1
+  done; done
+  # H24: workstation pause share, all four runtimes, 12 rounds, start position rotated each round
+  for round in $(seq 1 12); do
+    rot=$(( (round - 1) % 4 ))
+    seq=("${TFMS[@]:$rot}" "${TFMS[@]:0:$rot}")
+    for f in "${seq[@]}"; do
+      { echo "startedAt: $(date -u +%FT%TZ)"; lab $f load 30 4 200000 10 2000000; } > "$F/load/$f-workstation-r$round.txt"
+    done
   done
 fi
 

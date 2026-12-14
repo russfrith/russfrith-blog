@@ -22,7 +22,7 @@ bash scripts/summarize.sh results/main
 bash scripts/summarize.sh results/unlimited
 ```
 
-To run a subset, set `STAGES` (any of `env il jit disasm allocs bdn startup promote load handles`) and `OUT`:
+To run a subset, set `STAGES` (any of `env il jit disasm allocs bdn startup promote load handles followup followup2`) and `OUT`:
 
 ```bash
 docker build -t life-and-death-of-an-order .
