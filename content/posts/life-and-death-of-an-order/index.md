@@ -12,7 +12,7 @@ tags: ["dotnet", "csharp"]
 categories: ["programming"]
 ---
 
-An order comes in with three lines: three widgets, one gadget, two cables. Something has to add up the lines, take 5 percent off orders over $100, add sales tax for the customer's state, and hand back a quote. In most of the code I have written, that is a method nobody looks at twice. It compiles, it passes its tests, and it disappears into the request pipeline.
+An order comes in with three lines: three widgets, one gadget, two cables. Something has to add up the lines, take 5 percent off orders of $100 or more, add sales tax for the customer's state, and hand back a quote. In most of the code I have written, that is a method nobody looks at twice. It compiles, it passes its tests, and it disappears into the request pipeline.
 
 I wanted to look at it more than twice. Specifically, I wanted to follow that one method, and the objects it creates, from C# to IL, through the JIT, onto (or not onto) the heap, and into the garbage collector, and to see whether that life story differs between .NET 8, 9, 10 and 11. .NET 8 and 9 reached end of support on November 10, 2026,[[1](#references)] so many teams are moving from one of them to 10 or 11 right now, and "what does the runtime actually do with my code" is a fair question to ask before and after.
 
