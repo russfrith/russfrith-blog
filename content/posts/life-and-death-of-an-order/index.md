@@ -39,7 +39,11 @@ public static PriceQuote Price(Order order)
 }
 ```
 
-`Order` holds a region and a `List<OrderLine>`, and `PriceQuote` is a small class with three `decimal` properties. `TaxRate` is a `switch` on the region string. In a real app this would more likely be a service behind an interface, registered with the DI container; I kept it a static method so interface dispatch isn't one more variable.
+`Order` holds a region and a `List<OrderLine>`, and `PriceQuote` is a small class with three `decimal` properties. `TaxRate` is a `switch` on the region string.
+
+{{< aside >}}
+**This is sample code, not how I'd write it for production.** The method is shaped to give the runtime something to do: a loop, `decimal` arithmetic, a branch, and one object that has to outlive the call. A production version would likely sit behind an interface registered with the DI container, take the discount threshold, rate and tax rules from configuration or a service, validate its input, and state a rounding rule on purpose (`Math.Round` defaults to banker's rounding, which many tax rules don't want). It might also return a record. I kept it static and self-contained so interface dispatch isn't one more variable. A real version would change the numbers below, though probably not the story.
+{{< /aside >}}
 
 I built the same source with the .NET 11 SDK (11.0.100), with `LangVersion` fixed at 12 so every target compiles the same language, for `net8.0` through `net11.0`. Each build ran on its own runtime: 8.0.34, 9.0.23, 10.0.15 and 11.0.0. Everything ran in one Docker image with all four runtimes installed side by side, because the official runtime images for those four versions sit on three different Linux distributions, and I did not want the operating system to be a fifth variable.
 
