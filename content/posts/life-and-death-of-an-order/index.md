@@ -14,9 +14,11 @@ categories: ["programming"]
 
 An order comes in with three lines: three widgets, one gadget, two cables. Something has to add up the lines, take 5 percent off orders over $100, add sales tax for the customer's state, and hand back a quote. In most of the code I have written, that is a method nobody looks at twice. It compiles, it passes its tests, and it disappears into the request pipeline.
 
-I wanted to look at it more than twice. Specifically, I wanted to follow that one method, and the objects it creates, from C# to IL, through the JIT, onto (or not onto) the heap, and into the garbage collector, and to see how that life story differs between .NET 8, 9, 10 and 11. .NET 8 and 9 reached end of support on November 10, 2026,[[1](#references)] so many teams are moving from one of them to 10 or 11 right now, and "what does the runtime actually do with my code" is a fair question to ask before and after.
+I wanted to look at it more than twice. Specifically, I wanted to follow that one method, and the objects it creates, from C# to IL, through the JIT, onto (or not onto) the heap, and into the garbage collector, and to see whether that life story differs between .NET 8, 9, 10 and 11. .NET 8 and 9 reached end of support on November 10, 2026,[[1](#references)] so many teams are moving from one of them to 10 or 11 right now, and "what does the runtime actually do with my code" is a fair question to ask before and after.
 
 This is one small, decimal-heavy method on one laptop, so treat it as a case study, not a benchmark of .NET. Every behavior I describe comes from an experiment in the [companion code](#companion-code), and where I am inferring rather than observing, I say so. Along the way it meets the JIT's tiers, profile-guided optimization, the stack and the heap, and the garbage collector's generations, and I'll explain each one when the order gets there.
+
+The short answer to the version question is that the story is mostly the same on all four. It differs in a few specific places, and [one section near the end](#where-the-versions-differ) collects them, with how sure I am about each.
 
 ## The order
 
@@ -57,7 +59,7 @@ IL is not something a CPU can run, so the first time anything calls `Price`, the
 69: JIT compiled OrderLife.Pricing:Price(OrderLife.Order) [Tier1 with Synthesized PGO, IL size=171, code size=2620]
 ```
 
-Tier0 is the quick, barely optimized first pass. "Instrumented" means the code also counts what happens as it runs (which branches are taken, which types show up) so the JIT can use that profile later. That is dynamic profile-guided optimization (PGO), on by default since .NET 8.[[3](#references)] Tier1 is the optimized version that replaces it once the method has proven it is worth the effort. The "Synthesized PGO" label on the last line comes back later in this story. Every runtime showed the same shape: instrumented Tier0, then Tier1. I don't know why the instrumented Tier0 version shows up twice with identical sizes, and nothing I captured explains it.
+Tier0 is the quick, barely optimized first pass. "Instrumented" means the code also counts what happens as it runs (which branches are taken, which types show up) so the JIT can use that profile later. That is dynamic profile-guided optimization (PGO), on by default since .NET 8.[[3](#references)] Tier1 is the optimized version that replaces it once the method has proven it is worth the effort. The "Synthesized PGO" label on the last line comes back later in this story. Every runtime showed the same shape: instrumented Tier0, then Tier1. The instrumented Tier0 version shows up twice with identical sizes. My reading of the JIT source and the OSR design document (more on OSR below) is that this comes from on-stack replacement support for methods with loops, but I inferred that and did not confirm it with an experiment.
 
 One detail contradicted the documentation. Microsoft Learn's compilation settings page says quick JIT is not used for methods that contain loops unless you turn it on.[[4](#references)] `Price` has a loop, and it was compiled at Tier0 on all four runtimes. When I set `DOTNET_TC_QuickJitForLoops=0` explicitly, the summary changed to "Tier-0 switched to FullOpts" and the method was never recompiled. So on these versions, quick JIT for loops is on by default.
 
@@ -86,7 +88,7 @@ Two things stand out. The profile is worth about a third of the method's cost on
 
 Here is what I observed in the generated code. The differences I could see are inlining decisions, where the JIT copies a called method's body into the caller instead of calling it. On 8 and 9, the Tier1 summary says "with Dynamic PGO", the code calls the runtime's decimal multiply routine (`DecCalc.VarDecMul`) and inlines `TaxRate`. On 10 and 11, it says "with Synthesized PGO", the decimal multiply is inlined into the method, `TaxRate` is not, and the code is two to three times larger. With PGO off, all four produce similar, smaller code.
 
-What I can't tell you is why. "Synthesized" suggests the JIT built an estimated profile instead of using the counts its own instrumented code collected, and the 10/11 code is slower than the 8/9 code, but I didn't establish why the profile differs or which change made the inlined version slower. This is one decimal-heavy method; I would not generalize it to ".NET 10 is slower". I would generalize it to "measure your hot paths when you upgrade".
+What I can't tell you is why. As I read the JIT source, "Synthesized" on .NET 11 is largely bookkeeping. When inlining leaves the collected profile inconsistent, the JIT repairs it and relabels it, and I did not find that relabeling in the 8.0 source. So the label does not mean the collected counts were thrown away, and it doesn't explain the slowdown. The 10/11 code is slower than the 8/9 code, but I didn't establish which change made the inlined version slower. This is one decimal-heavy method; I would not generalize it to ".NET 10 is slower". I would generalize it to "measure your hot paths when you upgrade".
 
 <!-- AUTHOR-TODO: what surprised me -->
 
@@ -127,7 +129,7 @@ The disassembly agrees with every one of those numbers. Where a variant allocate
 Two results I did not expect:
 
 - **The stack allocation depends on PGO.** With `DOTNET_TieredPGO=0` or `DOTNET_TieredCompilation=0`, the Local and interface variants allocate 40 B on 9, 10 and 11, just like .NET 8. And at Tier0, before any optimization, every variant allocates on every runtime. So the helper starts life on the heap and moves to the stack only once the method is hot and has a profile.
-- **The `foreach` box survives on 10 and 11.** The release notes for .NET 10 and Toub's .NET 11 post both describe escape analysis for enumerators,[[6](#references)][[7](#references)] and the .NET 11 code does guess that the `IEnumerable<T>` is a `List<T>` and inlines its enumerator. It still allocates the boxed enumerator on the heap. I haven't tested why.
+- **The `foreach` box survives on 10 and 11.** The release notes for .NET 10 and Toub's .NET 11 post both describe escape analysis for enumerators,[[6](#references)][[7](#references)] and the .NET 11 code does guess that the `IEnumerable<T>` is a `List<T>` and inlines its enumerator. It still allocates the boxed enumerator on the heap. Passing an array typed as `IEnumerable<T>` did the same, so it isn't specific to `List<T>`. My guess is that escape analysis doesn't apply when the enumerable arrives as a method parameter, and that the example in Toub's post differs in some way (a read-only field, perhaps), but I didn't test either idea.
 
 Allocation is also where this method's speed went, at least partly. The Local variant dropped from 35 ns on .NET 8 to 26 ns on 10 and 11 once the helper moved to the stack, and the capturing lambda from 52 to 54 ns on .NET 8 to about 39 ns on .NET 10.
 
@@ -162,13 +164,27 @@ So DATAS roughly halves server GC's memory here and roughly doubles its pause ti
 
 Stephen Toub's .NET 11 performance post describes several GC-related changes: cheaper write barriers and array store checks, Arm64 sorting work in compacting collections, and dependent handles that are now aged so young collections can skip old ones.[[7](#references)] Our order has no dependent handles and runs on x64.
 
-Mostly, it didn't notice. Server GC numbers for 10 and 11 overlapped. Under workstation GC, .NET 11 paused slightly more, 8.2 percent of wall time against 7.7 percent, with the same number of collections. That difference was outside the spread of five runs, but it is small, and nothing I captured ties it to any of the described changes.
+Mostly, it didn't notice. Server GC numbers for 10 and 11 overlapped. Under workstation GC, a small difference in pause time between .NET 11 and the others showed up in one set of runs and did not reproduce in the next, so I'm not claiming one.
 
 {{< aside >}}
 **A specialized case: dependent handles.** `ConditionalWeakTable` attaches data to an object without keeping it alive, and it does that with dependent handles. Following the shape of Toub's benchmark, I filled a table with entries whose keys were already in gen2 and timed an induced gen0 collection. With 1,000,000 entries, it took a median of 10.9 ms on .NET 10 and 172 microseconds on .NET 11, about 63 times faster (8 and 9 were close to 10). With no entries it took 13 to 17 microseconds everywhere. If your app uses `ConditionalWeakTable` heavily, this one is worth measuring. If it doesn't, our order suggests you won't see it.
 {{< /aside >}}
 
+## Where the versions differ
+
+Most of the order's life was the same on all four versions. The IL is identical, objects are promoted from gen0 to gen1 to gen2 the same way, and the ReadyToRun and startup comparisons were within noise. Here is where I did see differences, grouped by how much weight I'd put on them.
+
+- **Exact and repeatable.** A local helper object is stack-allocated from .NET 9 (40 B to 0 B), but only with PGO on. A capturing lambda's delegate is stack-allocated from .NET 10 (96 B to 32 B). The byte counts were identical in fresh processes and BenchmarkDotNet, and the disassembly agrees.
+- **Outside the noise, but a changed default.** Server GC used about half the memory on 9 and later, and paused about twice as long. That comes from DATAS being on by default, and flipping the setting moved .NET 8 and the later versions in either direction.
+- **Outside the noise, but specialized.** Gen0 collections with a million old dependent handles were about 63 times faster on .NET 11.
+- **Outside the noise, but unexplained.** `Price` was about a third slower on 10 and 11 with default settings, and slightly faster with PGO off. I don't know why, and my follow-up to check whether it is specific to `decimal` was too noisy to call.
+- **Too noisy to rank.** First-call and launch-time differences between versions.
+
+Read together, settings mattered more than versions here. PGO decided whether the helper lived on the stack and most of `Price`'s speed. DATAS decided the memory and pause trade-off. Tiering and OSR decided how the first call behaved. The version mostly changed what those settings could do, or which default you got. That is one method on one laptop, so I'd treat it as a way to frame the upgrade question. Instead of asking whether .NET 11 is faster, ask which defaults changed and whether your hot path noticed.
+
 ## The whole life, side by side
+
+The same numbers in one place. The first-call and `Price` rows carry the caveats above.
 
 | | .NET 8 | .NET 9 | .NET 10 | .NET 11 |
 |---|---|---|---|---|
@@ -186,7 +202,7 @@ DATAS is off by default on .NET 8, so its "on" figure is with `DOTNET_GCDynamicA
 
 ## Limits of this test
 
-- One method, heavy on `decimal`. A method dominated by I/O, strings or spans could tell a different story, especially about the 10/11 slowdown.
+- One method, heavy on `decimal`. A method dominated by I/O, strings or spans could tell a different story, especially about the 10/11 slowdown. A follow-up comparing `decimal` and integer-cents versions of the loop was too noisy (the two BenchmarkDotNet rounds differed by 25 to 35 percent), so I can't say whether the slowdown is specific to `decimal`.
 - One laptop (Intel i7-13700H, Windows 11) running Linux containers under WSL2, so I can't control which physical cores or clock speeds the work got.
 - The nanosecond figures come from two BenchmarkDotNet rounds per runtime, most within 2 percent of each other. One outlier differed by 19 percent, so I don't rank differences smaller than that.
 - Startup numbers are noisy (25 to 50 percent spread) even with 30 runs, and include process launch and runtime host startup.
