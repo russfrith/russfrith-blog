@@ -71,7 +71,7 @@ How long does that first call take? I launched fresh processes 30 times per conf
 
 With tiered compilation turned off (`DOTNET_TieredCompilation=0`), the JIT compiles `Price` once, fully optimized, and the first call took 1.1 to 1.2 milliseconds, roughly three times the default. That is the trade tiering exists to make.
 
-Whole-process startup was much noisier. From launch to the first quote, Native AOT had medians of 12 to 23 milliseconds against 30 to 69 milliseconds for the JIT, but the spread between runs was 25 to 50 percent of the median, and ReadyToRun was indistinguishable from the JIT at that resolution. One clear result: turning off the framework's own precompiled code with `DOTNET_ReadyToRun=0` made the JIT compile about 1,000 methods instead of about 115, and launch took 1.4 to 1.9 times as long.
+Whole-process startup was much noisier. From launch to the first quote, Native AOT had medians of 12 to 23 milliseconds against 30 to 69 milliseconds for the JIT, but the spread between runs was 25 to 50 percent of the median, and ReadyToRun was indistinguishable from the JIT at that resolution. One clear result: turning off the framework's own precompiled code with `DOTNET_ReadyToRun=0` made the JIT compile 937 to 1,020 methods instead of 110 to 125, and launch took 1.4 to 1.9 times as long.
 
 ## Growing up: Tier1 and the profile
 
@@ -86,7 +86,7 @@ With default settings, `Price` settled into its Tier1 speed about 300 millisecon
 
 Two things stand out. The profile is worth about a third of the method's cost on .NET 8 and 9. And this method is about a third slower on .NET 10 and 11 than on 8 and 9 with default settings, while it is slightly faster on 10 and 11 when PGO is off. The same pattern showed up in a stripped-down loop with no tax, discount or allocation (19 to 20 ns on 8 and 9, 26 to 27 ns on 10 and 11), and in a separate fresh-process harness. Two rounds of BenchmarkDotNet agreed within 2 percent for `Price`.
 
-Here is what I observed in the generated code. The differences I could see are inlining decisions, where the JIT copies a called method's body into the caller instead of calling it. On 8 and 9, the Tier1 summary says "with Dynamic PGO", the code calls the runtime's decimal multiply routine (`DecCalc.VarDecMul`) and inlines `TaxRate`. On 10 and 11, it says "with Synthesized PGO", the decimal multiply is inlined into the method, `TaxRate` is not, and the code is two to three times larger. With PGO off, all four produce similar, smaller code.
+Here is what I observed in the generated code. The differences I could see are inlining decisions, where the JIT copies a called method's body into the caller instead of calling it. On 8 and 9, the Tier1 summary says "with Dynamic PGO", the code calls the runtime's decimal multiply routine (`DecCalc.VarDecMul`) and inlines `TaxRate`. On 10 and 11, it says "with Synthesized PGO", the decimal multiply inside the loop is inlined (two calls to `VarDecMul` remain instead of three), `TaxRate` is a call instead of being inlined, and the code is 1.4 times (.NET 10) to 2.3 times (.NET 11) larger. With PGO off, all four produce similar, smaller code.
 
 What I can't tell you is why. As I read the JIT source, "Synthesized" on .NET 11 is largely bookkeeping. When inlining leaves the collected profile inconsistent, the JIT repairs it and relabels it, and I did not find that relabeling in the 8.0 source. So the label does not mean the collected counts were thrown away, and it doesn't explain the slowdown. The 10/11 code is slower than the 8/9 code, but I didn't establish which change made the inlined version slower. This is one decimal-heavy method; I would not generalize it to ".NET 10 is slower". I would generalize it to "measure your hot paths when you upgrade".
 
@@ -128,8 +128,8 @@ The disassembly agrees with every one of those numbers. Where a variant allocate
 
 Two results I did not expect:
 
-- **The stack allocation depends on PGO.** With `DOTNET_TieredPGO=0` or `DOTNET_TieredCompilation=0`, the Local and interface variants allocate 40 B on 9, 10 and 11, just like .NET 8. And at Tier0, before any optimization, every variant allocates on every runtime. So the helper starts life on the heap and moves to the stack only once the method is hot and has a profile.
-- **The `foreach` box survives on 10 and 11.** The release notes for .NET 10 and Toub's .NET 11 post both describe escape analysis for enumerators,[[6](#references)][[7](#references)] and the .NET 11 code does guess that the `IEnumerable<T>` is a `List<T>` and inlines its enumerator. It still allocates the boxed enumerator on the heap. Passing an array typed as `IEnumerable<T>` did the same, so it isn't specific to `List<T>`. My guess is that escape analysis doesn't apply when the enumerable arrives as a method parameter, and that the example in Toub's post differs in some way (a read-only field, perhaps), but I didn't test either idea.
+- **The stack allocation depends on PGO.** With `DOTNET_TieredPGO=0` or `DOTNET_TieredCompilation=0`, the Local and interface variants allocate 40 B on 9, 10 and 11, just like .NET 8. And at Tier0, before any optimization, every variant that creates an object allocates it on every runtime. So the helper starts life on the heap and moves to the stack only once the method is hot and has a profile.
+- **The `foreach` box survives on 10 and 11.** The release notes for .NET 10 and Toub's .NET 11 post both describe escape analysis for enumerators,[[6](#references)][[7](#references)] and on all four runtimes the Tier1 code guesses that the `IEnumerable<T>` is a `List<T>` and inlines its enumerator (the inlined version check shows up in the disassembly). It still allocates the boxed enumerator on the heap. Passing an array typed as `IEnumerable<T>` did the same, so it isn't specific to `List<T>`. The example in Toub's post iterates a readonly instance field, while mine receives the collection as a method parameter. My guess is that this difference matters, but I didn't test it.
 
 Allocation is also where this method's speed went, at least partly. The Local variant dropped from 35 ns on .NET 8 to 26 ns on 10 and 11 once the helper moved to the stack, and the capturing lambda from 52 to 54 ns on .NET 8 to about 39 ns on .NET 10.
 
@@ -144,7 +144,7 @@ after collection #1 (gen1 count=0, gen2 count=0): retainedGen=1 droppedAlive=Fal
 after collection #1537 (gen1 count=1, gen2 count=0): retainedGen=2 droppedAlive=False ordersPriced=60260640
 ```
 
-That is .NET 11 with workstation GC, and the other runtimes looked the same. Workstation GC, the default for a standalone app like this one, collects on the thread that triggered the collection. Server GC gives each logical CPU its own heap and a dedicated GC thread, and collects those heaps at the same time.[[11](#references)] The dropped quote was gone after the first gen0 collection. The kept one moved to gen1 at that same collection, and then waited. Because nothing else in this loop survives, the GC had no reason to collect gen1, and the first gen1 collection came after 970 to 1,537 gen0 collections, depending on the runtime. With .NET 8's server GC, there was no gen1 collection at all in 500 million orders, so the kept quote never reached gen2 on its own. Calling `GC.Collect` for each generation moved it 0, 1, 2 on every runtime.
+That is .NET 11 with workstation GC, and the other runtimes looked the same. Workstation GC, the default for a standalone app like this one, collects on the thread that triggered the collection. Server GC gives each logical CPU its own heap and a dedicated GC thread, and collects those heaps at the same time.[[11](#references)] The dropped quote was gone after the first gen0 collection. The kept one moved to gen1 at that same collection, and then waited. Because nothing else in this loop survives, the GC had no reason to collect gen1, and the first gen1 collection under workstation GC came after 970 to 1,537 gen0 collections, depending on the runtime. With .NET 8's server GC, there was no gen1 collection at all in 500 million orders, so the kept quote never reached gen2 on its own. Calling `GC.Collect` for each generation moved it 0, 1, 2 on every runtime.
 
 ## Death, and who cleans up
 
@@ -162,9 +162,9 @@ So DATAS roughly halves server GC's memory here and roughly doubles its pause ti
 
 ## What changed in .NET 11, and whether our order noticed
 
-Stephen Toub's .NET 11 performance post describes several GC-related changes: cheaper write barriers and array store checks, Arm64 sorting work in compacting collections, and dependent handles that are now aged so young collections can skip old ones.[[7](#references)] Our order has no dependent handles and runs on x64.
+Stephen Toub's .NET 11 performance post describes several GC-related changes: fewer array covariance checks and better write-barrier use on stores, Arm64 sorting work in compacting collections, and dependent handles that are now aged so young collections can skip old ones.[[7](#references)] Our order has no dependent handles and runs on x64.
 
-Mostly, it didn't notice. Server GC numbers for 10 and 11 overlapped. Under workstation GC, a small difference in pause time between .NET 11 and the others showed up in one set of runs and did not reproduce in the next, so I'm not claiming one.
+Mostly, it didn't notice. Server GC numbers for 10 and 11 overlapped. Under workstation GC, .NET 11 paused slightly more than .NET 10 in the first set of runs (8.2 percent of wall time against 7.7), but ten more runs each put them within the spread of each other, so I'm not claiming a difference.
 
 {{< aside >}}
 **A specialized case: dependent handles.** `ConditionalWeakTable` attaches data to an object without keeping it alive, and it does that with dependent handles. Following the shape of Toub's benchmark, I filled a table with entries whose keys were already in gen2 and timed an induced gen0 collection. With 1,000,000 entries, it took a median of 10.9 ms on .NET 10 and 172 microseconds on .NET 11, about 63 times faster (8 and 9 were close to 10). With no entries it took 13 to 17 microseconds everywhere. If your app uses `ConditionalWeakTable` heavily, this one is worth measuring. If it doesn't, our order suggests you won't see it.
@@ -177,7 +177,8 @@ Most of the order's life was the same on all four versions. The IL is identical,
 - **Exact and repeatable.** A local helper object is stack-allocated from .NET 9 (40 B to 0 B), but only with PGO on. A capturing lambda's delegate is stack-allocated from .NET 10 (96 B to 32 B). The byte counts were identical in fresh processes and BenchmarkDotNet, and the disassembly agrees.
 - **Outside the noise, but a changed default.** Server GC used about half the memory on 9 and later, and paused about twice as long. That comes from DATAS being on by default, and flipping the setting moved .NET 8 and the later versions in either direction.
 - **Outside the noise, but specialized.** Gen0 collections with a million old dependent handles were about 63 times faster on .NET 11.
-- **Outside the noise, but unexplained.** `Price` was about a third slower on 10 and 11 with default settings, and slightly faster with PGO off. I don't know why, and my follow-up to check whether it is specific to `decimal` was too noisy to call.
+- **Outside the noise, but unexplained.** `Price` was about a third slower on 10 and 11 with default settings, and slightly faster than 8 and 9 with PGO off (79 against 83 ns). I don't know why, and my follow-up to check whether it is specific to `decimal` was too noisy to call.
+- **Repeated, but unexplained and modest.** Under workstation GC, with identical collection counts, .NET 8 spent about 10 percent of wall time paused, .NET 9 about 9 and .NET 10 and 11 about 8. The order held in both the limited and the unlimited container. A later rerun showed the same configuration drifting by about 10 percent between sessions, so I'd treat the gap between 8 and 10/11 as likely real and not much more than that. I didn't investigate the cause.
 - **Too noisy to rank.** First-call and launch-time differences between versions.
 
 Read together, settings mattered more than versions here. PGO decided whether the helper lived on the stack and most of `Price`'s speed. DATAS decided the memory and pause trade-off. Tiering and OSR decided how the first call behaved. The version mostly changed what those settings could do, or which default you got. That is one method on one laptop, so I'd treat it as a way to frame the upgrade question. Instead of asking whether .NET 11 is faster, ask which defaults changed and whether your hot path noticed.
@@ -220,11 +221,11 @@ DATAS is off by default on .NET 8, so its "on" figure is with `DOTNET_GCDynamicA
 
 ## Companion code
 
-The [companion code](https://github.com/russfrith/russfrith-blog/tree/master/companion-code/life-and-death-of-an-order) runs every experiment with `docker compose up --build` and writes the raw output, the predictions I wrote before each experiment, and their results to `results/`. <!-- TODO: confirm the companion code link resolves once it's pushed -->
+The [companion code](https://github.com/russfrith/russfrith-blog/tree/master/companion-code/life-and-death-of-an-order) runs every experiment with `docker compose up --build` and writes the raw output, the predictions I wrote before each experiment, and their results to `results/`. One set, the allocation predictions, was written after a pilot run had already shown the byte counts, and `hypotheses.md` marks it as not blind. <!-- TODO: confirm the companion code link resolves once it's pushed -->
 
 ## References
 
-1. Microsoft. [.NET and .NET Core Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core), _dotnet.microsoft.com_, November 10, 2026.
+1. Microsoft. [.NET and .NET Core Support Policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core), _dotnet.microsoft.com_, last updated December 8, 2026.
 2. .NET runtime team. [Viewing JIT disassembly and dumps](https://github.com/dotnet/runtime/blob/main/docs/design/coreclr/jit/viewing-jit-dumps.md), _dotnet/runtime on GitHub_, 2026.
 3. Microsoft. [What's new in .NET 8 runtime](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-8/runtime), _Microsoft Learn_, 2026.
 4. Microsoft. [Compilation config settings](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/compilation), _Microsoft Learn_, 2026.
