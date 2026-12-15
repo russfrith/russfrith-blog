@@ -73,7 +73,7 @@ How long does that first call take? I launched fresh processes 30 times per conf
 
 With tiered compilation turned off (`DOTNET_TieredCompilation=0`), the JIT compiles `Price` once, fully optimized, and the first call took 1.1 to 1.2 milliseconds, roughly three times the default. That is the trade tiering exists to make.
 
-Whole-process startup was much noisier. From launch to the first quote, Native AOT had medians of 12 to 23 milliseconds against 30 to 69 milliseconds for the JIT, but the spread between runs was 25 to 50 percent of the median, and ReadyToRun was indistinguishable from the JIT at that resolution. One version difference did stand out from the noise. With the JIT, launch to first quote took a median of 69 milliseconds on .NET 8 against 30 to 37 on 9, 10 and 11, and the interquartile ranges did not overlap. One clear result: turning off the framework's own precompiled code with `DOTNET_ReadyToRun=0` made the JIT compile 937 to 1,020 methods instead of 110 to 125, and launch took 1.4 to 1.9 times as long.
+Whole-process startup was much noisier. From launch to the first quote, Native AOT had medians of 12 to 23 milliseconds against 30 to 69 milliseconds for the JIT, but the spread between runs was 25 to 50 percent of the median, and ReadyToRun was indistinguishable from the JIT at that resolution. One version difference did stand out from the noise. With the JIT, launch to first quote took a median of 69 milliseconds on .NET 8 against 30 to 37 on 9, 10 and 11, and the interquartile ranges did not overlap. One result was clear. Turning off the framework's own precompiled code with `DOTNET_ReadyToRun=0` made the JIT compile 937 to 1,020 methods instead of 110 to 125, and launch took 1.4 to 1.9 times as long.
 
 ## Growing up: Tier1 and the profile
 
@@ -131,7 +131,7 @@ The disassembly agrees with every one of those numbers. Where a variant allocate
 Two results I did not expect:
 
 - **The stack allocation depends on PGO.** With `DOTNET_TieredPGO=0` or `DOTNET_TieredCompilation=0`, the Local and interface variants allocate 40 B on 9, 10 and 11, just like .NET 8. And at Tier0, before any optimization, every variant that creates an object allocates it on every runtime. So the helper starts life on the heap and moves to the stack only once the method is hot and has a profile.
-- **The `foreach` box survives on 10 and 11.** The release notes for .NET 10 and Toub's .NET 11 post both describe escape analysis for enumerators,[[6](#references)][[7](#references)] and on all four runtimes the Tier1 code guesses that the `IEnumerable<T>` is a `List<T>` and inlines its enumerator (the inlined version check shows up in the disassembly). It still allocates the boxed enumerator on the heap. Passing an array typed as `IEnumerable<T>` did the same, so it isn't specific to `List<T>`. The example in Toub's post iterates a readonly instance field, while mine receives the collection as a method parameter. My guess is that this difference matters, but I didn't test it.
+- **The `foreach` box survives on 10 and 11.** The release notes for .NET 10 and Stephen Toub's .NET 11 post both describe escape analysis for enumerators,[[6](#references)][[7](#references)] and on all four runtimes the Tier1 code guesses that the `IEnumerable<T>` is a `List<T>` and inlines its enumerator (the inlined version check shows up in the disassembly). It still allocates the boxed enumerator on the heap. Passing an array typed as `IEnumerable<T>` did the same, so it isn't specific to `List<T>`. The example in Toub's post iterates a readonly instance field, while mine receives the collection as a method parameter. My guess is that this difference matters, but I didn't test it.
 
 Allocation shows up in the timings too, but it is hard to separate from the slowdown above. On .NET 8 the Local variant (35 ns) cost about 15 ns more than the same loop with no helper (19 to 20 ns). On .NET 9, with the helper on the stack, it was 32 ns against 20. On 10 and 11 it matched the no-helper loop at about 26 ns, but that loop is itself about 6 ns slower than on 8 and 9.
 
@@ -146,13 +146,13 @@ after collection #1 (gen1 count=0, gen2 count=0): retainedGen=1 droppedAlive=Fal
 after collection #1537 (gen1 count=1, gen2 count=0): retainedGen=2 droppedAlive=False ordersPriced=60260640
 ```
 
-That is .NET 11 with workstation GC, and the other runtimes looked the same. Workstation GC, the default for a standalone app like this one, collects on the thread that triggered the collection. Server GC gives each logical CPU its own heap and a dedicated GC thread, and collects those heaps at the same time.[[11](#references)] The dropped quote was gone after the first gen0 collection. The kept one moved to gen1 at that same collection, and then waited. Because nothing else in this loop survives, the GC had no reason to collect gen1, and the first gen1 collection under workstation GC came after 970 to 1,537 gen0 collections, depending on the runtime. With .NET 8's server GC, there was no gen1 collection at all in 500 million orders, so the kept quote never reached gen2 on its own. Calling `GC.Collect` for each generation moved it 0, 1, 2 on every runtime.
+That is .NET 11 with workstation GC, and the other runtimes looked the same. Workstation GC, the default for a standalone app like this one, collects on the thread that triggered the collection. Server GC gives each logical CPU its own heap and a dedicated GC thread, and collects those heaps at the same time.[[9](#references)] The dropped quote was gone after the first gen0 collection. The kept one moved to gen1 at that same collection, and then waited. Because nothing else in this loop survives, the GC had no reason to collect gen1, and the first gen1 collection under workstation GC came after 970 to 1,537 gen0 collections, depending on the runtime. With .NET 8's server GC, there was no gen1 collection at all in 500 million orders, so the kept quote never reached gen2 on its own. Calling `GC.Collect` for each generation moved it 0, 1, 2 on every runtime.
 
 ## Death, and who cleans up
 
 A single quote dying is cheap. What matters in a service is the steady churn of millions of them. I ran a fixed load of 2,000,000 orders per second on four threads for 30 seconds, building a new `Order` for each request, pricing it, and keeping every tenth quote in a 200,000-slot cache of recent quotes, so a kept quote lives about one second and then becomes old garbage. The container had 8 CPUs and 4 GB. Each configuration ran five times, alternating runtimes, and every run hit its target rate within 0.1 percent.
 
-I read the effective settings from inside each process rather than trusting the environment variables. `GCSettings.IsServerGC` and `GC.GetConfigurationVariables()` confirmed which GC was running and whether dynamic adaptation to application sizes (DATAS) was on. DATAS is the server GC mode that adjusts the number of heaps to the application, introduced as opt-in in .NET 8 and on by default since .NET 9.[[9](#references)][[10](#references)]
+I read the effective settings from inside each process rather than trusting the environment variables. `GCSettings.IsServerGC` and `GC.GetConfigurationVariables()` confirmed which GC was running and whether dynamic adaptation to application sizes (DATAS) was on. DATAS is the server GC mode that adjusts the number of heaps to the application, introduced as opt-in in .NET 8 and on by default since .NET 9.[[10](#references)][[11](#references)]
 
 - **Workstation GC** (the console app default): about 1,590 collections in 30 seconds, 7.7 to 9.7 percent of wall time paused (highest on .NET 8, lowest on 10, more on that below), and a peak working set of 70 to 79 MB on every runtime.
 - **Server GC on .NET 8** (no DATAS): about 154 collections, 5 percent paused, and 201 MB.
@@ -164,7 +164,7 @@ So DATAS roughly halves server GC's memory here and roughly doubles its pause ti
 
 ## What changed in .NET 11, and whether our order noticed
 
-Stephen Toub's .NET 11 performance post describes several GC-related changes: fewer array covariance checks and better write-barrier use on stores, Arm64 sorting work in compacting collections, and dependent handles that are now aged so young collections can skip old ones.[[7](#references)] Our order has no dependent handles and runs on x64.
+Toub's .NET 11 performance post describes several GC-related changes: fewer array covariance checks and better write-barrier use on stores, Arm64 sorting work in compacting collections, and dependent handles that are now aged so young collections can skip old ones.[[7](#references)] Our order has no dependent handles and runs on x64.
 
 Mostly, it didn't notice. Server GC numbers for 10 and 11 overlapped. Under workstation GC, .NET 11 paused slightly more than .NET 10 in the first set of runs (8.2 percent of wall time against 7.7), but ten more runs each put them within the spread of each other, so I'm not claiming a difference.
 
@@ -209,7 +209,7 @@ DATAS is off by default on .NET 8, so its "on" figure is with `DOTNET_GCDynamicA
 
 - One method, heavy on `decimal`. A method dominated by I/O, strings or spans could tell a different story, especially about the 10/11 slowdown. A follow-up comparing `decimal` and integer-cents versions of the loop was inconclusive twice. The first attempt's two BenchmarkDotNet rounds differed by 25 to 35 percent. In the rerun the `decimal` loop reproduced the slowdown, but the integer loop varied by 9 to 45 percent between rounds, so I can't say whether the slowdown is specific to `decimal`.
 - One laptop (Intel i7-13700H, Windows 11) running Linux containers under WSL2, so I can't control which physical cores or clock speeds the work got.
-- The nanosecond figures come from two BenchmarkDotNet rounds per runtime, most within 2 percent of each other. Two outliers differed by 6 and 19 percent, so I don't rank differences smaller than 19 percent.
+- The nanosecond figures come from two BenchmarkDotNet rounds per runtime (three in the second follow-up), most within 2 percent of each other. Two methods were outliers: the LINQ lambda on .NET 8 differed by 6 percent between rounds and the capturing lambda on .NET 11 by 19 percent, so I don't rank their timings. The smaller differences I do report, such as `Price` with PGO off, come from methods whose rounds agreed within 2 percent.
 - Startup numbers are noisy (25 to 50 percent spread) even with 30 runs, and include process launch and runtime host startup.
 - The warm-up runs lasted one second. In that window, ReadyToRun code was still slower than JIT code on every runtime, so I can't say when or whether it catches up.
 - BenchmarkDotNet ran in-process (its `InProcessEmitToolchain`, which runs the benchmarks inside the host process[[12](#references)]) so each run used exactly the runtime and `DOTNET_*` settings of the process I launched.
@@ -220,12 +220,12 @@ DATAS is off by default on .NET 8, so its "on" figure is with `DOTNET_GCDynamicA
 
 - **Which tier is your hot path running?** Set `DOTNET_JitDisasmSummary=1` and `DOTNET_JitStdOutFile=jit.txt` on a test run and search for your method. The method filter for `DOTNET_JitDisasm` includes the namespace in the class name, so `Variants:Local` matched nothing for me while `*Variants:Local` worked.[[2](#references)]
 - **Is an allocation you think is gone actually gone?** Check it after warm-up, not on the first calls, and not with PGO turned off. BenchmarkDotNet's `[MemoryDiagnoser]` makes this a one-line change.
-- **What GC are you really running?** Print `GCSettings.IsServerGC` and the output of `GC.GetConfigurationVariables()` at startup. In my runs, `GCDynamicAdaptationMode` read 1 on .NET 9 and later even under workstation GC, where Microsoft says the setting has no effect,[[10](#references)] so check `IsServerGC` too.
+- **What GC are you really running?** Print `GCSettings.IsServerGC` and the output of `GC.GetConfigurationVariables()` at startup. In my runs, `GCDynamicAdaptationMode` read 1 on .NET 9 and later even under workstation GC, where Microsoft says the setting has no effect,[[11](#references)] so check `IsServerGC` too.
 - **Did the upgrade make your hot path faster?** Benchmark it on both versions before you assume so. This method got slower.
 
 ## Companion code
 
-The [companion code](https://github.com/russfrith/russfrith-blog/tree/master/companion-code/life-and-death-of-an-order) runs every experiment with `docker compose up --build` and writes the raw output, the predictions I wrote before each experiment, and their results to `results/`. One set, the allocation predictions, was written after a pilot run had already shown the byte counts, and `hypotheses.md` marks it as not blind. <!-- TODO: confirm the companion code link resolves once it's pushed -->
+The [companion code](https://github.com/russfrith/russfrith-blog/tree/master/companion-code/life-and-death-of-an-order) runs every experiment with `docker compose up --build` and writes the raw output, the predictions I wrote before each experiment, and their results to `results/`. Two entries aren't blind, and `hypotheses.md` marks both: the allocation predictions, written after a pilot run had already shown the byte counts, and the hardware-counter check, written after I had already probed the container.
 
 ## References
 
@@ -237,7 +237,7 @@ The [companion code](https://github.com/russfrith/russfrith-blog/tree/master/com
 6. Microsoft. [What's new in .NET 10 runtime](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/runtime), _Microsoft Learn_, 2026.
 7. Stephen Toub. [Performance Improvements in .NET 11](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-11/), _.NET Blog_, September 15, 2026.
 8. Microsoft. [Fundamentals of garbage collection](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals), _Microsoft Learn_, 2026.
-9. Microsoft. [Dynamic adaptation to application sizes (DATAS)](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/datas), _Microsoft Learn_, 2024.
-10. Microsoft. [Garbage collector config settings](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector), _Microsoft Learn_, 2026.
-11. Microsoft. [Workstation vs. server garbage collection (GC)](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/workstation-server-gc), _Microsoft Learn_, 2023.
+9. Microsoft. [Workstation vs. server garbage collection (GC)](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/workstation-server-gc), _Microsoft Learn_, 2023.
+10. Microsoft. [Dynamic adaptation to application sizes (DATAS)](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/datas), _Microsoft Learn_, 2024.
+11. Microsoft. [Garbage collector config settings](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector), _Microsoft Learn_, 2026.
 12. .NET Foundation and contributors. [Toolchains](https://benchmarkdotnet.org/articles/configs/toolchains.html), _BenchmarkDotNet documentation_, 2024.
