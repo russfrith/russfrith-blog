@@ -109,6 +109,7 @@ fi
 if has startup; then
   log "startup: publish R2R and Native AOT"
   mkdir -p "$R/startup"
+  rm -f "$R"/startup/*.txt   # the runs below append, so start from empty files on a rerun
   for f in "${TFMS[@]}"; do
     dotnet publish src/Lab -c Release -f $f -r linux-x64 --self-contained false -p:PublishReadyToRun=true -o "$W/pub/r2r-$f" > "$R/startup/publish-r2r-$f.txt" 2>&1
     dotnet publish src/Lab -c Release -f $f -r linux-x64 -p:PublishAot=true -o "$W/pub/aot-$f" > "$R/startup/publish-aot-$f.txt" 2>&1
@@ -165,6 +166,7 @@ fi
 if has handles; then
   log "handles sidebar"
   mkdir -p "$R/handles"
+  rm -f "$R"/handles/*.txt   # appended below, as for startup
   for round in $(seq 1 5); do for f in $(order $round); do
     for n in 0 100000 1000000; do lab $f handles $n >> "$R/handles/$f-$n.txt"; echo "---" >> "$R/handles/$f-$n.txt"; done
   done; done

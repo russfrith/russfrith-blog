@@ -2,7 +2,7 @@
 
 Each entry is written before its experiment runs. The prediction text is never edited afterward; the result is appended under it.
 
-**Disclosure.** H6 (allocation) was written *after* a pilot run of `Lab allocs` (2026-12-04) had already shown per-variant bytes. Its predictions are therefore not blind and are marked as such. Everything else below was written before any output of that experiment existed.
+**Disclosure.** H6 (allocation) was written *after* a pilot run of `Lab allocs` (2026-12-04) had already shown per-variant bytes. Its predictions are therefore not blind and are marked as such. H25 (hardware counters) was written after the probe it describes had already run, and its entry says so. Everything else below was written before any output of that experiment existed.
 
 ---
 

@@ -10,7 +10,7 @@ using OrderLife;
 // In-process, so each run uses exactly the runtime it was launched on (one runtime per
 // container process) and inherits that process's DOTNET_* settings. The caller picks the
 // runtime by running the net8.0/net9.0/net10.0/net11.0 build.
-var config = DefaultConfig.Instance
+IConfig config = DefaultConfig.Instance
     .AddJob(Job.Default.WithToolchain(InProcessEmitToolchain.Instance))
     .AddDiagnoser(MemoryDiagnoser.Default)
     .AddExporter(JsonExporter.Full)
