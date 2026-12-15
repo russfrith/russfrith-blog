@@ -14,7 +14,7 @@ categories: ["programming"]
 
 An order comes in with three lines: three widgets, one gadget, two cables. Something has to add up the lines, take 5 percent off orders of $100 or more, add sales tax for the customer's state, and hand back a quote. In most of the code I have written, that is a method nobody looks at twice. It compiles, it passes its tests, and it disappears into the request pipeline.
 
-I wanted to look at it more than twice. Specifically, I wanted to follow that one method, and the objects it creates, from C# to IL, through the JIT, onto (or not onto) the heap, and into the garbage collector, and to see whether that life story differs between .NET 8, 9, 10 and 11. .NET 8 and 9 reached end of support on November 10, 2026,[[1](#references)] so many teams are moving from one of them to 10 or 11 right now, and "what does the runtime actually do with my code" is a fair question to ask before and after.
+I wanted to follow that one method, and the objects it creates, from C# to IL, through the JIT, onto (or not onto) the heap, and into the garbage collector, and to see whether that life story differs between .NET 8, 9, 10 and 11. .NET 8 and 9 reached end of support on November 10, 2026,[[1](#references)] so many teams are moving from one of them to 10 or 11 right now, and "what does the runtime actually do with my code" is a fair question to ask before and after.
 
 This is one small, decimal-heavy method on one laptop, so treat it as a case study, not a benchmark of .NET. Every behavior I describe comes from an experiment in the [companion code](#companion-code), and where I am inferring rather than observing, I say so. Along the way it meets the JIT's tiers, profile-guided optimization, the stack and the heap, and the garbage collector's generations, and I'll explain each one when the order gets there.
 
@@ -49,9 +49,7 @@ I built the same source with the .NET 11 SDK (11.0.100), with `LangVersion` fixe
 
 ## Birth: C# becomes IL
 
-The C# compiler turns `Price` into 171 bytes of IL. I disassembled the library for each target with Microsoft's `ildasm` and compared the results. The method bodies are identical on all four targets. The only differences anywhere in the assembly are the versions of the referenced framework assemblies and the `TargetFramework` attribute.
-
-That makes the rest of this post simpler than I expected. Whatever differs between .NET 8 and .NET 11 from here on is the runtime's doing, not the compiler's.
+The C# compiler turns `Price` into 171 bytes of IL. I disassembled the library for each target with Microsoft's `ildasm` and compared the results. The method bodies are identical on all four targets. The only differences anywhere in the assembly are the versions of the referenced framework assemblies and the `TargetFramework` attribute. So whatever differs between .NET 8 and .NET 11 from here on is the runtime's doing, not the compiler's.
 
 ## Infancy: the first call
 
@@ -92,7 +90,7 @@ Two things stand out. The profile is worth about a third of the method's cost on
 
 Here is what I observed in the generated code. The differences I could see are inlining decisions, where the JIT copies a called method's body into the caller instead of calling it. On 8 and 9, the Tier1 summary says "with Dynamic PGO", the code calls the runtime's decimal multiply routine (`DecCalc.VarDecMul`) and inlines `TaxRate`. On 10 and 11, it says "with Synthesized PGO", the decimal multiply inside the loop is inlined (two calls to `VarDecMul` remain instead of three), `TaxRate` is a call instead of being inlined, and the code is 1.4 times (.NET 10) to 2.3 times (.NET 11) larger. With PGO off, all four produce similar, smaller code.
 
-What I can't tell you is why. As I read the JIT source, "Synthesized" on .NET 11 is largely bookkeeping. When inlining leaves the collected profile inconsistent, the JIT repairs it and relabels it, and I did not find that relabeling in the 8.0 source. So the label does not mean the collected counts were thrown away, and it doesn't explain the slowdown. The 10/11 code is slower than the 8/9 code, but I didn't establish which change made the inlined version slower. This is one decimal-heavy method; I would not generalize it to ".NET 10 is slower". I would generalize it to "measure your hot paths when you upgrade".
+What I can't tell you is why. As I read the JIT source, "Synthesized" on .NET 11 is largely bookkeeping. When inlining leaves the collected profile inconsistent, the JIT repairs it and relabels it, and I did not find that relabeling in the 8.0 source. So the label does not mean the collected counts were thrown away, and it doesn't explain the slowdown. The 10/11 code is slower than the 8/9 code, but I didn't establish which of these differences, if any, is the cause. This is one decimal-heavy method; I would not generalize it to ".NET 10 is slower". I would generalize it to "measure your hot paths when you upgrade".
 
 <!-- AUTHOR-TODO: what surprised me -->
 
