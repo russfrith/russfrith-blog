@@ -42,7 +42,7 @@ docker run --rm --cpus=8 --memory=4g -e OUT=try -e STAGES="jit allocs" \
 - Same source, `LangVersion 12.0`, built once per target with the .NET 11 SDK.
 - BenchmarkDotNet 0.15.8 with the in-process emit toolchain, so each run uses its own process's runtime and `DOTNET_*` settings.
 - The allocation variants are `[MethodImpl(NoInlining)]`, so "escapes" is judged at the same method boundary on every runtime.
-- Fixed-rate load: 2,000,000 orders/s on 4 threads for 30 s, 5 repeats, with every 10th quote kept in a 200,000-slot ring. A saturated (as fast as possible) load is kept as a labeled variant.
+- Fixed-rate load: 2,000,000 orders/s on 4 threads for 30 s, 5 repeats, with every 10th quote kept in a 200,000-slot ring. A saturated (as fast as possible) load is kept as a labeled variant. GC pause figures are totals from `GC.GetTotalPauseDuration()` plus a sampled maximum, not every individual pause.
 - Startup: launched through the apphost (JIT, ReadyToRun) or the native binary (Native AOT), 30 rounds with the order of runtimes alternated, and a 1 s warm-up window.
 
 ## Machine and incidents
