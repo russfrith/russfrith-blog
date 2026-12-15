@@ -63,7 +63,7 @@ IL is not something a CPU can run, so the first time anything calls `Price`, the
 69: JIT compiled OrderLife.Pricing:Price(OrderLife.Order) [Tier1 with Synthesized PGO, IL size=171, code size=2620]
 ```
 
-Tier0 is the quick, barely optimized first pass. "Instrumented" means the code also counts what happens as it runs (which branches are taken, which types show up) so the JIT can use that profile later. That is dynamic profile-guided optimization (PGO), on by default since .NET 8.[[3](#references)] Tier1 is the optimized version that replaces it once the method has proven it is worth the effort. The "Synthesized PGO" label on the last line comes back later in this story. Every runtime showed the same shape. The instrumented Tier0 compile appears twice because `Price` has a loop. With on-stack replacement (OSR, covered in a sidebar below) turned off, or with the loop unrolled by hand, the first compile became plain Tier0.
+Tier0 is the quick, barely optimized first pass. "Instrumented" means the code also counts what happens as it runs (which branches are taken, which types show up) so the JIT can use that profile later. That is dynamic profile-guided optimization (PGO), on by default since .NET 8.[[3](#references)] Tier1 is the optimized version that replaces it once the method has proven it is worth the effort. The "Synthesized PGO" label on the last line comes back later in this story. Every runtime compiled it the same way, instrumented Tier0 and then Tier1. The instrumented Tier0 compile appears twice because `Price` has a loop. With on-stack replacement (OSR, covered in a sidebar below) turned off, or with the loop unrolled by hand, the first compile became plain Tier0.
 
 One detail contradicted the documentation. Microsoft Learn's compilation settings page says quick JIT is not used for methods that contain loops unless you turn it on.[[4](#references)] `Price` has a loop, and it was compiled at Tier0 on all four runtimes. When I set `DOTNET_TC_QuickJitForLoops=0` explicitly, the summary changed to "Tier-0 switched to FullOpts" and the method was never recompiled. So on these versions, quick JIT for loops is on by default.
 
@@ -79,7 +79,7 @@ Whole-process startup was much noisier, with a spread of 25 to 50 percent of the
 
 ## Growing up: Tier1 and the profile
 
-With default settings, `Price` settled into its Tier1 speed about 300 milliseconds into the run on .NET 8 and about 200 to 215 milliseconds on 9, 10 and 11. After that, BenchmarkDotNet gives the steady-state cost:
+With default settings, `Price` settled into its Tier1 speed about 300 milliseconds into the run on .NET 8 and about 200 to 210 milliseconds on 9, 10 and 11. After that, BenchmarkDotNet gives the steady-state cost:
 
 | Runtime | `Price`, defaults | `Price`, `DOTNET_TieredPGO=0` |
 |---|---|---|
@@ -88,13 +88,11 @@ With default settings, `Price` settled into its Tier1 speed about 300 millisecon
 | .NET 10 | 73 ns | 79 ns |
 | .NET 11 | 74 ns | 79 ns |
 
-Two things stand out. The profile is worth about a third of the method's cost on .NET 8 and 9. And this method is about a third slower on .NET 10 and 11 than on 8 and 9 with default settings, while it is slightly faster on 10 and 11 when PGO is off. Two rounds of BenchmarkDotNet agreed within 2 percent for `Price`. A stripped-down loop with no tax, discount or allocation showed the same pattern in three later rounds that also agreed within 2 percent: about 19 ns on 8 and 9 against 25 to 26 on 10 and 11, and 6 to 10 percent faster on 10 and 11 with PGO off. So did a separate fresh-process harness.
+Two things stand out. The profile is worth about a third of the method's cost on .NET 8 and 9. And this method is about a third slower on .NET 10 and 11 than on 8 and 9 with default settings, while it is slightly faster on 10 and 11 when PGO is off. Two rounds of BenchmarkDotNet agreed within 2 percent for `Price`. A stripped-down loop with no tax, discount or allocation showed the same pattern in three later rounds that also agreed within 2 percent: about 19 ns on 8 and 9 against 25 to 26 on 10 and 11, and 6 to 10 percent faster on 10 and 11 with PGO off. A separate fresh-process harness showed the default slowdown too (about 79 ns against 63), but not the reversal. With PGO off, 10 and 11 were 6 to 12 percent slower there.
 
 Here is what I observed in the generated code. The differences I could see are inlining decisions, where the JIT copies a called method's body into the caller instead of calling it. On 8 and 9, the Tier1 summary says "with Dynamic PGO", the code calls the runtime's decimal multiply routine (`DecCalc.VarDecMul`) and inlines `TaxRate`. On 10 and 11, it says "with Synthesized PGO", the decimal multiply inside the loop is inlined (two calls to `VarDecMul` remain instead of three), `TaxRate` is a call instead of being inlined, and the code is 1.4 times (.NET 10) to 2.3 times (.NET 11) larger. With PGO off, all four produce similar, smaller code.
 
-What I can't tell you is why. As I read the JIT source, "Synthesized" on .NET 11 mostly means the JIT repaired a profile that inlining left inconsistent, not that the collected counts were thrown away, so the label doesn't explain the slowdown. I didn't establish which of the code differences, if any, is the cause. This is one decimal-heavy method; I would not generalize it to ".NET 10 is slower". I would generalize it to "measure your hot paths", when you upgrade and as a habit. Nothing about this method looked slow when I read it, and two of its behaviors didn't match what the documentation or release notes led me to expect, so reading the code wasn't enough to predict either.
-
-<!-- AUTHOR-TODO: what surprised me -->
+What I can't tell you is why. As I read the JIT source, "Synthesized" on .NET 11 mostly means the JIT repaired a profile that inlining left inconsistent, not that the collected counts were thrown away, so the label doesn't explain the slowdown. I didn't establish which of the code differences, if any, is the cause. This is one decimal-heavy method; I would not generalize it to ".NET 10 is slower". I would generalize it to "measure your hot paths", when you upgrade and as a habit. Nothing about this method looked slow when I read it, and two of its behaviors didn't match what the documentation or release notes led me to expect, so neither the code nor the docs would have told me what I measured.
 
 {{< aside >}}
 **Growing up in the middle of a call.** A method that is called once and loops a long time would never reach Tier1 if tiering only happened between calls. On-stack replacement (OSR) handles that by switching the running loop to optimized code mid-call.[[5](#references)] I called a method once that priced orders 20 million times, timing each million. On all four runtimes the summary showed `Tier1-OSR`, and the switch happened inside the first million iterations (22 to 34 ns per iteration from then on). With `DOTNET_TC_OnStackReplacement=0`, which isn't on Learn's compilation settings page, the loop stayed in Tier0 for all 20 million iterations at 74 to 107 ns each.
@@ -146,7 +144,7 @@ after collection #1 (gen1 count=0, gen2 count=0): retainedGen=1 droppedAlive=Fal
 after collection #1537 (gen1 count=1, gen2 count=0): retainedGen=2 droppedAlive=False ordersPriced=60260640
 ```
 
-That is .NET 11 with workstation GC, and the other runtimes looked the same. Workstation GC, the default for a standalone app like this one, collects on the thread that triggered the collection. Server GC gives each logical CPU its own heap and a dedicated GC thread, and collects those heaps at the same time.[[9](#references)] The dropped quote was gone after the first gen0 collection. The kept one moved to gen1 at that same collection and then waited, because nothing else in this loop survives, so the GC had no reason to collect gen1 until 970 to 1,537 gen0 collections later. Under .NET 8's server GC there was no gen1 collection at all in 500 million orders, so the kept quote never reached gen2 on its own. Calling `GC.Collect` for each generation moved it 0, 1, 2 on every runtime.
+That is .NET 11 with workstation GC, and the other runtimes looked the same. The dropped quote was gone after the first gen0 collection. The kept one moved to gen1 at that same collection and then waited, because nothing else in this loop survives, so the GC had no reason to collect gen1 until 970 to 1,537 gen0 collections later. Workstation GC, the default for a standalone app like this one, collects on the thread that triggered the collection. Server GC gives each logical CPU its own heap and a dedicated GC thread, and collects those heaps at the same time.[[9](#references)] Under .NET 8's server GC there was no gen1 collection at all in 500 million orders, so the kept quote never reached gen2 on its own. Calling `GC.Collect` for each generation moved it 0, 1, 2 on every runtime.
 
 ## Death, and who cleans up
 
@@ -170,17 +168,17 @@ Toub's .NET 11 post also describes several GC changes: fewer array covariance ch
 
 ## Where the versions differ
 
-Most of the order's life was the same on all four versions. The IL is identical, objects are promoted from gen0 to gen1 to gen2 the same way, and the JIT and ReadyToRun were indistinguishable at startup. Here is where I did see differences, grouped by how much weight I'd put on them.
+Most of the order's life was the same on all four versions. The IL is identical, objects are promoted from gen0 to gen1 to gen2 the same way, and launch times on 9, 10 and 11 were the same within the noise. Here is where I did see differences, grouped by how much weight I'd put on them.
 
 - **Exact and repeatable.** A local helper object is stack-allocated from .NET 9, but only with PGO on. A capturing lambda's delegate is stack-allocated from .NET 10.
 - **Outside the noise, but a changed default.** Server GC uses about half the memory and pauses about twice as long on 9 and later, because DATAS is on by default.
 - **Outside the noise, but specialized.** Gen0 collections with a million old dependent handles were about 63 times faster on .NET 11.
-- **Outside the noise, but unexplained.** `Price` is about a third slower on 10 and 11 with default settings, and slightly faster with PGO off. I don't know why, or whether it is specific to `decimal`.
+- **Outside the noise, but unexplained.** `Price` is about a third slower on 10 and 11 with default settings. With PGO off it was slightly faster in BenchmarkDotNet, though not in a fresh-process harness. I don't know why, or whether it is specific to `decimal`.
 - **Outside the noise, unexplained, and not about the order's code.** With the JIT, .NET 8 took about twice as long to get from launch to the first quote.
 - **Repeated, but modest and unexplained.** Under workstation GC, .NET 8 spent about 10 percent of wall time paused, .NET 9 about 9, and 10 and 11 about 8.
 - **Too noisy to rank.** Launch-time differences among .NET 9, 10 and 11, and between the JIT and ReadyToRun within a version.
 
-Read together, settings mattered more than versions here. PGO decided whether the helper lived on the stack and most of `Price`'s speed. DATAS decided the memory and pause trade-off. Tiering and OSR decided how the first call behaved. The version mostly changed what those settings could do, or which default you got. That is one method on one laptop, but it suggests a better upgrade question. Instead of asking whether .NET 11 is faster, ask which defaults changed and whether your hot path noticed.
+Read together, settings mattered more than versions here. PGO decided whether the helper lived on the stack and most of `Price`'s speed. DATAS decided the memory and pause trade-off. Tiering, ReadyToRun and Native AOT decided how the first call behaved. The version mostly changed what those settings could do, or which default you got. That is one method on one laptop, but it suggests a better upgrade question. Instead of asking whether .NET 11 is faster, ask which defaults changed and whether your hot path noticed.
 
 ## The whole life, side by side
 
@@ -205,7 +203,7 @@ DATAS is off by default on .NET 8, so its "on" figure is with `DOTNET_GCDynamicA
 
 - One method, heavy on `decimal`. A method dominated by I/O, strings or spans could tell a different story, especially about the 10/11 slowdown. An integer-cents version of the loop ran in 2 to 3 ns and varied by 9 to 45 percent between rounds, too much to say whether the slowdown is specific to `decimal`.
 - One laptop (Intel i7-13700H, Windows 11) running Linux containers under WSL2, so I can't control which physical cores or clock speeds the work got.
-- The nanosecond figures come from two BenchmarkDotNet rounds per runtime (three for the stripped-down loop), most within 2 percent of each other. Two methods were outliers: the LINQ lambda on .NET 8 differed by 6 percent between rounds and the capturing lambda on .NET 11 by 19 percent, so I don't rank their timings. The smaller differences I do report, such as `Price` with PGO off, come from methods whose rounds agreed within 2 percent.
+- The BenchmarkDotNet figures come from two rounds per runtime (three for the stripped-down loop), most within 2 percent of each other. Two methods were outliers: the LINQ lambda on .NET 8 differed by 6 percent between rounds and the capturing lambda on .NET 11 by 19 percent, so I don't rank their timings. The smaller differences I do report, such as `Price` with PGO off, come from methods whose rounds agreed within 2 percent.
 - Startup numbers are noisy (25 to 50 percent spread) even with 30 runs, and include process launch and runtime host startup.
 - The warm-up runs lasted one second. In that window, ReadyToRun code was still slower than JIT code on every runtime, so I can't say when or whether it catches up.
 - Arm64, runtime-async (which is opt-in in .NET 11 and irrelevant to this synchronous method[[7](#references)]) and hardware counters (the Docker container exposes none) were not tested.
