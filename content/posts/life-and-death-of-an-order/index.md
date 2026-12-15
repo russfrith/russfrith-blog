@@ -1,8 +1,8 @@
 ---
 title: "The Life and Death of an Order"
 description: "Following one ordinary C# pricing method and the objects it creates through IL, the JIT, the heap and the garbage collector on .NET 8, 9, 10 and 11"
-date: 2026-12-04T12:00:00-05:00
-draft: true
+date: 2026-12-15T17:00:12-05:00
+draft: false
 cover:
   image: eluj-people-3131802_1280.jpg
   alt: "Hand drawing a maze solution on graph paper surrounded by crumpled paper."
