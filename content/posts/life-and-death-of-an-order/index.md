@@ -45,6 +45,10 @@ public static PriceQuote Price(Order order)
 
 I built the same source with the .NET 11 SDK (11.0.100), with `LangVersion` fixed at 12 so every target compiles the same language, for `net8.0` through `net11.0`. Each build ran on its own runtime: 8.0.34, 9.0.23, 10.0.15 and 11.0.0. Everything ran in one Docker image with all four runtimes installed side by side, because the official runtime images for those four versions sit on three different Linux releases (Debian 12, Ubuntu 24.04 and Ubuntu 26.04), and I did not want the operating system to be a fifth variable.
 
+Here is the whole trip in one picture. Each section below covers one part of it.
+
+![Diagram of the order's life in three stages. First, C# source compiles to IL, which the JIT compiles to quick Tier0 code that counts what runs, then to optimized Tier1 code that uses those counts; ReadyToRun and Native AOT precompile instead, and on-stack replacement can switch a running loop to Tier1. Second, objects live either on the heap, which the garbage collector cleans up, or on the method's stack, which is freed when it returns; the returned PriceQuote is always on the heap, and a helper object moves to the stack on .NET 9 and later with PGO. Third, heap objects start in gen0, move to gen1 and then gen2 if they survive collections, and are freed once nothing uses them. Markers show where .NET 8, 9, 10 and 11 differed: Tier1 code and speed, where the helper lives, and server GC memory and pause time.](order-life-diagram.svg)
+
 ## Birth: C# becomes IL
 
 The C# compiler turns `Price` into 171 bytes of IL. I disassembled the library for each target with Microsoft's `ildasm` and compared the results. The method bodies are identical on all four targets. The only differences anywhere in the assembly are the versions of the referenced framework assemblies and the `TargetFramework` attribute. So whatever differs between .NET 8 and .NET 11 from here on is the runtime's doing, not the compiler's.
