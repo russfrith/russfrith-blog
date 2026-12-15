@@ -1,0 +1,3 @@
+== 08:00:02 build
+== 08:00:21 followup2
+time="2026-12-14T07:26:53-05:00" level=error msg="error waiting for container: unexpected EOF"

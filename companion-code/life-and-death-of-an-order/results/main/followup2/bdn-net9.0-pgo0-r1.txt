@@ -1,0 +1,325 @@
+Runtime: .NET 9.0.23
+DOTNET_TieredCompilation=(unset)
+DOTNET_TieredPGO=0
+DOTNET_ReadyToRun=(unset)
+DOTNET_gcServer=(unset)
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 2 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+// ***** Done, took 00:00:00 (0.02 sec)   *****
+// Found 2 benchmarks:
+//   PricingBenchmarks.NoHelper: Job-JWQWGO(Toolchain=InProcessEmitToolchain)
+//   PricingBenchmarks.NoHelperCents: Job-JWQWGO(Toolchain=InProcessEmitToolchain)
+
+// **************************
+// Benchmark: PricingBenchmarks.NoHelper: Job-JWQWGO(Toolchain=InProcessEmitToolchain)
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256
+// Job: Job-JWQWGO(Toolchain=InProcessEmitToolchain)
+
+OverheadJitting  1: 1 op, 136540.00 ns, 136.5400 us/op
+WorkloadJitting  1: 1 op, 335316.00 ns, 335.3160 us/op
+
+OverheadJitting  2: 16 op, 160785.00 ns, 10.0491 us/op
+WorkloadJitting  2: 16 op, 223889.00 ns, 13.9931 us/op
+
+WorkloadPilot    1: 16 op, 4224.00 ns, 264.0000 ns/op
+WorkloadPilot    2: 32 op, 3936.00 ns, 123.0000 ns/op
+WorkloadPilot    3: 64 op, 6501.00 ns, 101.5781 ns/op
+WorkloadPilot    4: 128 op, 11450.00 ns, 89.4531 ns/op
+WorkloadPilot    5: 256 op, 53050.00 ns, 207.2266 ns/op
+WorkloadPilot    6: 512 op, 42795.00 ns, 83.5840 ns/op
+WorkloadPilot    7: 1024 op, 81986.00 ns, 80.0645 ns/op
+WorkloadPilot    8: 2048 op, 170302.00 ns, 83.1553 ns/op
+WorkloadPilot    9: 4096 op, 338968.00 ns, 82.7559 ns/op
+WorkloadPilot   10: 8192 op, 646947.00 ns, 78.9730 ns/op
+WorkloadPilot   11: 16384 op, 1310384.00 ns, 79.9795 ns/op
+WorkloadPilot   12: 32768 op, 2750160.00 ns, 83.9282 ns/op
+WorkloadPilot   13: 65536 op, 5370223.00 ns, 81.9431 ns/op
+WorkloadPilot   14: 131072 op, 10641910.00 ns, 81.1913 ns/op
+WorkloadPilot   15: 262144 op, 21234546.00 ns, 81.0034 ns/op
+WorkloadPilot   16: 524288 op, 42863384.00 ns, 81.7554 ns/op
+WorkloadPilot   17: 1048576 op, 52966171.00 ns, 50.5125 ns/op
+WorkloadPilot   18: 2097152 op, 43059068.00 ns, 20.5322 ns/op
+WorkloadPilot   19: 4194304 op, 86149047.00 ns, 20.5395 ns/op
+WorkloadPilot   20: 8388608 op, 172930559.00 ns, 20.6149 ns/op
+WorkloadPilot   21: 16777216 op, 345890922.00 ns, 20.6167 ns/op
+WorkloadPilot   22: 33554432 op, 692665816.00 ns, 20.6430 ns/op
+
+OverheadWarmup   1: 33554432 op, 44382077.00 ns, 1.3227 ns/op
+OverheadWarmup   2: 33554432 op, 44067040.00 ns, 1.3133 ns/op
+OverheadWarmup   3: 33554432 op, 44370517.00 ns, 1.3223 ns/op
+OverheadWarmup   4: 33554432 op, 43838294.00 ns, 1.3065 ns/op
+OverheadWarmup   5: 33554432 op, 43993782.00 ns, 1.3111 ns/op
+OverheadWarmup   6: 33554432 op, 44590871.00 ns, 1.3289 ns/op
+OverheadWarmup   7: 33554432 op, 44006950.00 ns, 1.3115 ns/op
+
+OverheadActual   1: 33554432 op, 44152389.00 ns, 1.3158 ns/op
+OverheadActual   2: 33554432 op, 45038123.00 ns, 1.3422 ns/op
+OverheadActual   3: 33554432 op, 44529793.00 ns, 1.3271 ns/op
+OverheadActual   4: 33554432 op, 45071714.00 ns, 1.3432 ns/op
+OverheadActual   5: 33554432 op, 44179682.00 ns, 1.3167 ns/op
+OverheadActual   6: 33554432 op, 43911384.00 ns, 1.3087 ns/op
+OverheadActual   7: 33554432 op, 44089102.00 ns, 1.3140 ns/op
+OverheadActual   8: 33554432 op, 43958911.00 ns, 1.3101 ns/op
+OverheadActual   9: 33554432 op, 43946226.00 ns, 1.3097 ns/op
+OverheadActual  10: 33554432 op, 45493309.00 ns, 1.3558 ns/op
+OverheadActual  11: 33554432 op, 44129607.00 ns, 1.3152 ns/op
+OverheadActual  12: 33554432 op, 43853526.00 ns, 1.3069 ns/op
+OverheadActual  13: 33554432 op, 44679772.00 ns, 1.3316 ns/op
+OverheadActual  14: 33554432 op, 44791527.00 ns, 1.3349 ns/op
+OverheadActual  15: 33554432 op, 43965934.00 ns, 1.3103 ns/op
+
+WorkloadWarmup   1: 33554432 op, 694073279.00 ns, 20.6850 ns/op
+WorkloadWarmup   2: 33554432 op, 691359305.00 ns, 20.6041 ns/op
+WorkloadWarmup   3: 33554432 op, 692512134.00 ns, 20.6385 ns/op
+WorkloadWarmup   4: 33554432 op, 694224217.00 ns, 20.6895 ns/op
+WorkloadWarmup   5: 33554432 op, 695231415.00 ns, 20.7195 ns/op
+WorkloadWarmup   6: 33554432 op, 691731597.00 ns, 20.6152 ns/op
+WorkloadWarmup   7: 33554432 op, 692948326.00 ns, 20.6515 ns/op
+WorkloadWarmup   8: 33554432 op, 691181655.00 ns, 20.5988 ns/op
+
+WorkloadActual   1: 33554432 op, 691999691.00 ns, 20.6232 ns/op
+WorkloadActual   2: 33554432 op, 693600377.00 ns, 20.6709 ns/op
+WorkloadActual   3: 33554432 op, 689849133.00 ns, 20.5591 ns/op
+WorkloadActual   4: 33554432 op, 695534505.00 ns, 20.7285 ns/op
+WorkloadActual   5: 33554432 op, 694428499.00 ns, 20.6956 ns/op
+WorkloadActual   6: 33554432 op, 693882485.00 ns, 20.6793 ns/op
+WorkloadActual   7: 33554432 op, 692643481.00 ns, 20.6424 ns/op
+WorkloadActual   8: 33554432 op, 691206768.00 ns, 20.5996 ns/op
+WorkloadActual   9: 33554432 op, 690535976.00 ns, 20.5796 ns/op
+WorkloadActual  10: 33554432 op, 690956409.00 ns, 20.5921 ns/op
+WorkloadActual  11: 33554432 op, 693002926.00 ns, 20.6531 ns/op
+WorkloadActual  12: 33554432 op, 689552102.00 ns, 20.5503 ns/op
+WorkloadActual  13: 33554432 op, 690122548.00 ns, 20.5673 ns/op
+WorkloadActual  14: 33554432 op, 689682081.00 ns, 20.5541 ns/op
+WorkloadActual  15: 33554432 op, 689429647.00 ns, 20.5466 ns/op
+
+WorkloadResult   1: 33554432 op, 647847302.00 ns, 19.3074 ns/op
+WorkloadResult   2: 33554432 op, 649447988.00 ns, 19.3551 ns/op
+WorkloadResult   3: 33554432 op, 645696744.00 ns, 19.2433 ns/op
+WorkloadResult   4: 33554432 op, 651382116.00 ns, 19.4127 ns/op
+WorkloadResult   5: 33554432 op, 650276110.00 ns, 19.3797 ns/op
+WorkloadResult   6: 33554432 op, 649730096.00 ns, 19.3635 ns/op
+WorkloadResult   7: 33554432 op, 648491092.00 ns, 19.3265 ns/op
+WorkloadResult   8: 33554432 op, 647054379.00 ns, 19.2837 ns/op
+WorkloadResult   9: 33554432 op, 646383587.00 ns, 19.2637 ns/op
+WorkloadResult  10: 33554432 op, 646804020.00 ns, 19.2763 ns/op
+WorkloadResult  11: 33554432 op, 648850537.00 ns, 19.3373 ns/op
+WorkloadResult  12: 33554432 op, 645399713.00 ns, 19.2344 ns/op
+WorkloadResult  13: 33554432 op, 645970159.00 ns, 19.2514 ns/op
+WorkloadResult  14: 33554432 op, 645529692.00 ns, 19.2383 ns/op
+WorkloadResult  15: 33554432 op, 645277258.00 ns, 19.2308 ns/op
+// GC:  0 0 0 0 33554432
+// Threading:  0 0 33554432
+
+
+Mean = 19.300 ns, StdErr = 0.015 ns (0.08%), N = 15, StdDev = 0.059 ns
+Min = 19.231 ns, Q1 = 19.247 ns, Median = 19.284 ns, Q3 = 19.346 ns, Max = 19.413 ns
+IQR = 0.099 ns, LowerFence = 19.099 ns, UpperFence = 19.494 ns
+ConfidenceInterval = [19.237 ns; 19.363 ns] (CI 99.9%), Margin = 0.063 ns (0.33% of Mean)
+Skewness = 0.38, Kurtosis = 1.65, MValue = 2
+
+// ** Remained 1 (50.0 %) benchmark(s) to run. Estimated finish 2026-12-14 13:44 (0h 0m from now) **
+// **************************
+// Benchmark: PricingBenchmarks.NoHelperCents: Job-JWQWGO(Toolchain=InProcessEmitToolchain)
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256
+// Job: Job-JWQWGO(Toolchain=InProcessEmitToolchain)
+
+OverheadJitting  1: 1 op, 420884.00 ns, 420.8840 us/op
+WorkloadJitting  1: 1 op, 2238013.00 ns, 2.2380 ms/op
+
+OverheadJitting  2: 16 op, 595240.00 ns, 37.2025 us/op
+WorkloadJitting  2: 16 op, 547274.00 ns, 34.2046 us/op
+
+WorkloadPilot    1: 16 op, 4423.00 ns, 276.4375 ns/op
+WorkloadPilot    2: 32 op, 2253.00 ns, 70.4063 ns/op
+WorkloadPilot    3: 64 op, 2682.00 ns, 41.9063 ns/op
+WorkloadPilot    4: 128 op, 4595.00 ns, 35.8984 ns/op
+WorkloadPilot    5: 256 op, 7948.00 ns, 31.0469 ns/op
+WorkloadPilot    6: 512 op, 14928.00 ns, 29.1563 ns/op
+WorkloadPilot    7: 1024 op, 28385.00 ns, 27.7197 ns/op
+WorkloadPilot    8: 2048 op, 53886.00 ns, 26.3115 ns/op
+WorkloadPilot    9: 4096 op, 103278.00 ns, 25.2144 ns/op
+WorkloadPilot   10: 8192 op, 225284.00 ns, 27.5005 ns/op
+WorkloadPilot   11: 16384 op, 416023.00 ns, 25.3920 ns/op
+WorkloadPilot   12: 32768 op, 841514.00 ns, 25.6810 ns/op
+WorkloadPilot   13: 65536 op, 1752189.00 ns, 26.7363 ns/op
+WorkloadPilot   14: 131072 op, 3314500.00 ns, 25.2876 ns/op
+WorkloadPilot   15: 262144 op, 7310599.00 ns, 27.8877 ns/op
+WorkloadPilot   16: 524288 op, 13316043.00 ns, 25.3983 ns/op
+WorkloadPilot   17: 1048576 op, 25989755.00 ns, 24.7858 ns/op
+WorkloadPilot   18: 2097152 op, 52454086.00 ns, 25.0121 ns/op
+WorkloadPilot   19: 4194304 op, 82545950.00 ns, 19.6805 ns/op
+WorkloadPilot   20: 8388608 op, 29343368.00 ns, 3.4980 ns/op
+WorkloadPilot   21: 16777216 op, 56926085.00 ns, 3.3931 ns/op
+WorkloadPilot   22: 33554432 op, 117663440.00 ns, 3.5066 ns/op
+WorkloadPilot   23: 67108864 op, 240364783.00 ns, 3.5817 ns/op
+WorkloadPilot   24: 134217728 op, 472582537.00 ns, 3.5210 ns/op
+WorkloadPilot   25: 268435456 op, 954038105.00 ns, 3.5541 ns/op
+
+OverheadWarmup   1: 268435456 op, 352762982.00 ns, 1.3141 ns/op
+OverheadWarmup   2: 268435456 op, 351030480.00 ns, 1.3077 ns/op
+OverheadWarmup   3: 268435456 op, 351004723.00 ns, 1.3076 ns/op
+OverheadWarmup   4: 268435456 op, 354590170.00 ns, 1.3210 ns/op
+OverheadWarmup   5: 268435456 op, 351337015.00 ns, 1.3088 ns/op
+OverheadWarmup   6: 268435456 op, 351432347.00 ns, 1.3092 ns/op
+OverheadWarmup   7: 268435456 op, 350545218.00 ns, 1.3059 ns/op
+
+OverheadActual   1: 268435456 op, 351313055.00 ns, 1.3087 ns/op
+OverheadActual   2: 268435456 op, 351440225.00 ns, 1.3092 ns/op
+OverheadActual   3: 268435456 op, 351900537.00 ns, 1.3109 ns/op
+OverheadActual   4: 268435456 op, 351976709.00 ns, 1.3112 ns/op
+OverheadActual   5: 268435456 op, 351843816.00 ns, 1.3107 ns/op
+OverheadActual   6: 268435456 op, 352282320.00 ns, 1.3124 ns/op
+OverheadActual   7: 268435456 op, 350680224.00 ns, 1.3064 ns/op
+OverheadActual   8: 268435456 op, 351635136.00 ns, 1.3099 ns/op
+OverheadActual   9: 268435456 op, 350839109.00 ns, 1.3070 ns/op
+OverheadActual  10: 268435456 op, 351858083.00 ns, 1.3108 ns/op
+OverheadActual  11: 268435456 op, 353745953.00 ns, 1.3178 ns/op
+OverheadActual  12: 268435456 op, 350415256.00 ns, 1.3054 ns/op
+OverheadActual  13: 268435456 op, 353649668.00 ns, 1.3174 ns/op
+OverheadActual  14: 268435456 op, 350481220.00 ns, 1.3056 ns/op
+OverheadActual  15: 268435456 op, 350253526.00 ns, 1.3048 ns/op
+
+WorkloadWarmup   1: 268435456 op, 973696779.00 ns, 3.6273 ns/op
+WorkloadWarmup   2: 268435456 op, 968799978.00 ns, 3.6091 ns/op
+WorkloadWarmup   3: 268435456 op, 950049793.00 ns, 3.5392 ns/op
+WorkloadWarmup   4: 268435456 op, 963305863.00 ns, 3.5886 ns/op
+WorkloadWarmup   5: 268435456 op, 977496941.00 ns, 3.6415 ns/op
+WorkloadWarmup   6: 268435456 op, 973717677.00 ns, 3.6274 ns/op
+WorkloadWarmup   7: 268435456 op, 969607015.00 ns, 3.6121 ns/op
+WorkloadWarmup   8: 268435456 op, 967833843.00 ns, 3.6055 ns/op
+WorkloadWarmup   9: 268435456 op, 964369433.00 ns, 3.5926 ns/op
+WorkloadWarmup  10: 268435456 op, 968443333.00 ns, 3.6077 ns/op
+WorkloadWarmup  11: 268435456 op, 978042346.00 ns, 3.6435 ns/op
+WorkloadWarmup  12: 268435456 op, 982347489.00 ns, 3.6595 ns/op
+WorkloadWarmup  13: 268435456 op, 971499329.00 ns, 3.6191 ns/op
+
+WorkloadActual   1: 268435456 op, 931534826.00 ns, 3.4702 ns/op
+WorkloadActual   2: 268435456 op, 975725246.00 ns, 3.6349 ns/op
+WorkloadActual   3: 268435456 op, 978753220.00 ns, 3.6461 ns/op
+WorkloadActual   4: 268435456 op, 980987682.00 ns, 3.6545 ns/op
+WorkloadActual   5: 268435456 op, 982283439.00 ns, 3.6593 ns/op
+WorkloadActual   6: 268435456 op, 976090483.00 ns, 3.6362 ns/op
+WorkloadActual   7: 268435456 op, 983266094.00 ns, 3.6630 ns/op
+WorkloadActual   8: 268435456 op, 984133651.00 ns, 3.6662 ns/op
+WorkloadActual   9: 268435456 op, 975575901.00 ns, 3.6343 ns/op
+WorkloadActual  10: 268435456 op, 982834590.00 ns, 3.6613 ns/op
+WorkloadActual  11: 268435456 op, 999294851.00 ns, 3.7227 ns/op
+WorkloadActual  12: 268435456 op, 986177494.00 ns, 3.6738 ns/op
+WorkloadActual  13: 268435456 op, 973972638.00 ns, 3.6283 ns/op
+WorkloadActual  14: 268435456 op, 988449065.00 ns, 3.6823 ns/op
+WorkloadActual  15: 268435456 op, 976914433.00 ns, 3.6393 ns/op
+
+WorkloadResult   1: 268435456 op, 579899690.00 ns, 2.1603 ns/op
+WorkloadResult   2: 268435456 op, 624090110.00 ns, 2.3249 ns/op
+WorkloadResult   3: 268435456 op, 627118084.00 ns, 2.3362 ns/op
+WorkloadResult   4: 268435456 op, 629352546.00 ns, 2.3445 ns/op
+WorkloadResult   5: 268435456 op, 630648303.00 ns, 2.3493 ns/op
+WorkloadResult   6: 268435456 op, 624455347.00 ns, 2.3263 ns/op
+WorkloadResult   7: 268435456 op, 631630958.00 ns, 2.3530 ns/op
+WorkloadResult   8: 268435456 op, 632498515.00 ns, 2.3562 ns/op
+WorkloadResult   9: 268435456 op, 623940765.00 ns, 2.3244 ns/op
+WorkloadResult  10: 268435456 op, 631199454.00 ns, 2.3514 ns/op
+WorkloadResult  11: 268435456 op, 634542358.00 ns, 2.3639 ns/op
+WorkloadResult  12: 268435456 op, 622337502.00 ns, 2.3184 ns/op
+WorkloadResult  13: 268435456 op, 636813929.00 ns, 2.3723 ns/op
+WorkloadResult  14: 268435456 op, 625279297.00 ns, 2.3293 ns/op
+// GC:  0 0 0 0 268435456
+// Threading:  0 0 268435456
+
+
+Mean = 2.329 ns, StdErr = 0.014 ns (0.59%), N = 14, StdDev = 0.051 ns
+Min = 2.160 ns, Q1 = 2.325 ns, Median = 2.340 ns, Q3 = 2.353 ns, Max = 2.372 ns
+IQR = 0.027 ns, LowerFence = 2.284 ns, UpperFence = 2.394 ns
+ConfidenceInterval = [2.271 ns; 2.387 ns] (CI 99.9%), Margin = 0.058 ns (2.49% of Mean)
+Skewness = -2.46, Kurtosis = 8.47, MValue = 2
+
+// ** Remained 0 (0.0 %) benchmark(s) to run. Estimated finish 2026-12-14 13:44 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  results/main/followup2/bdn-net9.0-pgo0-r1/results/PricingBenchmarks-report.csv
+  results/main/followup2/bdn-net9.0-pgo0-r1/results/PricingBenchmarks-report-github.md
+  results/main/followup2/bdn-net9.0-pgo0-r1/results/PricingBenchmarks-report.html
+  results/main/followup2/bdn-net9.0-pgo0-r1/results/PricingBenchmarks-report-full.json
+
+// * Detailed results *
+PricingBenchmarks.NoHelper: Job-JWQWGO(Toolchain=InProcessEmitToolchain)
+Runtime = ; GC = 
+Mean = 19.300 ns, StdErr = 0.015 ns (0.08%), N = 15, StdDev = 0.059 ns
+Min = 19.231 ns, Q1 = 19.247 ns, Median = 19.284 ns, Q3 = 19.346 ns, Max = 19.413 ns
+IQR = 0.099 ns, LowerFence = 19.099 ns, UpperFence = 19.494 ns
+ConfidenceInterval = [19.237 ns; 19.363 ns] (CI 99.9%), Margin = 0.063 ns (0.33% of Mean)
+Skewness = 0.38, Kurtosis = 1.65, MValue = 2
+-------------------- Histogram --------------------
+[19.199 ns ; 19.444 ns) | @@@@@@@@@@@@@@@
+---------------------------------------------------
+
+PricingBenchmarks.NoHelperCents: Job-JWQWGO(Toolchain=InProcessEmitToolchain)
+Runtime = ; GC = 
+Mean = 2.329 ns, StdErr = 0.014 ns (0.59%), N = 14, StdDev = 0.051 ns
+Min = 2.160 ns, Q1 = 2.325 ns, Median = 2.340 ns, Q3 = 2.353 ns, Max = 2.372 ns
+IQR = 0.027 ns, LowerFence = 2.284 ns, UpperFence = 2.394 ns
+ConfidenceInterval = [2.271 ns; 2.387 ns] (CI 99.9%), Margin = 0.058 ns (2.49% of Mean)
+Skewness = -2.46, Kurtosis = 8.47, MValue = 2
+-------------------- Histogram --------------------
+[2.132 ns ; 2.188 ns) | @
+[2.188 ns ; 2.244 ns) | 
+[2.244 ns ; 2.317 ns) | 
+[2.317 ns ; 2.373 ns) | @@@@@@@@@@@@@
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon) (container)
+13th Gen Intel Core i7-13700H 2.92GHz, 1 CPU, 20 logical and 10 physical cores
+.NET SDK 11.0.100
+  [Host] : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
+
+Toolchain=InProcessEmitToolchain  
+
+| Method        | Mean      | Error     | StdDev    | Ratio | Allocated | Alloc Ratio |
+|-------------- |----------:|----------:|----------:|------:|----------:|------------:|
+| NoHelper      | 19.300 ns | 0.0632 ns | 0.0591 ns |  1.00 |         - |          NA |
+| NoHelperCents |  2.329 ns | 0.0579 ns | 0.0513 ns |  0.12 |         - |          NA |
+
+// * Hints *
+Outliers
+  PricingBenchmarks.NoHelperCents: Toolchain=InProcessEmitToolchain -> 1 outlier  was  removed, 2 outliers were detected (3.47 ns, 3.72 ns)
+
+// * Legends *
+  Mean        : Arithmetic mean of all measurements
+  Error       : Half of 99.9% confidence interval
+  StdDev      : Standard deviation of all measurements
+  Ratio       : Mean of the ratio distribution ([Current]/[Baseline])
+  Allocated   : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  Alloc Ratio : Allocated memory ratio distribution ([Current]/[Baseline])
+  1 ns        : 1 Nanosecond (0.000000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:00:57 (57.76 sec), executed benchmarks: 2
+
+Global total time: 00:00:58 (58.05 sec), executed benchmarks: 2
+// * Artifacts cleanup *
+Artifacts cleanup is finished

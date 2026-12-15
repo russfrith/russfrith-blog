@@ -1,0 +1,24 @@
+startedAt: 2026-12-14T14:18:15Z
+framework: .NET 11.0.0
+serverGC: False
+processorCount: 8
+gcConfigHeapCountSeen: 1
+gcConfigDynamicAdaptationMode: 1
+seconds: 30.01
+targetRate: 2000000
+threads: 4
+requests: 60008448
+requestsPerSec: 1999570
+allocatedMB: 18325
+gen0: 1217
+gen1: 315
+gen2: 54
+collectionsTotal: 1586
+pauseTotalMs: 2474.4
+pauseMeanMs: 1.560
+pauseTimePercent: 8.25
+maxSampledPauseMs: 8.92
+peakHeapMB: 25.1
+peakCommittedMB: 42.1
+peakWorkingSetMB: 74.5
+cacheLive: 200000
