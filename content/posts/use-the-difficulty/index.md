@@ -1,8 +1,8 @@
 ---
 title: "Use the Difficulty"
 description: "Michael Caine's lesson about a chair stuck in a doorway, the much older idea behind it, and where I think it stops applying."
-date: 2026-12-15T18:24:04-05:00
-draft: true
+date: 2026-12-17T17:23:22-05:00
+draft: false
 cover:
   image: Michael-caine-trailer-crop.jpg
   alt: "Michael Caine in the trailer for the film Zulu (1964)."
@@ -23,7 +23,7 @@ None of this started with Caine. The Stoics got there almost two thousand years 
 
 Part of why Caine's version sticks with me is who he was. He was born Maurice Micklewhite in south London in 1933, the son of a fish-market porter and a cleaner. In British theater and film of the 1950s, a working-class Cockney background was more of an obstacle than an asset, and he kept the accent anyway and made it part of his screen persona. He went on to win two Academy Awards and be knighted. History will probably remember him as a great performer, and perhaps as something of a philosopher, partly because of the caring spirit he developed along the way.
 
-A friend of mine who grew up in Jamaica recently gave me a version of this. We were talking about racism and the history of slavery, and how differently people carry that history today. He told me that for his family, and for nearly everyone he knew in Jamaica, the attitude toward all of it came down to a single word, "obstacle." You look at it and you figure out the way around it. You don't spend yourself on asking why it's there or who put it there. You put that energy into moving forward.
+A friend of mine who grew up in Jamaica recently gave me a version of this. We were talking about how differently people perceive racism. He told me that for his family, and for nearly everyone he knew in Jamaica, the attitude toward it came down to a single word, "obstacle." You look at it and you figure out the way around it. You don't spend yourself on asking why it's there or who put it there. You put that energy into moving forward.
 
 It struck me as the same idea as Caine's, arrived at from a much harder place than a rehearsal room. Too many of us, myself included at times, treat a difficulty as the thing that stops us, when it could be the thing that propels us.
 
